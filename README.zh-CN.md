@@ -1,4 +1,4 @@
-# mime-skills
+# skills
 
 [![Skills.sh](https://img.shields.io/badge/skills.sh-compatible-blue)](https://www.skills.sh)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)

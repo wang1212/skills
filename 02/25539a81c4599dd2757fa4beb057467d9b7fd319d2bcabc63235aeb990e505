@@ -1,0 +1,27 @@
+README.md
+  s_968b7dab81bbe4::t_6628328bba410b 1-6,9-28,35-45
+  s_968b7dab81bbe4::t_7e48aa322958ac 7-8
+  s_968b7dab81bbe4::t_d9a34ebeabafb1 33
+  s_968b7dab81bbe4::t_6ecbb33dfb754f 29-32,34
+README.zh-CN.md
+  s_968b7dab81bbe4::t_47e89767dbe71a 6-7
+  s_968b7dab81bbe4::t_5b6cd7d655cbd8 1-5,8-30,37-47
+  s_968b7dab81bbe4::t_aa7ace28a709ef 35
+  s_968b7dab81bbe4::t_c893bdf479295c 31-34,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0225539a81c4599dd2757fa4beb057467d9b7fd319d2bcabc63235aeb990e505",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "yunchen.wy <yunchen.wy@antgroup.com>"
+    }
+  }
+}

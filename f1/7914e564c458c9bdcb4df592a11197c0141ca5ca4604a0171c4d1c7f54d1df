@@ -1,0 +1,25 @@
+README.md
+  s_968b7dab81bbe4::t_bff79c3bbb94b5 1
+README.zh-CN.md
+  s_968b7dab81bbe4::t_65a2208be96795 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f17914e564c458c9bdcb4df592a11197c0141ca5ca4604a0171c4d1c7f54d1df",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_65a2208be96795": 76,
+    "t_bff79c3bbb94b5": 76
+  }
+}

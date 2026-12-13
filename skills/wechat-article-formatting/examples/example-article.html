@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>用 WeaveFox 搓一个能收钱的 AI 小工具（排版对照示例）</title>
+</head>
+<body style="margin:0;background:#FFFFFF;">
+<!-- 预览包裹层：仅本地预览用，复制时不会被带入编辑器 -->
+<div style="max-width:677px;margin:0 auto;padding:24px 16px;font-family:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
+
+<!-- ===== 顶部固定模块：品牌口号（固定）+ 导语框（每篇） ===== -->
+<p style="margin:8px 0 16px;font-size:16px;font-weight:bold;color:#047857;text-align:center;letter-spacing:1px;">全栈 Builder，写代码，也沉淀思考</p>
+<section style="border:1px dashed #10B981;padding:12px 16px;border-radius:8px;margin:0 0 24px;">
+  <p style="margin:0;font-family:Menlo,Consolas,monospace;font-size:12px;color:#047857;">TL;DR</p>
+  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#374151;">很多程序员都有把小想法变成产品的念头，卡住他们的往往不是技术，而是部署、支付和推广这三件“脏活”。</p>
+  <p style="margin:6px 0 0;font-size:14px;line-height:1.75;color:#374151;">这一篇记录用 WeaveFox 从零搓一个 AI 小工具的完整过程，从想法验证到上线收款，每一步给出可复用的做法。</p>
+</section>
+
+<!-- ===== 正文 ===== -->
+<section style="margin:28px 0 12px;">
+  <p style="margin:0;font-size:18px;font-weight:bold;color:#111827;"><span style="font-family:Menlo,Consolas,monospace;color:#047857;">// 01</span>&nbsp;验证想法：先确定有人要</p>
+  <section style="margin-top:8px;width:40px;height:2px;background:#10B981;"><br></section>
+</section>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;">动手写代码之前，我先花了一个晚上验证需求：在几个开发者群里发了两句话的产品描述，收到十几条“求链接”。</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;">这一步的成本几乎为零，但它决定了后面所有投入是否值得。想法验证不通过的工具，做得再精致也不会有人付钱。</p>
+
+<section style="border-left:3px solid #10B981;background:rgba(16,185,129,0.07);padding:12px 14px;border-radius:0 8px 8px 0;margin:16px 0;">
+  <p style="margin:0;font-family:Menlo,Consolas,monospace;font-size:12px;color:#047857;">// 坑 1</p>
+  <p style="margin:6px 0 0;font-size:14px;line-height:1.75;color:#374151;">不要先写代码再找用户。描述一句话就够，看陌生人是否主动要链接，比自我感动可靠得多。</p>
+</section>
+
+<section style="margin:28px 0 12px;">
+  <p style="margin:0;font-size:18px;font-weight:bold;color:#111827;"><span style="font-family:Menlo,Consolas,monospace;color:#047857;">// 02</span>&nbsp;搭起来：Vibe Coding 的节奏</p>
+  <section style="margin-top:8px;width:40px;height:2px;background:#10B981;"><br></section>
+</section>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;">工具本体是一个 <span style="background:rgba(17,24,39,0.06);color:#111827;padding:1px 5px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:14px;">prompt-to-page</span> 的小服务：用户贴一段需求描述，返回一个可直接使用的页面。</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;">核心逻辑很薄，薄到一个函数就能放下：</p>
+
+<section style="background:#0D1117;padding:14px 16px;border-radius:8px;margin:16px 0;">
+  <p style="margin:0;font-family:Menlo,Consolas,monospace;font-size:14px;line-height:1.6;color:#C9D1D9;white-space:pre-wrap;">const page = await weavefox.generate(prompt)</p>
+  <p style="margin:0;font-family:Menlo,Consolas,monospace;font-size:14px;line-height:1.6;color:#C9D1D9;white-space:pre-wrap;">await deploy(page)</p>
+  <p style="margin:0;font-family:Menlo,Consolas,monospace;font-size:14px;line-height:1.6;color:#C9D1D9;white-space:pre-wrap;">return { url, qrcode }</p>
+</section>
+
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;">真正的复杂度在服务之外：域名备案、支付回调、用户反馈收集。这些没有一件能在代码里解决。</p>
+
+<section style="margin:28px 0 12px;">
+  <p style="margin:0;font-size:18px;font-weight:bold;color:#111827;"><span style="font-family:Menlo,Consolas,monospace;color:#047857;">// 03</span>&nbsp;收钱的三个坑与修复</p>
+  <section style="margin-top:8px;width:40px;height:2px;background:#10B981;"><br></section>
+</section>
+<p style="margin:0 0 8px;padding-left:16px;text-indent:-16px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;"><span style="color:#10B981;font-weight:bold;">·&nbsp;</span>支付回调只信前端事件，结果被刷新请求重复触发：改为服务端幂等校验。</p>
+<p style="margin:0 0 8px;padding-left:16px;text-indent:-16px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;"><span style="color:#10B981;font-weight:bold;">·&nbsp;</span>首次部署用了未备案域名，直接被拦截：老老实实走完备案再上线。</p>
+<p style="margin:0 0 12px;padding-left:16px;text-indent:-16px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;"><span style="color:#10B981;font-weight:bold;">·&nbsp;</span>定价拍脑袋定 9.9 元，转化反而差：改成免费试用三次再付费，转化<span style="font-weight:bold;color:#047857;">翻了一倍</span>。</p>
+
+<section style="border-left:3px solid #10B981;background:rgba(16,185,129,0.07);padding:12px 14px;border-radius:0 8px 8px 0;margin:16px 0;">
+  <p style="margin:0;font-family:Menlo,Consolas,monospace;font-size:12px;color:#047857;">// 坑 2</p>
+  <p style="margin:6px 0 0;font-size:14px;line-height:1.75;color:#374151;">收款链路先跑通最小闭环（哪怕手动转账），再接自动支付。过早自动化会让你在错误的定价上浪费一周。</p>
+</section>
+
+<section style="margin:28px 0 12px;">
+  <p style="margin:0;font-size:18px;font-weight:bold;color:#111827;"><span style="font-family:Menlo,Consolas,monospace;color:#047857;">// 04</span>&nbsp;收获与下一步</p>
+  <section style="margin-top:8px;width:40px;height:2px;background:#10B981;"><br></section>
+</section>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;">两周的业余时间，上线了一个小工具，<span style="background:rgba(16,185,129,0.18);font-weight:bold;color:#111827;padding:0 3px;border-radius:3px;">第一笔收入到账</span>。钱不多，但闭环跑通了：想法、开发、部署、收款、反馈，每一环都亲手走过一遍。</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;letter-spacing:0.3px;color:#374151;">下一期记录把获客做成系统：内容渠道的选择与实测数据。完整代码与部署配置都在 GitHub 开源。</p>
+
+<!-- ===== 话题标签（每篇，发布后由微信识别为话题组件） ===== -->
+<p style="margin:0 0 20px;font-size:14px;color:#6B7280;">#AI #WeaveFox #一人公司</p>
+
+<!-- ===== 推荐模块（可选，示例演示两条） ===== -->
+<section style="margin:24px 0;">
+  <p style="margin:0;font-size:16px;font-weight:bold;color:#047857;">Builder Radar · 资源雷达</p>
+  <p style="margin:10px 0 0;font-size:14px;font-weight:bold;color:#111827;">WeaveFox</p>
+  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#6B7280;">蚂蚁推出的免费全栈应用创作平台，集成了支付宝 AI 付，可以快速把想法做成小工具应用并变现。</p>
+  <p style="margin:6px 0 0;font-size:12px;font-family:Menlo,Consolas,monospace;color:#047857;">https://www.weavefox.cn/</p>
+  <p style="margin:12px 0 0;font-size:14px;font-weight:bold;color:#111827;">OPC 创业小工具</p>
+  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#6B7280;">给独立创业者的工具箱，覆盖找方向、做出 MVP、上线准备、开始收费、首客验证、常态经营多个环节的小工具应用。</p>
+  <p style="margin:6px 0 0;font-size:12px;font-family:Menlo,Consolas,monospace;color:#047857;">https://aipay.alipay.com/tool/list?chinfo=weavefox</p>
+</section>
+
+<!-- ===== 底部固定模块 ===== -->
+<hr style="border-style:solid;border-width:1px 0 0;border-color:rgba(0,0,0,0.1);-webkit-transform-origin:0 0;-webkit-transform:scale(1,0.5);transform-origin:0 0;transform:scale(1,0.5);">
+
+<section style="text-align:center;margin:20px 0 24px;">
+  <p style="margin:0;font-size:14px;font-weight:bold;color:#047857;">觉得有用 | 点赞 · 在看 · 转发三连</p>
+</section>
+
+<section style="border:1px solid #10B981;padding:14px 16px;border-radius:8px;">
+  <p style="margin:0;font-size:14px;font-weight:bold;color:#111827;">我是不如怀念</p>
+  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#374151;">一名全栈 Builder，探索 AI 时代的超级个体实践。</p>
+  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#374151;">在这里记录新的开发方式、独立构建与个人知识工作流。</p>
+  <p style="margin:6px 0 0;font-size:14px;color:#047857;">GitHub：github.com/wang1212</p>
+</section>
+
+</div>
+</body>
+</html>

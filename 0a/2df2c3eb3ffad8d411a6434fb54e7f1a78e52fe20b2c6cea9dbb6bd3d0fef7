@@ -1,0 +1,26 @@
+AGENTS.md
+  s_968b7dab81bbe4::t_3662cb6b8d6d59 51
+  s_968b7dab81bbe4::t_2acfc143ff852b 23
+  s_968b7dab81bbe4::t_43ed511bbc453f 1-4,6-22,24-26,28-34,36-49,53-54
+  s_968b7dab81bbe4::t_9e1039c173c96f 52
+  s_968b7dab81bbe4::t_39b397a8278c25 27
+  s_968b7dab81bbe4::t_fa1c8b75748915 50
+  s_968b7dab81bbe4::t_373dafa133b709 5
+  s_968b7dab81bbe4::t_109cb8caf25517 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a2df2c3eb3ffad8d411a6434fb54e7f1a78e52fe20b2c6cea9dbb6bd3d0fef7",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "yunchen.wy <yunchen.wy@antgroup.com>"
+    }
+  }
+}

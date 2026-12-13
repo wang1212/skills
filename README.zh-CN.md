@@ -1,0 +1,47 @@
+# mime-skills
+
+[![Skills.sh](https://img.shields.io/badge/skills.sh-compatible-blue)](https://www.skills.sh)
+[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+
+[English](./README.md)
+
+面向全栈 Builder 与 AI 原生知识工作者的 Agent Skills。
+
+Agent skills for full-stack builders & AI-native knowledge work.
+
+这是我的个人 AI Agent 技能库，用来沉淀日常写代码和做内容运营时真正高频使用的工作流。比起每次重新写提示词，我更习惯把验证过的思路封装成独立的 `SKILL.md` 模块，在多个设备与 Agent 工具间直接复用。
+
+## 安装
+
+使用 [skills CLI](https://github.com/vercel-labs/skills) 安装本仓库中的任意技能：
+
+```bash
+# 交互式浏览本仓库可用的技能
+npx skills add wang1212/skills
+
+# 只安装某个具体技能
+npx skills add wang1212/skills --skill <skill-name>
+
+# 全局安装（所有项目可用）
+npx skills add wang1212/skills --skill <skill-name> -g
+```
+
+CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、OpenCode 等），并可选择将技能链接到对应工具。
+
+## 技能列表
+
+| 技能 | 说明 |
+| --- | --- |
+| [wechat-article-formatting](skills/wechat-article-formatting/) | 生成可直接粘贴到微信编辑器的公众号文章 HTML：固定顶部品牌模块 + 底部「互动引导 + 关于作者签名」，全内联样式、夜间模式安全 |
+
+## 本地更新已安装的技能
+
+之前安装过本仓库技能的话，仓库内容变更后可刷新：
+
+```bash
+npx skills update
+```
+
+## License
+
+[MIT](./LICENSE)

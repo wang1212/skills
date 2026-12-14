@@ -33,6 +33,7 @@ CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、Ope
 | 技能 | 说明 |
 | --- | --- |
 | [wechat-article-formatting](skills/wechat-article-formatting/) | 生成可直接粘贴到微信编辑器的公众号文章 HTML：固定顶部品牌模块 + 底部「互动引导 + 关于作者签名」，全内联样式、夜间模式安全 |
+| [social-card](skills/social-card/) | 用 HTML 生成社交传播图卡（封面、海报、信息卡）：文字精确、数字准确、风格统一，浏览器打开预览，内嵌 SnapDOM 一键导出 PNG |
 
 ## 本地更新已安装的技能
 

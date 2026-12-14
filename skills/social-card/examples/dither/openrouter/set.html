@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>social-card · examples · dither · openrouter</title>
+    <!-- 五比例全套示例：OpenRouter State of AI 2026 素材 × dither 风格包
+         半调印刷工坊语法（非终端、非绘本）：全局硬直角（radius 0）、米白纸底 + 1-2px 细黑印刷框、
+         半调点阵纹理块（dark 白点 / marquee 通栏）、蓝色唯一强调、深色点阵工单卡 + 蓝值胶囊、
+         spec 两列表、居中蓝方块节标。
+         每比例一种工坊组织：半调横幅 / 工单页 / spec 表页 / 对印双卡页 / 收尾工单页 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;700&family=Open+Sans:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #E9EBEE; }
+
+      .topbar {
+        position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50;
+        display: flex; align-items: center; gap: 20px;
+        padding: 0 20px;
+        background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(17, 24, 39, 0.12);
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font: 700 14px "IBM Plex Mono", monospace;
+        letter-spacing: 0.12em; color: #111827;
+      }
+      .brand::before { content: ""; width: 10px; height: 10px; background: #3B82F6; }
+      .zoomer { display: flex; align-items: center; gap: 8px; }
+      .zoomer button {
+        font: 700 14px "IBM Plex Mono", monospace; color: #57606A;
+        background: transparent; border: 1px solid rgba(17, 24, 39, 0.18);
+        border-radius: 0; padding: 4px 10px; cursor: pointer;
+      }
+      .zoomer button:hover { background: rgba(17, 24, 39, 0.06); }
+      .zoomer .zoomval { min-width: 46px; text-align: center; font: 400 12px "IBM Plex Mono", monospace; color: #57606A; }
+      .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+      .howto { font: 400 13px "IBM Plex Mono", monospace; letter-spacing: 0.06em; color: #57606A; }
+      .sig { font: 400 13px "IBM Plex Mono", monospace; letter-spacing: 0.08em; color: #8B949E; text-decoration: none; }
+      .sig:hover { color: #3B82F6; }
+
+      #surface {
+        position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
+        overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+      }
+      #surface.dragging { cursor: grabbing; }
+      #world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .world-bg {
+        position: absolute; left: -3000px; top: -3000px; width: 12000px; height: 9000px;
+        background-image: radial-gradient(rgba(17, 24, 39, 0.15) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .board { position: absolute; }
+      .board-label {
+        display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px;
+        font: 700 14px "IBM Plex Mono", monospace;
+        color: #111827; letter-spacing: 0.08em;
+      }
+      .chip-sh {
+        font: 400 12px "IBM Plex Mono", monospace; color: #3B82F6;
+        border: 1px solid rgba(59, 130, 246, 0.5); border-radius: 0; padding: 2px 8px;
+      }
+      .status { margin-left: auto; font: 400 11px "IBM Plex Mono", monospace; color: #8B949E; }
+      .dl {
+        font: 700 13px "IBM Plex Mono", monospace; color: #FFFFFF; background: #3B82F6;
+        border: 1px solid #111827; border-radius: 0; padding: 6px 14px; cursor: pointer;
+      }
+      .dl:hover { background: #2f6fe0; }
+
+      .card {
+        position: relative; overflow: hidden; background: #F5F2EB;
+        box-shadow: 0 12px 36px rgba(17, 24, 39, 0.16);
+        font-family: "Space Grotesk", "Noto Sans SC", "PingFang SC", sans-serif;
+        color: #111827;
+      }
+      .card, .card * { margin: 0; border-radius: 0; }
+      #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px "IBM Plex Mono", monospace; color: #3B82F6; background: rgba(255,255,255,0.9); padding: 4px 8px; }
+
+      /* ===== 风格组件 ===== */
+      .frame { background: #FFFFFF; border: 2px solid #111827; }
+      .ht-dark { background-color: #161616; background-image: radial-gradient(circle, rgba(255, 255, 255, 0.26) 1.1px, transparent 1.4px); background-size: 7px 7px; }
+      .blue { color: #3B82F6; }
+      .title { font: 700 1em/1.3 "Noto Sans SC", sans-serif; color: #111827; }
+      .num { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-weight: 700; line-height: 1; }
+      .key { font: 500 20px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.1em; color: #3B82F6; }
+      .key.w { color: #FFFFFF; }
+      .note { font-family: "Open Sans", "Noto Sans SC", sans-serif; line-height: 1.55; color: rgba(17, 24, 39, 0.68); }
+      .note.w { color: rgba(255, 255, 255, 0.75); }
+      .btnb { display: inline-block; background: #3B82F6; color: #FFFFFF; border: 2px solid #111827; padding: 12px 28px; font: 700 22px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.06em; }
+      .btng { display: inline-block; background: #FFFFFF; color: #111827; border: 2px solid #111827; padding: 12px 28px; font: 700 22px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.06em; }
+      .statusp { display: inline-block; background: #3B82F6; color: #FFFFFF; border-radius: 2px; padding: 6px 16px; font: 700 17px "IBM Plex Mono", monospace; letter-spacing: 0.12em; }
+      .valp { display: inline-block; background: #3B82F6; color: #FFFFFF; border-radius: 2px; padding: 8px 18px; font: 700 24px "Space Grotesk", sans-serif; }
+      .marquee { background: #111827; background-image: radial-gradient(circle, rgba(255, 255, 255, 0.22) 1px, transparent 1.3px); background-size: 6px 6px; color: #FFFFFF; display: flex; justify-content: space-between; padding: 17px 64px; font: 700 19px "IBM Plex Mono", monospace; letter-spacing: 0.18em; }
+      .sec { display: inline-flex; align-items: center; gap: 12px; font: 700 19px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: #111827; }
+      .sec::before { content: ""; width: 13px; height: 13px; background: #3B82F6; }
+      .sec .dash { color: rgba(17, 24, 39, 0.45); }
+      .ckrow { display: flex; align-items: center; gap: 14px; }
+      .ck { width: 26px; height: 26px; border: 2px solid #111827; position: relative; flex-shrink: 0; background: #FFFFFF; }
+      .ck::after { content: "✓"; position: absolute; left: 3px; top: -3px; font: 700 22px "Noto Sans SC", sans-serif; color: #3B82F6; }
+      .stat { padding: 22px 24px; display: grid; gap: 8px; justify-items: center; text-align: center; }
+      .stat .num { font-size: 54px; color: #3B82F6; }
+      .stat .num small { font-size: 0.5em; }
+      .minicaps { font: 700 15px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: rgba(17, 24, 39, 0.55); }
+      .footm { text-align: center; font: 500 18px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: rgba(17, 24, 39, 0.55); }
+
+      /* ============ 2.35:1 半调横幅 ============ */
+      #card-235 { display: grid; grid-template-rows: auto 1fr auto; }
+      #card-235 .meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #111827; padding: 20px 64px; font: 700 19px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: #111827; }
+      #card-235 .main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 52px; padding: 44px 64px; align-items: center; }
+      #card-235 .l { display: grid; gap: 26px; justify-items: start; }
+      #card-235 .title { font-size: 86px; }
+      #card-235 .sub { font-size: 24px; max-width: 900px; }
+      #card-235 .btnrow { display: flex; gap: 18px; }
+      #card-235 .hero { border: 2px solid #111827; padding: 40px 44px; display: grid; align-content: space-evenly; min-height: 0; }
+      #card-235 .hero .num { font-size: 185px; color: #FFFFFF; }
+      #card-235 .hero .num small { font-size: 0.45em; }
+      #card-235 .hero .note { font-size: 23px; }
+      #card-235 .hero .mini { font: 500 18px "IBM Plex Mono", "Noto Sans SC", monospace; color: rgba(255, 255, 255, 0.55); border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 16px; }
+
+      /* ============ 16:9 工单页 ============ */
+      #card-169 { display: grid; grid-template-rows: auto 1fr auto; }
+      #card-169 .sec-head { padding: 44px 64px 0; display: grid; gap: 16px; justify-items: center; text-align: center; }
+      #card-169 .title { font-size: 58px; }
+      #card-169 .ticket { width: calc(100% - 128px); margin: 36px auto 0; border: 2px solid #111827; padding: 30px 44px 26px; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+      #card-169 .thead { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+      #card-169 .thead .tid { font: 700 22px "IBM Plex Mono", "Noto Sans SC", monospace; letter-spacing: 0.1em; color: #FFFFFF; }
+      #card-169 .trows { display: grid; align-content: space-evenly; min-height: 0; }
+      #card-169 .trow { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+      #card-169 .trow:last-child { border-bottom: none; }
+      #card-169 .trow .tkey { font: 500 19px "IBM Plex Mono", monospace; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.65); white-space: nowrap; }
+      #card-169 .trow .tm { display: grid; gap: 5px; }
+      #card-169 .trow .tmain { font: 600 25px/1.4 "Noto Sans SC", sans-serif; color: #FFFFFF; }
+      #card-169 .trow .tsub { font: 400 19px/1.4 "Open Sans", "Noto Sans SC", sans-serif; color: rgba(255, 255, 255, 0.6); }
+      #card-169 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; padding: 34px 64px 40px; }
+
+      /* ============ 1:1 spec 表页 ============ */
+      #card-11 { display: grid; grid-template-rows: auto 1fr auto auto; }
+      #card-11 .sec-head { padding: 46px 64px 0; display: grid; gap: 16px; justify-items: center; text-align: center; }
+      #card-11 .title { font-size: 64px; }
+      #card-11 .spec { width: calc(100% - 240px); margin: 40px auto 0; border: 2px solid #111827; padding: 26px 52px 22px; display: grid; align-content: space-evenly; min-height: 0; }
+      #card-11 .srow { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 24px; padding: 15px 0; border-bottom: 1px solid rgba(17, 24, 39, 0.3); }
+      #card-11 .srow:last-child { border-bottom: none; }
+      #card-11 .skey { font: 500 23px "IBM Plex Mono", monospace; letter-spacing: 0.06em; color: #111827; }
+      #card-11 .skey .sd { font: 400 20px "Open Sans", "Noto Sans SC", sans-serif; letter-spacing: 0; color: rgba(17, 24, 39, 0.55); margin-left: 18px; }
+      #card-11 .sval { font: 700 40px "Space Grotesk", "Noto Sans SC", sans-serif; color: #111827; white-space: nowrap; }
+      #card-11 .srow.hi .sval { color: #3B82F6; }
+      #card-11 .actions { display: flex; justify-content: center; gap: 22px; padding: 30px 64px 0; }
+
+      /* ============ 3:4 对印双卡页 ============ */
+      #card-34 { display: grid; grid-template-rows: auto 1fr auto auto auto; gap: 34px; padding: 46px 0 0; }
+      #card-34 .sec-head { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 0 64px; }
+      #card-34 .title { font-size: 62px; }
+      #card-34 .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 0 64px; min-height: 0; }
+      #card-34 .pane { padding: 38px 40px; display: grid; align-content: space-evenly; min-height: 0; }
+      #card-34 .pane .num { font-size: 140px; }
+      #card-34 .pane .num small { font-size: 0.45em; }
+      #card-34 .pane .note { font-size: 22px; margin-top: 12px; }
+      #card-34 .pane .cks { display: grid; gap: 14px; margin-top: 22px; border-top: 1px solid rgba(17, 24, 39, 0.3); padding-top: 20px; }
+      #card-34 .pane .cks .t { font: 400 21px/1.5 "Open Sans", "Noto Sans SC", sans-serif; color: rgba(17, 24, 39, 0.75); }
+      #card-34 .pane .srowm { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+      #card-34 .pane .srowm .k { font: 500 19px "IBM Plex Mono", monospace; color: rgba(255, 255, 255, 0.65); }
+      #card-34 .pane .srowm .v { font: 700 26px "Space Grotesk", "Noto Sans SC", sans-serif; color: #FFFFFF; }
+      #card-34 .pane .srowm:last-child { border-bottom: none; }
+      #card-34 .marquee { margin-top: 0; }
+      #card-34 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; padding: 0 64px; }
+      #card-34 .stat .num { font-size: 50px; }
+      #card-34 .footm { padding-bottom: 42px; }
+
+      /* ============ 9:16 收尾工单页 ============ */
+      #card-916 { display: grid; grid-template-rows: auto 1fr auto auto auto; gap: 30px; padding: 46px 52px 40px; }
+      #card-916 .sec-head { display: grid; gap: 14px; justify-items: center; text-align: center; }
+      #card-916 .title { font-size: 52px; }
+      #card-916 .hero { border: 2px solid #111827; padding: 40px 38px; display: grid; align-content: space-evenly; min-height: 0; }
+      #card-916 .hero .num { font-size: 225px; color: #FFFFFF; }
+      #card-916 .hero .num small { font-size: 0.45em; }
+      #card-916 .hero .note { font-size: 23px; }
+      #card-916 .hero .mini { font: 500 17px "IBM Plex Mono", "Noto Sans SC", monospace; color: rgba(255, 255, 255, 0.55); border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 15px; }
+      #card-916 .wstats { display: grid; gap: 18px; }
+      #card-916 .wstat { display: flex; align-items: baseline; gap: 20px; padding: 20px 28px; }
+      #card-916 .wstat .num { font-size: 54px; color: #3B82F6; }
+      #card-916 .wstat .num small { font-size: 0.5em; }
+      #card-916 .wstat .nt { font-family: "Open Sans", "Noto Sans SC", sans-serif; font-size: 20px; color: rgba(17, 24, 39, 0.68); }
+      #card-916 .ctab { padding: 30px 36px; display: grid; gap: 20px; }
+      #card-916 .ctab .ct { font: 700 26px/1.5 "Noto Sans SC", sans-serif; color: #FFFFFF; }
+      #card-916 .ctab .btnrow { display: flex; justify-content: space-between; align-items: center; }
+      #card-916 .ctab .mono { font: 700 18px "IBM Plex Mono", monospace; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.6); }
+      #card-916 .ctab .btnb { padding: 10px 24px; font-size: 20px; }
+      #card-916 .footm { font-size: 16px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">SOCIAL-CARD</span>
+      <div class="zoomer">
+        <button id="zoomOut" title="缩小">−</button>
+        <span class="zoomval" id="zoomVal">100%</span>
+        <button id="zoomIn" title="放大">＋</button>
+        <button id="zoom100" title="实际大小">1:1</button>
+        <button id="zoomFit" title="适配全部物料">适配</button>
+      </div>
+      <div class="topbar-right">
+        <span class="howto">拖拽平移 · Ctrl+滚轮缩放 · 预览确认后逐张下载</span>
+        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">我是不如怀念</a>
+      </div>
+    </header>
+
+    <div id="surface">
+      <div id="world">
+        <div class="world-bg"></div>
+
+        <section class="board" style="left: 0; top: 0;">
+          <div class="board-label">
+            <span>social-card-2.35-openrouter</span>
+            <span class="chip-sh">2.35:1 · 2350×1000 · 半调横幅</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-235" class="card" style="width:2350px;height:1000px">
+            <div class="meta">
+              <span>HALFTONE — DOT-ARTIFACT — RETRO-TECH</span>
+              <span>OPENROUTER · STATE OF AI 2026</span>
+            </div>
+            <div class="main">
+              <div class="l">
+                <h1 class="title">AI 的主要用户，<br />换成了<span class="blue">程序</span></h1>
+                <p class="sub">全年 3.13Q token 从 OpenRouter 流过——半调网点之间的灰度，就是这一年的密度。</p>
+                <div class="btnrow">
+                  <span class="btnb">翻开工单 REPORT #2026</span>
+                  <span class="btng">3.13Q TOKENS</span>
+                </div>
+              </div>
+              <div class="hero ht-dark">
+                <p class="key w">// AGENT SHARE</p>
+                <p class="num">79<small>%</small></p>
+                <p class="note w">调用量来自 Agent，不再是人问 AI 答</p>
+                <p class="mini"># main caller: agent, not human</p>
+              </div>
+            </div>
+            <div class="marquee">
+              <span>DOT BY DOT</span>
+              <span>PIXEL BY PIXEL</span>
+              <span>SHADE BY SHADE</span>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 2470px; top: 0;">
+          <div class="board-label">
+            <span>social-card-16-9-openrouter</span>
+            <span class="chip-sh">16:9 · 1920×1080 · 工单页</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-169" class="card" style="width:1920px;height:1080px">
+            <div class="sec-head">
+              <p class="sec">PRINT RUN <span class="dash">—</span> 年度工单</p>
+              <h1 class="title">AI 的主要用户，换成了<span class="blue">程序</span></h1>
+            </div>
+            <div class="ticket ht-dark">
+              <div class="thead">
+                <p class="tid">REPORT #2026 · OPENROUTER 年度工单</p>
+                <span class="statusp">IN PROGRESS</span>
+              </div>
+              <div class="trows">
+                <div class="trow">
+                  <p class="tkey">PHASE 01 · agent_takeover</p>
+                  <div class="tm">
+                    <p class="tmain">Agent 接管调用——人问 AI 答的时代结束</p>
+                    <p class="tsub">调用方变成了程序，工作流要为"被程序调用"重新设计</p>
+                  </div>
+                  <span class="valp">79%</span>
+                </div>
+                <div class="trow">
+                  <p class="tkey">PHASE 02 · trial_cost</p>
+                  <div class="tm">
+                    <p class="tmain">便宜到可以试错——$0.88 → $0.14</p>
+                    <p class="tsub">试错成本不再是门槛，先用贵模型验证想法</p>
+                  </div>
+                  <span class="valp">-84%</span>
+                </div>
+                <div class="trow">
+                  <p class="tkey">PHASE 03 · cache_first</p>
+                  <div class="tm">
+                    <p class="tmain">缓存大于一切——提示词缓存是第一杠杆</p>
+                    <p class="tsub">比换模型（28 个点）更狠，路由优化省出一截</p>
+                  </div>
+                  <span class="valp">33pts</span>
+                </div>
+                <div class="trow">
+                  <p class="tkey">PHASE 04 · routing</p>
+                  <div class="tm">
+                    <p class="tmain">护城河在路由层——多模型 · 缓存 · 输入结构</p>
+                    <p class="tsub">别把工作流绑死在任何一家模型上</p>
+                  </div>
+                  <span class="valp">44个</span>
+                </div>
+              </div>
+            </div>
+            <div class="stats">
+              <section class="frame stat"><p class="num">3.13<small>Q</small></p><p class="minicaps">TOTAL TOKENS</p></section>
+              <section class="frame stat"><p class="num">-84<small>%</small></p><p class="minicaps">PRICE DROP</p></section>
+              <section class="frame stat"><p class="num">82<small>%</small></p><p class="minicaps">NEW MODELS</p></section>
+              <section class="frame stat"><p class="num">44<small>个</small></p><p class="minicaps">PER QUARTER</p></section>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 0; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-1-1-openrouter</span>
+            <span class="chip-sh">1:1 · 1800×1800 · spec 表页</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-11" class="card" style="width:1800px;height:1800px">
+            <div class="sec-head">
+              <p class="sec">SPEC SHEET <span class="dash">—</span> 全年规格表</p>
+              <h1 class="title">AI 的主要用户，换成了<span class="blue">程序</span></h1>
+            </div>
+            <div class="spec frame">
+              <div class="srow hi"><p class="skey">agent_share<span class="sd">调用量来自 Agent，不再是人问 AI 答</span></p><p class="sval">79%</p></div>
+              <div class="srow"><p class="skey">total_tokens<span class="sd">全年 token 总调用量，第一条 AI 供应链</span></p><p class="sval">3.13Q</p></div>
+              <div class="srow"><p class="skey">price_drop<span class="sd">token 均价一年腰斩再腰斩</span></p><p class="sval">-84% · $0.88 → $0.14</p></div>
+              <div class="srow"><p class="skey">new_model_share<span class="sd">用量来自发布不到 3 个月的新模型</span></p><p class="sval">82%</p></div>
+              <div class="srow"><p class="skey">models_per_quarter<span class="sd">大户平均每季度试用，选型变组合</span></p><p class="sval">44 个</p></div>
+              <div class="srow"><p class="skey">zdr_enterprise<span class="sd">企业客户零数据保留，一年前只有 9%</span></p><p class="sval">9% → 22%</p></div>
+              <div class="srow"><p class="skey">cache_save<span class="sd">提示词缓存，第一杠杆</span></p><p class="sval">33 pts</p></div>
+              <div class="srow"><p class="skey">model_switch<span class="sd">只靠换模型的收益，第二杠杆</span></p><p class="sval">28 pts</p></div>
+            </div>
+            <div class="marquee">
+              <span>DOT BY DOT</span>
+              <span>PIXEL BY PIXEL</span>
+              <span>SHADE BY SHADE</span>
+            </div>
+            <div class="actions">
+              <span class="btnb">cache-first</span>
+              <span class="btng">heavy-input</span>
+              <span class="btng">multi-route</span>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 1920px; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-3-4-openrouter</span>
+            <span class="chip-sh">3:4 · 1500×2000 · 对印双卡页</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-34" class="card" style="width:1500px;height:2000px">
+            <div class="sec-head">
+              <p class="sec">SIDE BY SIDE <span class="dash">—</span> 对印</p>
+              <h1 class="title">AI 的主要用户，换成了<span class="blue">程序</span></h1>
+            </div>
+            <div class="dual">
+              <section class="frame pane">
+                <p class="key">// AGENT SHARE</p>
+                <p class="num blue">79<small>%</small></p>
+                <p class="note">调用量来自 Agent，不再是人问 AI 答</p>
+                <div class="cks">
+                  <div class="ckrow"><span class="ck"></span><p class="t">调用方变成了程序</p></div>
+                  <div class="ckrow"><span class="ck"></span><p class="t">人问 AI 答的时代结束</p></div>
+                  <div class="ckrow"><span class="ck"></span><p class="t">工作流要为"被程序调用"重新设计</p></div>
+                </div>
+              </section>
+              <section class="ht-dark pane" style="border: 2px solid #111827;">
+                <p class="key w">// PRICE DROP</p>
+                <p class="num" style="color:#FFFFFF">-84<small>%</small></p>
+                <p class="note w">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p>
+                <div class="srowm-wrap" style="border-top: 1px solid rgba(255,255,255,0.3); margin-top: 20px; padding-top: 6px;">
+                  <div class="srowm"><p class="k">new_models</p><p class="v">82%</p></div>
+                  <div class="srowm"><p class="k">per_quarter</p><p class="v">44 个</p></div>
+                </div>
+              </section>
+            </div>
+            <div class="marquee">
+              <span>DOT BY DOT</span>
+              <span>PIXEL BY PIXEL</span>
+              <span>SHADE BY SHADE</span>
+            </div>
+            <div class="stats">
+              <section class="frame stat"><p class="num">3.13<small>Q</small></p><p class="minicaps">TOTAL TOKENS</p></section>
+              <section class="frame stat"><p class="num">82<small>%</small></p><p class="minicaps">NEW MODELS</p></section>
+              <section class="frame stat"><p class="num">44<small>个</small></p><p class="minicaps">PER QUARTER</p></section>
+              <section class="frame stat"><p class="num">9→22<small>%</small></p><p class="minicaps">ZDR ENTERPRISE</p></section>
+            </div>
+            <p class="footm">DITHER — DOT-PATTERN RENDERING · OPENROUTER · 2026</p>
+          </main>
+        </section>
+
+        <section class="board" style="left: 3540px; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-9-16-openrouter</span>
+            <span class="chip-sh">9:16 · 1080×1920 · 收尾工单页</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-916" class="card" style="width:1080px;height:1920px">
+            <div class="sec-head">
+              <p class="sec">FINAL RUN <span class="dash">—</span> 收尾工单</p>
+              <h1 class="title">AI 的主要用户，换成了<span class="blue">程序</span></h1>
+            </div>
+            <div class="hero ht-dark">
+              <p class="key w">// AGENT SHARE</p>
+              <p class="num">79<small>%</small></p>
+              <p class="note w">全年 3.13 千万亿 token 的调用量，近八成来自 Agent</p>
+              <p class="mini"># main caller: agent, not human · price: $0.88 → $0.14</p>
+            </div>
+            <div class="wstats">
+              <section class="frame wstat"><p class="num">-84<small>%</small></p><p class="nt">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p></section>
+              <section class="frame wstat"><p class="num">82<small>%</small></p><p class="nt">用量来自发布不到 3 个月的新模型</p></section>
+              <section class="frame wstat"><p class="num">44<small>个</small></p><p class="nt">大户平均每季度试用的模型数</p></section>
+            </div>
+            <div class="ctab ht-dark" style="border: 2px solid #111827;">
+              <p class="ct">三个动作 —— 缓存优先 · 输入重负载 · 多模型路由</p>
+              <div class="btnrow">
+                <p class="mono">CACHE FIRST · HEAVY INPUT · MULTI-ROUTE</p>
+                <span class="btnb">REPORT #2026</span>
+              </div>
+            </div>
+            <p class="footm">DITHER — DOT-PATTERN RENDERING · 2026</p>
+          </main>
+        </section>
+
+      </div>
+    </div>
+    <div id="test-status"></div>
+
+    <script>
+      (function () {
+        var surface = document.getElementById('surface');
+        var world = document.getElementById('world');
+        var zoomVal = document.getElementById('zoomVal');
+        var tx = 0, ty = 0, z = 1;
+
+        function apply() {
+          world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+          zoomVal.textContent = Math.round(z * 100) + '%';
+        }
+        function clampZoom(v) { return Math.min(Math.max(v, 0.08), 2); }
+        function zoomAt(f, cx, cy) {
+          var nz = clampZoom(z * f);
+          if (nz === z) return;
+          tx = cx - (cx - tx) * (nz / z);
+          ty = cy - (cy - ty) * (nz / z);
+          z = nz; apply();
+        }
+        function fitAll() {
+          var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          document.querySelectorAll('.board').forEach(function (b) {
+            minX = Math.min(minX, b.offsetLeft); minY = Math.min(minY, b.offsetTop);
+            maxX = Math.max(maxX, b.offsetLeft + b.offsetWidth);
+            maxY = Math.max(maxY, b.offsetTop + b.offsetHeight);
+          });
+          var pad = 80;
+          var vw = surface.clientWidth, vh = surface.clientHeight;
+          z = clampZoom(Math.min((vw - pad * 2) / (maxX - minX), (vh - pad * 2) / (maxY - minY), 1));
+          tx = (vw - (maxX - minX) * z) / 2 - minX * z;
+          ty = (vh - (maxY - minY) * z) / 2 - minY * z;
+          apply();
+        }
+
+        var drag = null;
+        surface.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.dl')) return;
+          drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+          surface.setPointerCapture(e.pointerId);
+          surface.classList.add('dragging');
+        });
+        surface.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          tx = drag.tx + (e.clientX - drag.x);
+          ty = drag.ty + (e.clientY - drag.y);
+          apply();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) {
+          surface.addEventListener(t, function () { drag = null; surface.classList.remove('dragging'); });
+        });
+        surface.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          if (e.ctrlKey || e.metaKey) {
+            zoomAt(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY);
+          } else {
+            tx -= e.deltaX; ty -= e.deltaY; apply();
+          }
+        }, { passive: false });
+
+        document.getElementById('zoomOut').addEventListener('click', function () {
+          zoomAt(1 / 1.25, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoomIn').addEventListener('click', function () {
+          zoomAt(1.25, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoom100').addEventListener('click', function () {
+          zoomAt(1 / z, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoomFit').addEventListener('click', fitAll);
+        window.addEventListener('resize', fitAll);
+        window.addEventListener('load', fitAll);
+        fitAll();
+      })();
+
+      document.querySelectorAll('.dl').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var status = btn.closest('.board-label').querySelector('.status');
+          status.textContent = 'exporting...';
+          try {
+            var result = await snapdom(document.getElementById(btn.dataset.target), { scale: 2 });
+            await result.download({ format: 'png', filename: btn.dataset.filename });
+            status.textContent = 'done';
+          } catch (e) {
+            status.textContent = 'error: ' + e.message;
+          }
+        });
+      });
+    </script>
+    <!-- snapdom 从技能 assets/ 相对引用：examples/<风格>/<内容>/ → ../../assets/，安装后目录结构不变，随技能整体分发 -->
+    <script src="../../../assets/snapdom.js"></script>
+    <script>
+      if (location.hash === '#selftest') {
+        window.addEventListener('load', async function () {
+          var status = document.getElementById('test-status');
+          try {
+            await new Promise(function (r) { setTimeout(r, 1800); });
+            var ids = ['card-235', 'card-169', 'card-11', 'card-34', 'card-916'];
+            var parts = ['SELFTEST_OK'];
+            for (var i = 0; i < ids.length; i++) {
+              var r = await snapdom(document.getElementById(ids[i]), { scale: 1, embedFonts: false });
+              var c = await r.toCanvas();
+              parts.push(ids[i] + '=' + c.width + 'x' + c.height);
+            }
+            status.textContent = parts.join(' ');
+          } catch (e) {
+            status.textContent = 'SELFTEST_FAIL ' + e.message;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

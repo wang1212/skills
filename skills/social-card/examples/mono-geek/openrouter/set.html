@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>social-card · examples · mono-geek · openrouter</title>
+    <!-- 五比例全套示例：OpenRouter State of AI 2026 素材 × mono-geek 风格包
+         终端原生语法（不是"页面+终端点缀"）：宽幅=全卡终端横幅 / tmux 窗格仪表盘；
+         方形·竖幅=geek 文档（man page / git changelog + diffstat）；竖长=交互式会话。
+         亮暗二分：终端形态吃深色底，文档形态吃纸面色底 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #E9EBEE; }
+
+      .topbar {
+        position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50;
+        display: flex; align-items: center; gap: 20px;
+        padding: 0 20px;
+        background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(28, 25, 23, 0.12);
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font: 700 14px "JetBrains Mono", monospace;
+        letter-spacing: 0.12em; color: #1C1917;
+      }
+      .brand::before { content: ""; width: 10px; height: 10px; background: #37F712; border: 1px solid #1C1917; }
+      .zoomer { display: flex; align-items: center; gap: 8px; }
+      .zoomer button {
+        font: 700 14px "JetBrains Mono", monospace; color: #57606A;
+        background: transparent; border: 1px solid rgba(28, 25, 23, 0.18);
+        border-radius: 6px; padding: 4px 10px; cursor: pointer;
+      }
+      .zoomer button:hover { background: rgba(28, 25, 23, 0.06); }
+      .zoomer .zoomval { min-width: 46px; text-align: center; font: 400 12px "JetBrains Mono", monospace; color: #57606A; }
+      .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+      .howto { font: 400 13px "JetBrains Mono", monospace; letter-spacing: 0.06em; color: #57606A; }
+      .sig { font: 400 13px "JetBrains Mono", monospace; letter-spacing: 0.08em; color: #8B949E; text-decoration: none; }
+      .sig:hover { color: #00A6F4; }
+
+      #surface {
+        position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
+        overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+      }
+      #surface.dragging { cursor: grabbing; }
+      #world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .world-bg {
+        position: absolute; left: -3000px; top: -3000px; width: 12000px; height: 9000px;
+        background-image: radial-gradient(rgba(28, 25, 23, 0.15) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .board { position: absolute; }
+      .board-label {
+        display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px;
+        font: 700 14px "JetBrains Mono", monospace;
+        color: #1C1917; letter-spacing: 0.08em;
+      }
+      .chip-sh {
+        font: 400 12px "JetBrains Mono", monospace; color: #00A6F4;
+        border: 1px solid rgba(0, 166, 244, 0.45); border-radius: 4px; padding: 2px 8px;
+      }
+      .status { margin-left: auto; font: 400 11px "JetBrains Mono", monospace; color: #8B949E; }
+      .dl {
+        font: 700 13px "JetBrains Mono", monospace; color: #1C1917; background: #37F712;
+        border: 2px solid #1C1917; border-radius: 6px; padding: 5px 12px; cursor: pointer;
+        box-shadow: 3px 3px 0 rgba(28, 25, 23, 0.8);
+      }
+      .dl:hover { background: #4dff35; }
+      .dl:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(28, 25, 23, 0.8); }
+
+      .card {
+        position: relative; overflow: hidden; background: #E7E5E4;
+        box-shadow: 0 12px 36px rgba(28, 25, 23, 0.18);
+        font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace;
+        color: #1C1917;
+      }
+      .card, .card * { margin: 0; }
+      #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px "JetBrains Mono", monospace; color: #00A6F4; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; }
+
+      /* ===== 风格组件 ===== */
+      .hl { background: #37F712; color: #1C1917; padding: 0 0.16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .mk { font: 700 24px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: #00A6F4; }
+      .title { font-weight: 900; color: #1C1917; }
+      /* 终端原语：标题栏 / 会话行 / 虚线输出行 / 绿色状态栏 */
+      .tbar { display: flex; align-items: center; gap: 8px; padding: 15px 24px; border-bottom: 1px solid rgba(231, 229, 228, 0.16); }
+      .tdot { width: 11px; height: 11px; border-radius: 50%; background: #78716B; }
+      .ttitle { margin-left: auto; font: 400 15px "JetBrains Mono", monospace; letter-spacing: 0.06em; color: rgba(231, 229, 228, 0.55); }
+      .cmdline { font-family: "Space Mono", "Noto Sans SC", monospace; color: #00A6F4; }
+      .outline { font-family: "Space Mono", "Noto Sans SC", monospace; color: rgba(231, 229, 228, 0.5); }
+      .okc { color: #37F712; }
+      .orow { display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid rgba(231, 229, 228, 0.14); }
+      .orow .k { font-family: "JetBrains Mono", monospace; color: #00A6F4; }
+      .orow .lead { flex: 1; border-bottom: 2px dotted rgba(231, 229, 228, 0.35); transform: translateY(-8px); margin: 0 8px; }
+      .orow .v { color: #FFFFFF; font-weight: 700; }
+      .orow .vx { font-family: "Noto Sans SC", sans-serif; color: rgba(231, 229, 228, 0.62); }
+      .sbar { background: #37F712; color: #1C1917; display: flex; justify-content: space-between; align-items: center; }
+      .sbar .acts { font-weight: 700; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .sbar .mono { font: 700 22px "JetBrains Mono", monospace; letter-spacing: 0.12em; }
+
+      /* ============ 2.35:1 全卡终端 · 年度报告横幅 ============ */
+      #card-235 { display: grid; grid-template-rows: auto 1fr auto; background: #1C1917; color: #E7E5E4; }
+      #card-235 .tbody { padding: 34px 64px; display: grid; align-content: space-evenly; gap: 28px; }
+      #card-235 .cmdline { font-size: 26px; }
+      #card-235 .headgrid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 56px; align-items: center; }
+      #card-235 .motd { font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 84px; line-height: 1.24; color: #FFFFFF; }
+      #card-235 .motd .hl { padding: 0 24px; }
+      #card-235 .motdsub { font-family: "Noto Sans SC", sans-serif; font-size: 26px; line-height: 1.6; color: rgba(231, 229, 228, 0.55); margin-top: 26px; }
+      #card-235 .cmt { display: grid; gap: 18px; align-content: center; border-left: 2px solid rgba(55, 247, 18, 0.55); padding-left: 34px; }
+      #card-235 .cmt p { font: 400 24px/1.6 "Space Mono", "Noto Sans SC", monospace; color: rgba(231, 229, 228, 0.6); }
+      #card-235 .cmt .key { color: #37F712; }
+      #card-235 .orows { display: grid; }
+      #card-235 .orow { padding: 17px 0; font-size: 28px; }
+      #card-235 .orow .v { font: 700 50px "Space Mono", "Noto Sans SC", monospace; }
+      #card-235 .orow .vx { font-size: 25px; }
+      #card-235 .sbar { padding: 20px 64px; }
+      #card-235 .sbar .acts { font-size: 26px; }
+      #card-235 .sbar .mono { font-size: 24px; }
+
+      /* ============ 16:9 tmux 窗格仪表盘 ============ */
+      #card-169 { display: grid; grid-template-rows: auto 1fr auto; background: #1C1917; color: #E7E5E4; }
+      #card-169 .tstrip { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; background: rgba(231, 229, 228, 0.07); font: 400 23px "JetBrains Mono", monospace; color: #37F712; }
+      #card-169 .tstrip .right { color: rgba(231, 229, 228, 0.55); }
+      #card-169 .panes { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 16px; padding: 18px 22px; min-height: 0; }
+      #card-169 .pane { border: 2px solid rgba(231, 229, 228, 0.22); border-radius: 6px; padding: 30px 36px; display: grid; gap: 18px; min-height: 0; }
+      #card-169 .pane .lb { font: 700 20px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.12em; color: #00A6F4; }
+      #card-169 .mainpane { align-content: space-between; }
+      #card-169 .mainpane .title { font-size: 70px; line-height: 1.3; color: #FFFFFF; }
+      #card-169 .mainpane .title .hl { padding: 0 18px; }
+      #card-169 .mainpane .sub { font-family: "Noto Sans SC", sans-serif; font-size: 23px; line-height: 1.6; color: rgba(231, 229, 228, 0.55); }
+      #card-169 .mainpane .echo { font: 700 29px "Space Mono", "Noto Sans SC", monospace; color: #37F712; }
+      #card-169 .mainpane .echo .dim2 { color: rgba(231, 229, 228, 0.55); }
+      #card-169 .mainpane .minis { display: grid; }
+      #card-169 .mainpane .orow { padding: 14px 0; font-size: 24px; }
+      #card-169 .mainpane .orow .v { font-size: 30px; }
+      #card-169 .side { display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 16px; min-height: 0; }
+      #card-169 .sp { padding: 20px 30px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; justify-items: start; }
+      #card-169 .sp .num { font: 700 100px "Space Mono", "Noto Sans SC", monospace; line-height: 1.15; letter-spacing: -0.02em; color: #FFFFFF; align-self: center; }
+      #card-169 .sp .num .gk { color: #37F712; }
+      #card-169 .sp .nt { font-family: "Noto Sans SC", sans-serif; font-size: 21px; line-height: 1.5; color: rgba(231, 229, 228, 0.55); align-self: end; }
+      #card-169 .sbar { padding: 18px 40px; }
+      #card-169 .sbar .acts { font-size: 24px; }
+      #card-169 .sbar .mono { font-size: 22px; }
+
+      /* ============ 1:1 man page ============ */
+      #card-11 { padding: 104px 132px; display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 42px; }
+      #card-11 .manhead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #1C1917; padding-bottom: 20px; font: 400 23px "Space Mono", monospace; color: #1C1917; }
+      #card-11 .seclabel { font: 700 22px "JetBrains Mono", monospace; letter-spacing: 0.2em; color: #00A6F4; }
+      #card-11 .sec { display: grid; gap: 18px; }
+      #card-11 .nameline { font: 700 56px "Space Mono", "Noto Sans SC", monospace; line-height: 1.35; color: #1C1917; }
+      #card-11 .nameline .hl { padding: 0 18px; }
+      #card-11 .syn { display: flex; align-items: baseline; gap: 52px; }
+      #card-11 .bignum { font: 700 195px "Space Mono", "Noto Sans SC", monospace; line-height: 1; letter-spacing: -0.03em; color: #1C1917; }
+      #card-11 .bignum .hlu { background: #37F712; padding: 0 18px; }
+      #card-11 .snote { display: grid; gap: 12px; font: 400 25px/1.6 "Space Mono", "Noto Sans SC", monospace; color: #78716B; }
+      #card-11 .opts { display: grid; align-content: space-evenly; }
+      #card-11 .opt { display: flex; align-items: baseline; gap: 20px; padding: 22px 0; border-bottom: 2px solid rgba(28, 25, 23, 0.4); font-family: "Space Mono", "Noto Sans SC", monospace; }
+      #card-11 .opt:last-child { border-bottom: none; }
+      #card-11 .opt .k { font-weight: 700; font-size: 32px; color: #00A6F4; }
+      #card-11 .opt .lead { flex: 1; border-bottom: 2px dotted rgba(120, 113, 107, 0.55); transform: translateY(-8px); margin: 0 10px; }
+      #card-11 .opt .v { font-weight: 700; font-size: 40px; color: #1C1917; }
+      #card-11 .see { font: 700 36px "Space Mono", "Noto Sans SC", monospace; color: #1C1917; }
+      #card-11 .see .hl { padding: 0 14px; }
+      #card-11 .manfoot { display: flex; justify-content: space-between; border-top: 3px solid #1C1917; padding-top: 20px; font: 400 22px "Space Mono", "Noto Sans SC", monospace; color: #78716B; }
+
+      /* ============ 3:4 changelog + diffstat ============ */
+      #card-34 { padding: 88px 102px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 32px; }
+      #card-34 .chead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1C1917; padding-bottom: 24px; }
+      #card-34 .chead .ct { font: 700 64px "Space Mono", monospace; color: #1C1917; }
+      #card-34 .chead .cm { font: 400 22px "JetBrains Mono", monospace; color: #78716B; }
+      #card-34 .rel { display: grid; gap: 16px; justify-items: start; }
+      #card-34 .rtag { font: 700 26px "JetBrains Mono", "Noto Sans SC", monospace; color: #00A6F4; }
+      #card-34 .title { font-size: 62px; line-height: 1.3; }
+      #card-34 .title .hl { padding: 0 16px; }
+      #card-34 .entries { display: grid; align-content: space-evenly; }
+      #card-34 .entry { display: grid; grid-template-columns: auto 1fr; gap: 26px; padding: 22px 0; border-bottom: 2px solid rgba(28, 25, 23, 0.35); align-content: center; }
+      #card-34 .entry:last-child { border-bottom: none; }
+      #card-34 .entry .sign { font: 700 36px "Space Mono", monospace; line-height: 1.2; align-self: start; }
+      #card-34 .entry .sign.add { color: #00A63D; }
+      #card-34 .entry .sign.mod { color: #00A6F4; }
+      #card-34 .entry .eb { display: grid; gap: 8px; }
+      #card-34 .entry .ekey { font: 700 23px "JetBrains Mono", monospace; color: #78716B; }
+      #card-34 .entry .emain { font-weight: 700; font-size: 30px; line-height: 1.5; color: #1C1917; }
+      #card-34 .entry .emain .hl { padding: 0 12px; }
+      #card-34 .entry .esub { font-family: "Noto Sans SC", sans-serif; font-size: 22px; line-height: 1.5; color: #78716B; }
+      #card-34 .diffstat { background: #FFFFFF; border: 2px solid #1C1917; border-radius: 8px; box-shadow: 5px 5px 0 rgba(28, 25, 23, 0.15); padding: 22px 28px; display: grid; gap: 14px; }
+      #card-34 .diffstat .dl1 { display: flex; justify-content: space-between; align-items: baseline; }
+      #card-34 .diffstat .dsum { font: 400 21px "JetBrains Mono", "Noto Sans SC", monospace; color: #78716B; }
+      #card-34 .diffstat .dval { font: 700 26px "JetBrains Mono", "Noto Sans SC", monospace; color: #1C1917; }
+      #card-34 .diffstat .dval .plus { color: #00A63D; }
+      #card-34 .diffstat .dval .minus { color: #FF2157; }
+      #card-34 .diffstat .bars { display: flex; gap: 5px; }
+      #card-34 .diffstat .bars i { width: 30px; height: 16px; border-radius: 2px; }
+      #card-34 .diffstat .bars i.g { background: #37F712; }
+      #card-34 .diffstat .bars i.r { background: #FF2157; }
+      #card-34 .footnote { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #1C1917; padding-top: 24px; }
+      #card-34 .footnote .acts { font-weight: 700; font-size: 25px; color: #1C1917; }
+      #card-34 .footnote .mono { font: 700 21px "JetBrains Mono", monospace; letter-spacing: 0.12em; color: #78716B; }
+
+      /* ============ 9:16 交互式终端会话 ============ */
+      #card-916 { display: grid; grid-template-rows: auto 1fr auto; background: #1C1917; color: #E7E5E4; }
+      #card-916 .tbody { padding: 34px 46px; display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 26px; }
+      #card-916 .lead { display: grid; gap: 10px; }
+      #card-916 .cmdline { font-size: 25px; }
+      #card-916 .heropane { border: 2px solid rgba(231, 229, 228, 0.22); border-radius: 8px; padding: 30px 36px; display: grid; gap: 16px; align-content: center; }
+      #card-916 .herolb { font: 700 22px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: #00A6F4; }
+      #card-916 .heronum { font: 700 360px "Space Mono", "Noto Sans SC", monospace; line-height: 1; letter-spacing: -0.04em; color: #37F712; }
+      #card-916 .herocap { font-family: "Noto Sans SC", sans-serif; font-size: 26px; line-height: 1.65; color: #E7E5E4; }
+      #card-916 .session { display: grid; align-content: space-evenly; min-height: 0; }
+      #card-916 .qg { display: grid; gap: 8px; }
+      #card-916 .qg .cmdline { font-size: 24px; }
+      #card-916 .qg .ans { font: 400 24px/1.5 "Space Mono", "Noto Sans SC", monospace; color: rgba(231, 229, 228, 0.7); }
+      #card-916 .qg .ans .arr { color: #00A6F4; }
+      #card-916 .qg .ans .v { color: #FFFFFF; font-weight: 700; font-size: 30px; }
+      #card-916 .typed { display: grid; gap: 10px; }
+      #card-916 .typed .cmdline { font-size: 26px; font-weight: 700; color: #37F712; }
+      #card-916 .typed .done { font-family: "Space Mono", "Noto Sans SC", monospace; color: #00A6F4; font-size: 23px; }
+      #card-916 .cursorline { font: 700 26px "Space Mono", monospace; color: #37F712; }
+      #card-916 .sbar { padding: 18px 46px; }
+      #card-916 .sbar .acts { font-size: 24px; }
+      #card-916 .sbar .mono { font-size: 21px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">SOCIAL-CARD</span>
+      <div class="zoomer">
+        <button id="zoomOut" title="缩小">−</button>
+        <span class="zoomval" id="zoomVal">100%</span>
+        <button id="zoomIn" title="放大">＋</button>
+        <button id="zoom100" title="实际大小">1:1</button>
+        <button id="zoomFit" title="适配全部物料">适配</button>
+      </div>
+      <div class="topbar-right">
+        <span class="howto">拖拽平移 · Ctrl+滚轮缩放 · 预览确认后逐张下载</span>
+        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">我是不如怀念</a>
+      </div>
+    </header>
+
+    <div id="surface">
+      <div id="world">
+        <div class="world-bg"></div>
+
+        <section class="board" style="left: 0; top: 0;">
+          <div class="board-label">
+            <span>social-card-2.35-openrouter</span>
+            <span class="chip-sh">2.35:1 · 2350×1000 · 全卡终端</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-235" class="card" style="width:2350px;height:1000px">
+            <div class="tbar">
+              <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+              <span class="ttitle">openrouter — state-of-ai · 2026 annual report</span>
+            </div>
+            <div class="tbody">
+              <p class="cmdline">$ cat state-of-ai-2026.summary</p>
+              <div class="headgrid">
+                <div>
+                  <h1 class="motd">AI 的主要用户，换成了<span class="hl">程序</span></h1>
+                  <p class="motdsub">模型供应链的第一份年度账单——调用方不再是人，工作流要为"被程序调用"重新设计。</p>
+                </div>
+                <div class="cmt">
+                  <p># 全年 3.13Q token 从 OpenRouter 流过</p>
+                  <p># 人问 AI 答的时代结束了</p>
+                  <p># main caller: <span class="key">agent</span>, not human</p>
+                </div>
+              </div>
+              <div class="orows">
+                <div class="orow"><span class="okc">✓</span><span class="k">agent_share</span><span class="lead"></span><span class="v">79%</span><span class="vx">调用量来自 Agent，不再是人问 AI 答</span></div>
+                <div class="orow"><span class="okc">✓</span><span class="k">total_tokens</span><span class="lead"></span><span class="v">3.13Q</span><span class="vx">全年 token 总调用量，第一条 AI 供应链</span></div>
+                <div class="orow"><span class="okc">✓</span><span class="k">price_drop</span><span class="lead"></span><span class="v">-84%</span><span class="vx">token 均价 $0.88 → $0.14，一年腰斩再腰斩</span></div>
+                <div class="orow"><span class="okc">✓</span><span class="k">new_model_share</span><span class="lead"></span><span class="v">82%</span><span class="vx">用量来自发布不到 3 个月的新模型</span></div>
+              </div>
+            </div>
+            <div class="sbar">
+              <p class="acts">超级个体的三个动作 —— 缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="mono">3.13Q TOKENS / YEAR</p>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 2470px; top: 0;">
+          <div class="board-label">
+            <span>social-card-16-9-openrouter</span>
+            <span class="chip-sh">16:9 · 1920×1080 · tmux 窗格</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-169" class="card" style="width:1920px;height:1080px">
+            <div class="tstrip">
+              <span>openrouter@2026:~/report</span>
+              <span class="right">state-of-ai · 4 panes</span>
+            </div>
+            <div class="panes">
+              <section class="pane mainpane">
+                <p class="lb">// MOTD</p>
+                <h1 class="title">AI 的主要用户，<br />换成了<span class="hl">程序</span></h1>
+                <p class="sub">模型供应链的第一份年度账单——调用方不再是人，工作流要为"被程序调用"重新设计。</p>
+                <p class="echo">&gt; 调用方变成了程序 <span class="dim2">—— 人问 AI 答的时代结束</span></p>
+                <div class="minis">
+                  <div class="orow"><span class="okc">✓</span><span class="k">zdr_enterprise</span><span class="lead"></span><span class="v">9% → 22%</span></div>
+                  <div class="orow"><span class="okc">✓</span><span class="k">models_per_quarter</span><span class="lead"></span><span class="v">44</span></div>
+                  <div class="orow"><span class="okc">✓</span><span class="k">cache_save</span><span class="lead"></span><span class="v">33pts</span></div>
+                </div>
+              </section>
+              <div class="side">
+                <section class="pane sp">
+                  <p class="lb">// AGENT SHARE</p>
+                  <p class="num"><span class="gk">79%</span></p>
+                  <p class="nt">调用量来自 Agent，不再是人问 AI 答</p>
+                </section>
+                <section class="pane sp">
+                  <p class="lb">// PRICE DROP</p>
+                  <p class="num">-84%</p>
+                  <p class="nt">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p>
+                </section>
+                <section class="pane sp">
+                  <p class="lb">// TOTAL VOLUME</p>
+                  <p class="num">3.13Q</p>
+                  <p class="nt">全年 token 总调用量，第一条 AI 供应链</p>
+                </section>
+              </div>
+            </div>
+            <div class="sbar">
+              <p class="mono">0:state-of-ai  1:agent*  2:price  3:tokens</p>
+              <p class="acts">缓存优先 · 输入重负载 · 多模型路由</p>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 0; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-1-1-openrouter</span>
+            <span class="chip-sh">1:1 · 1800×1800 · man page</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-11" class="card" style="width:1800px;height:1800px">
+            <div class="manhead">
+              <span>OPENROUTER(1)</span>
+              <span>State of AI 2026</span>
+              <span>OPENROUTER(1)</span>
+            </div>
+            <div class="sec">
+              <p class="seclabel">NAME</p>
+              <p class="nameline">agent_share —— <span class="hl">调用方变成了程序</span></p>
+            </div>
+            <div class="sec syn">
+              <p class="bignum"><span class="hlu">79%</span></p>
+              <div class="snote">
+                <p># 调用量来自 Agent，不再是人问 AI 答</p>
+                <p># 全年 3.13Q token · 第一条 AI 供应链</p>
+              </div>
+            </div>
+            <div class="opts">
+              <div class="opt"><span class="k">--price-collapse</span><span class="lead"></span><span class="v">-84% · $0.88 → $0.14</span></div>
+              <div class="opt"><span class="k">--new-models</span><span class="lead"></span><span class="v">82% · 发布 &lt;3 个月</span></div>
+              <div class="opt"><span class="k">--models-per-quarter</span><span class="lead"></span><span class="v">44 个 · 大户季均试用</span></div>
+            </div>
+            <div class="sec">
+              <p class="seclabel">SEE ALSO</p>
+              <p class="see"><span class="hl">cache-first(1)</span>, <span class="hl">heavy-input(1)</span>, <span class="hl">multi-route(1)</span></p>
+            </div>
+            <div class="manfoot">
+              <span>OpenRouter · State of AI 2026</span>
+              <span>2026 · 第 1/1 页</span>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 1920px; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-3-4-openrouter</span>
+            <span class="chip-sh">3:4 · 1500×2000 · changelog</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-34" class="card" style="width:1500px;height:2000px">
+            <div class="chead">
+              <p class="ct"># CHANGELOG</p>
+              <p class="cm">openrouter · state-of-ai · 2026</p>
+            </div>
+            <div class="rel">
+              <p class="rtag">## v2026 · 年度发布</p>
+              <h1 class="title">AI 的主要用户，换成了<span class="hl">程序</span></h1>
+            </div>
+            <div class="entries">
+              <div class="entry">
+                <p class="sign add">+</p>
+                <div class="eb">
+                  <p class="ekey">agent_takeover</p>
+                  <p class="emain">Agent 接管调用——人问 AI 答的时代结束，<span class="hl">调用方变成了程序</span>（<span class="hl">79%</span>）</p>
+                  <p class="esub">工作流要为"被程序调用"重新设计</p>
+                </div>
+              </div>
+              <div class="entry">
+                <p class="sign add">+</p>
+                <div class="eb">
+                  <p class="ekey">cache_economy</p>
+                  <p class="emain">缓存大于一切——提示词缓存省 <span class="hl">33 个点</span>，比换模型（28 个点）更狠</p>
+                  <p class="esub">提示词缓存是第一杠杆，模型迁移只是第二</p>
+                </div>
+              </div>
+              <div class="entry">
+                <p class="sign mod">~</p>
+                <div class="eb">
+                  <p class="ekey">model_churn</p>
+                  <p class="emain">多模型常态——大户平均每季度试用 <span class="hl">44 个</span>模型</p>
+                  <p class="esub">选型从押注变成组合</p>
+                </div>
+              </div>
+              <div class="entry">
+                <p class="sign mod">~</p>
+                <div class="eb">
+                  <p class="ekey">privacy_zdr</p>
+                  <p class="emain">隐私抬头——企业客户 ZDR 协议占比 <span class="hl">9% → 22%</span></p>
+                  <p class="esub">零数据保留需求一年翻倍，合规开始影响模型选择</p>
+                </div>
+              </div>
+            </div>
+            <div class="diffstat">
+              <div class="dl1">
+                <p class="dsum">4 files changed, 1 annual report rewritten</p>
+                <p class="dval"><span class="plus">3.13Q(++)</span> <span class="minus">-84%($0.88→$0.14)</span></p>
+              </div>
+              <div class="bars"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i></div>
+            </div>
+            <div class="footnote">
+              <p class="acts">超级个体的三个动作：缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="mono">OPENROUTER · 2026</p>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 3540px; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-9-16-openrouter</span>
+            <span class="chip-sh">9:16 · 1080×1920 · 终端会话</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-916" class="card" style="width:1080px;height:1920px">
+            <div class="tbar">
+              <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+              <span class="ttitle">openrouter — session</span>
+            </div>
+            <div class="tbody">
+              <div class="lead">
+                <p class="cmdline">$ openrouter report --year 2026</p>
+                <p class="outline">✓ fetch complete · 3.13Q tokens scanned · 5 metrics</p>
+              </div>
+              <div class="heropane">
+                <p class="herolb">// AGENT SHARE</p>
+                <p class="heronum">79%</p>
+                <p class="herocap">全年 3.13 千万亿 token 的调用量，<br />近八成来自 Agent，不再是人问 AI 答</p>
+              </div>
+              <div class="session">
+                <div class="qg">
+                  <p class="cmdline">$ query --metric price_drop</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">-84%</span> · $0.88 → $0.14，一年腰斩再腰斩</p>
+                </div>
+                <div class="qg">
+                  <p class="cmdline">$ query --metric new_model_share</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">82%</span> · 发布不到 3 个月的新模型</p>
+                </div>
+                <div class="qg">
+                  <p class="cmdline">$ query --metric models_per_quarter</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">44 个</span> · 大户每季度试用，选型变组合</p>
+                </div>
+                <div class="qg">
+                  <p class="cmdline">$ query --metric zdr_enterprise</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">9% → 22%</span> · 企业客户零数据保留</p>
+                </div>
+                <div class="qg">
+                  <p class="cmdline">$ query --metric cache_save</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">33pts</span> · 比换模型（28pts）更狠</p>
+                </div>
+              </div>
+              <div class="typed">
+                <p class="cmdline">$ cache-first &amp;&amp; heavy-input &amp;&amp; multi-route</p>
+                <p class="done">done. 3 actions ready.</p>
+              </div>
+              <p class="cursorline">$ ▊</p>
+            </div>
+            <div class="sbar">
+              <p class="acts">三个动作：缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="mono">$ 2026</p>
+            </div>
+          </main>
+        </section>
+
+      </div>
+    </div>
+    <div id="test-status"></div>
+
+    <script>
+      (function () {
+        var surface = document.getElementById('surface');
+        var world = document.getElementById('world');
+        var zoomVal = document.getElementById('zoomVal');
+        var tx = 0, ty = 0, z = 1;
+
+        function apply() {
+          world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+          zoomVal.textContent = Math.round(z * 100) + '%';
+        }
+        function clampZoom(v) { return Math.min(Math.max(v, 0.08), 2); }
+        function zoomAt(f, cx, cy) {
+          var nz = clampZoom(z * f);
+          if (nz === z) return;
+          tx = cx - (cx - tx) * (nz / z);
+          ty = cy - (cy - ty) * (nz / z);
+          z = nz; apply();
+        }
+        function fitAll() {
+          var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          document.querySelectorAll('.board').forEach(function (b) {
+            minX = Math.min(minX, b.offsetLeft); minY = Math.min(minY, b.offsetTop);
+            maxX = Math.max(maxX, b.offsetLeft + b.offsetWidth);
+            maxY = Math.max(maxY, b.offsetTop + b.offsetHeight);
+          });
+          var pad = 80;
+          var vw = surface.clientWidth, vh = surface.clientHeight;
+          z = clampZoom(Math.min((vw - pad * 2) / (maxX - minX), (vh - pad * 2) / (maxY - minY), 1));
+          tx = (vw - (maxX - minX) * z) / 2 - minX * z;
+          ty = (vh - (maxY - minY) * z) / 2 - minY * z;
+          apply();
+        }
+
+        var drag = null;
+        surface.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.dl')) return;
+          drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+          surface.setPointerCapture(e.pointerId);
+          surface.classList.add('dragging');
+        });
+        surface.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          tx = drag.tx + (e.clientX - drag.x);
+          ty = drag.ty + (e.clientY - drag.y);
+          apply();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) {
+          surface.addEventListener(t, function () { drag = null; surface.classList.remove('dragging'); });
+        });
+        surface.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          if (e.ctrlKey || e.metaKey) {
+            zoomAt(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY);
+          } else {
+            tx -= e.deltaX; ty -= e.deltaY; apply();
+          }
+        }, { passive: false });
+
+        document.getElementById('zoomOut').addEventListener('click', function () {
+          zoomAt(1 / 1.25, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoomIn').addEventListener('click', function () {
+          zoomAt(1.25, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoom100').addEventListener('click', function () {
+          zoomAt(1 / z, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoomFit').addEventListener('click', fitAll);
+        window.addEventListener('resize', fitAll);
+        window.addEventListener('load', fitAll);
+        fitAll();
+      })();
+
+      document.querySelectorAll('.dl').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var status = btn.closest('.board-label').querySelector('.status');
+          status.textContent = 'exporting...';
+          try {
+            var result = await snapdom(document.getElementById(btn.dataset.target), { scale: 2 });
+            await result.download({ format: 'png', filename: btn.dataset.filename });
+            status.textContent = 'done';
+          } catch (e) {
+            status.textContent = 'error: ' + e.message;
+          }
+        });
+      });
+    </script>
+    <!-- snapdom 从技能 assets/ 相对引用：examples/<风格>/<内容>/ → ../../assets/，安装后目录结构不变，随技能整体分发 -->
+    <script src="../../../assets/snapdom.js"></script>
+    <script>
+      if (location.hash === '#selftest') {
+        window.addEventListener('load', async function () {
+          var status = document.getElementById('test-status');
+          try {
+            await new Promise(function (r) { setTimeout(r, 1800); });
+            var ids = ['card-235', 'card-169', 'card-11', 'card-34', 'card-916'];
+            var parts = ['SELFTEST_OK'];
+            for (var i = 0; i < ids.length; i++) {
+              var r = await snapdom(document.getElementById(ids[i]), { scale: 1, embedFonts: false });
+              var c = await r.toCanvas();
+              parts.push(ids[i] + '=' + c.width + 'x' + c.height);
+            }
+            status.textContent = parts.join(' ');
+          } catch (e) {
+            status.textContent = 'SELFTEST_FAIL ' + e.message;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

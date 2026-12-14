@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>social-card · examples · neo-brutalism · openrouter</title>
+    <!-- 五比例全套示例：OpenRouter State of AI 2026 素材 × neo-brutalism 风格包
+         拼贴海报语法（不是"等分块阵"）：斜贴纸 + 硬投影块碰撞 + 非对称主块 + 变宽块阵 + 阶梯色带；
+         每个比例一种块体组织方式，等分网格只允许出现在最小粒度 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #E9EBEE; }
+
+      .topbar {
+        position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50;
+        display: flex; align-items: center; gap: 20px;
+        padding: 0 20px;
+        background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(28, 41, 60, 0.12);
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font: 700 14px "JetBrains Mono", monospace;
+        letter-spacing: 0.12em; color: #1C293C;
+      }
+      .brand::before { content: ""; width: 10px; height: 10px; background: #FDC800; border: 1px solid #1C293C; }
+      .zoomer { display: flex; align-items: center; gap: 8px; }
+      .zoomer button {
+        font: 700 14px "JetBrains Mono", monospace; color: #57606A;
+        background: transparent; border: 1px solid rgba(28, 41, 60, 0.18);
+        border-radius: 6px; padding: 4px 10px; cursor: pointer;
+      }
+      .zoomer button:hover { background: rgba(28, 41, 60, 0.06); }
+      .zoomer .zoomval { min-width: 46px; text-align: center; font: 400 12px "JetBrains Mono", monospace; color: #57606A; }
+      .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+      .howto { font: 400 13px "JetBrains Mono", monospace; letter-spacing: 0.06em; color: #57606A; }
+      .sig { font: 400 13px "JetBrains Mono", monospace; letter-spacing: 0.08em; color: #8B949E; text-decoration: none; }
+      .sig:hover { color: #432DD7; }
+
+      #surface {
+        position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
+        overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+      }
+      #surface.dragging { cursor: grabbing; }
+      #world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .world-bg {
+        position: absolute; left: -3000px; top: -3000px; width: 12000px; height: 9000px;
+        background-image: radial-gradient(rgba(28, 41, 60, 0.16) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .board { position: absolute; }
+      .board-label {
+        display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px;
+        font: 700 14px "JetBrains Mono", monospace;
+        color: #1C293C; letter-spacing: 0.08em;
+      }
+      .chip-sh {
+        font: 400 12px "JetBrains Mono", monospace; color: #432DD7;
+        border: 1px solid rgba(67, 45, 215, 0.45); border-radius: 4px; padding: 2px 8px;
+      }
+      .status { margin-left: auto; font: 400 11px "JetBrains Mono", monospace; color: #8B949E; }
+      .dl {
+        font: 700 13px "JetBrains Mono", monospace; color: #1C293C; background: #FDC800;
+        border: 2px solid #1C293C; border-radius: 6px; padding: 5px 12px; cursor: pointer;
+        box-shadow: 3px 3px 0 #1C293C;
+      }
+      .dl:hover { background: #FFDD33; }
+      .dl:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1C293C; }
+
+      .card {
+        position: relative; overflow: hidden; background: #FBFBF9;
+        box-shadow: 0 12px 36px rgba(28, 41, 60, 0.18);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: #1C293C;
+      }
+      .card, .card * { margin: 0; }
+      #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px "JetBrains Mono", monospace; color: #432DD7; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; }
+
+      /* ===== 风格组件：粗边框 + 硬投影 + 斜贴纸 ===== */
+      .blk { border: 4px solid #1C293C; border-radius: 8px; box-shadow: 10px 10px 0 #1C293C; background: #FFFFFF; }
+      .blk.yellow { background: #FDC800; }
+      .blk.purple { background: #432DD7; color: #FFFFFF; }
+      .blk.teal { background: #2DD4BF; }
+      .blk.pink { background: #F43F5E; color: #FFFFFF; }
+      .label { font: 700 22px "JetBrains Mono", monospace; letter-spacing: 0.14em; color: #1C293C; }
+      .purple .label, .pink .label { color: rgba(255, 255, 255, 0.82); }
+      .num { font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 900; line-height: 1; color: #1C293C; }
+      .purple .num, .pink .num { color: #FFFFFF; }
+      .num small { font-weight: 900; }
+      .note { color: rgba(28, 41, 60, 0.72); }
+      .purple .note, .pink .note { color: rgba(255, 255, 255, 0.85); }
+      .chip {
+        display: inline-block; font: 700 24px "JetBrains Mono", monospace; letter-spacing: 0.1em;
+        background: #FDC800; border: 3px solid #1C293C; border-radius: 4px; box-shadow: 5px 5px 0 #1C293C;
+        padding: 9px 20px; transform: rotate(-1deg); justify-self: start;
+      }
+      .stick {
+        display: inline-block; font: 700 22px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.06em;
+        background: #FDC800; color: #1C293C; border: 3px solid #1C293C; border-radius: 4px;
+        box-shadow: 5px 5px 0 #1C293C; padding: 8px 16px;
+      }
+      .title { font-weight: 900; color: #1C293C; }
+      .title em { font-style: normal; background: #432DD7; color: #FFFFFF; padding: 2px 24px 8px; border-radius: 8px; box-shadow: 8px 8px 0 #1C293C; display: inline-block; }
+      .footbar { background: #1C293C; color: #FBFBF9; display: flex; justify-content: space-between; align-items: center; }
+      .footbar .acts { font-weight: 700; }
+      .footbar .mono { font: 400 22px "JetBrains Mono", monospace; letter-spacing: 0.14em; color: #FDC800; }
+
+      /* ============ 2.35:1 拼贴宣言 ============ */
+      #card-235 { display: grid; grid-template-rows: auto 1fr auto; }
+      #card-235 .marquee {
+        display: flex; justify-content: space-between; align-items: center;
+        background: #FDC800; border-bottom: 4px solid #1C293C; padding: 20px 48px;
+        font: 700 24px "JetBrains Mono", monospace; letter-spacing: 0.16em; color: #1C293C;
+      }
+      #card-235 .main { display: grid; grid-template-columns: 1.22fr 0.78fr; gap: 48px; padding: 42px 52px 48px; align-items: center; }
+      #card-235 .left { display: grid; gap: 30px; justify-items: start; }
+      #card-235 .title { font-size: 118px; line-height: 1.22; }
+      #card-235 .sub { font-size: 30px; line-height: 1.6; color: rgba(28, 41, 60, 0.72); max-width: 900px; }
+      #card-235 .tags { display: flex; gap: 18px; flex-wrap: wrap; }
+      #card-235 .t { font: 700 23px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.05em; color: #1C293C; background: #FFFFFF; border: 3px solid #1C293C; border-radius: 6px; box-shadow: 5px 5px 0 #1C293C; padding: 12px 18px; }
+      #card-235 .t:nth-child(2) { transform: rotate(1deg); }
+      #card-235 .t:nth-child(3) { transform: rotate(-1.2deg); }
+      #card-235 .stackc { display: flex; flex-direction: column; }
+      #card-235 .s1 { padding: 30px 40px; display: grid; gap: 12px; transform: rotate(-1.5deg); }
+      #card-235 .s1 .num { font-size: 168px; letter-spacing: -0.02em; }
+      #card-235 .s1 .num small { font-size: 70px; }
+      #card-235 .s1 .note { font-size: 27px; }
+      #card-235 .stackc > .stick { margin: -30px 24px 0 auto; transform: rotate(2deg); z-index: 2; }
+      #card-235 .s2 { width: calc(100% - 64px); margin: 26px 0 0 64px; padding: 26px 36px; display: grid; gap: 10px; transform: rotate(1.2deg); }
+      #card-235 .s2 .num { font-size: 118px; }
+      #card-235 .s2 .num small { font-size: 52px; }
+      #card-235 .s2 .note { font-size: 25px; }
+      #card-235 .footbar { padding: 22px 48px; }
+      #card-235 .footbar .acts { font-size: 27px; }
+
+      /* ============ 16:9 非对称主块 ============ */
+      #card-169 { display: grid; grid-template-rows: 1fr auto; }
+      #card-169 .collage { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 44px; padding: 46px 52px; min-height: 0; }
+      #card-169 .heroS { padding: 38px 44px; display: grid; grid-template-rows: auto 1fr auto; gap: 14px; transform: rotate(-1deg); }
+      #card-169 .heroS .num { font-size: 235px; letter-spacing: -0.02em; align-self: center; }
+      #card-169 .heroS .num small { font-size: 92px; }
+      #card-169 .heroS .note { font-size: 27px; line-height: 1.5; align-self: end; }
+      #card-169 .side { display: grid; align-content: space-between; gap: 26px; }
+      #card-169 .tt { display: grid; gap: 20px; justify-items: start; }
+      #card-169 .title { font-size: 64px; line-height: 1.26; }
+      #card-169 .title em { padding: 2px 18px 6px; box-shadow: 6px 6px 0 #1C293C; }
+      #card-169 .pslab { padding: 26px 34px; display: grid; gap: 10px; transform: rotate(1.2deg); margin-right: 36px; }
+      #card-169 .pslab .num { font-size: 125px; }
+      #card-169 .pslab .num small { font-size: 52px; }
+      #card-169 .pslab .note { font-size: 24px; }
+      #card-169 .side > .stick { justify-self: end; margin: -44px 26px -18px 0; transform: rotate(-2deg); z-index: 2; }
+      #card-169 .wslab { padding: 24px 32px; display: grid; gap: 10px; transform: rotate(-0.8deg); }
+      #card-169 .wslab .num { font-size: 105px; }
+      #card-169 .wslab .num small { font-size: 46px; }
+      #card-169 .wslab .note { font-size: 23px; }
+      #card-169 .footbar { padding: 20px 52px; }
+      #card-169 .footbar .acts { font-size: 26px; }
+
+      /* ============ 1:1 对角撞色 ============ */
+      #card-11 { display: grid; grid-template-rows: auto 1fr auto; }
+      #card-11 .head { padding: 58px 68px 0; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
+      #card-11 .head .l { display: grid; gap: 24px; justify-items: start; }
+      #card-11 .title { font-size: 88px; line-height: 1.24; }
+      #card-11 .title em { padding: 2px 20px 8px; box-shadow: 7px 7px 0 #1C293C; }
+      #card-11 .head .stick { transform: rotate(2deg); margin-top: 10px; }
+      #card-11 .diag { padding: 36px 68px; display: grid; align-content: center; }
+      #card-11 .big { width: 78%; padding: 36px 44px; display: grid; gap: 14px; transform: rotate(-1.2deg); }
+      #card-11 .big .num { font-size: 315px; letter-spacing: -0.025em; }
+      #card-11 .big .num small { font-size: 112px; }
+      #card-11 .big .note { font-size: 28px; line-height: 1.5; }
+      #card-11 .big > .stick { justify-self: end; margin-top: -44px; transform: rotate(2deg); z-index: 2; }
+      #card-11 .over { width: 74%; margin: -78px 0 0 auto; padding: 30px 40px; display: grid; gap: 12px; transform: rotate(-1.6deg); }
+      #card-11 .over .num { font-size: 185px; }
+      #card-11 .over .num small { font-size: 72px; }
+      #card-11 .over .note { font-size: 25px; }
+      #card-11 .chips { display: flex; gap: 18px; justify-content: flex-end; margin-top: 26px; }
+      #card-11 .chips .t { font: 700 22px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.05em; color: #1C293C; background: #FFFFFF; border: 3px solid #1C293C; border-radius: 6px; box-shadow: 5px 5px 0 #1C293C; padding: 11px 16px; }
+      #card-11 .chips .t:nth-child(1) { transform: rotate(-1deg); }
+      #card-11 .chips .t:nth-child(2) { transform: rotate(1.2deg); }
+      #card-11 .chips .t:nth-child(3) { transform: rotate(-0.8deg); }
+      #card-11 .footbar { padding: 20px 68px; }
+      #card-11 .footbar .acts { font-size: 26px; }
+
+      /* ============ 3:4 变宽块阵 ============ */
+      #card-34 { display: grid; grid-template-rows: auto auto auto 1fr auto; }
+      #card-34 .head { padding: 54px 60px 0; display: grid; gap: 22px; justify-items: start; }
+      #card-34 .title { font-size: 78px; line-height: 1.26; }
+      #card-34 .title em { padding: 2px 18px 7px; box-shadow: 6px 6px 0 #1C293C; }
+      #card-34 .sub { font-size: 28px; line-height: 1.55; color: rgba(28, 41, 60, 0.72); }
+      #card-34 .fullY { margin: 36px 60px 0; padding: 28px 38px; display: grid; gap: 12px; }
+      #card-34 .fullY .num { font-size: 130px; }
+      #card-34 .fullY .num small { font-size: 54px; }
+      #card-34 .fullY .note { font-size: 25px; }
+      #card-34 .duo { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 34px; margin: 32px 60px 0; }
+      #card-34 .duo .cell { padding: 26px 32px; display: grid; gap: 10px; }
+      #card-34 .duo .num { font-size: 112px; }
+      #card-34 .duo .num small { font-size: 48px; }
+      #card-34 .duo .note { font-size: 23px; }
+      #card-34 .inklist {
+        margin: 32px 60px 44px; padding: 28px 38px;
+        background: #1C293C; border: 4px solid #1C293C; border-radius: 8px; box-shadow: 10px 10px 0 #1C293C;
+        color: #FBFBF9; display: grid; grid-template-rows: auto 1fr; gap: 8px;
+      }
+      #card-34 .inklist .ih { font: 700 22px "JetBrains Mono", monospace; letter-spacing: 0.14em; color: #FDC800; padding-bottom: 16px; border-bottom: 3px solid rgba(251, 251, 249, 0.25); }
+      #card-34 .inklist ul { list-style: none; padding: 0; display: grid; align-content: space-evenly; }
+      #card-34 .inklist li { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 16px 0; align-content: center; border-bottom: 3px solid rgba(251, 251, 249, 0.25); }
+      #card-34 .inklist li:last-child { border-bottom: none; }
+      #card-34 .inklist .no { font: 700 24px "JetBrains Mono", monospace; color: #FDC800; align-self: start; margin-top: 8px; }
+      #card-34 .inklist .a1 { font-weight: 800; font-size: 29px; line-height: 1.45; color: #FFFFFF; }
+      #card-34 .inklist .a1 .y { color: #FDC800; }
+      #card-34 .footbar { padding: 20px 60px; }
+      #card-34 .footbar .acts { font-size: 25px; }
+
+      /* ============ 9:16 阶梯色带 ============ */
+      #card-916 { display: grid; grid-template-rows: auto 1fr auto; }
+      #card-916 .blk { border-width: 3px; box-shadow: 7px 7px 0 #1C293C; }
+      #card-916 .head { padding: 46px 48px 0; display: grid; gap: 20px; justify-items: start; }
+      #card-916 .chip { font-size: 20px; padding: 8px 16px; box-shadow: 4px 4px 0 #1C293C; }
+      #card-916 .title { font-size: 56px; line-height: 1.3; }
+      #card-916 .title em { padding: 2px 14px 5px; border-radius: 6px; box-shadow: 5px 5px 0 #1C293C; }
+      #card-916 .ladder { padding: 28px 48px; display: grid; align-content: space-evenly; gap: 24px; min-height: 0; }
+      #card-916 .hero { padding: 32px 38px; display: grid; gap: 14px; }
+      #card-916 .hero .num { font-size: 245px; letter-spacing: -0.02em; }
+      #card-916 .hero .num small { font-size: 90px; }
+      #card-916 .hero .cap { font-size: 26px; line-height: 1.55; }
+      #card-916 .hero > .stick { justify-self: end; margin-top: -42px; transform: rotate(-2deg); z-index: 2; }
+      #card-916 .bar { display: flex; align-items: baseline; gap: 18px; padding: 20px 26px; border: 3px solid #1C293C; border-radius: 8px; box-shadow: 6px 6px 0 #1C293C; background: #FFFFFF; }
+      #card-916 .bar .num { font-size: 58px; }
+      #card-916 .bar .num small { font-size: 26px; }
+      #card-916 .bar .note { font-size: 22px; line-height: 1.4; color: rgba(28, 41, 60, 0.72); }
+      #card-916 .bar.pink { background: #F43F5E; }
+      #card-916 .bar.pink .num { color: #FFFFFF; }
+      #card-916 .bar.pink .note { color: rgba(255, 255, 255, 0.88); }
+      #card-916 .bar.teal { background: #2DD4BF; margin-left: 56px; width: calc(100% - 56px); transform: rotate(0.8deg); }
+      #card-916 .bar.white2 { margin-left: 116px; width: calc(100% - 116px); }
+      #card-916 .footbar { padding: 18px 48px; }
+      #card-916 .footbar .acts { font-size: 24px; }
+      #card-916 .footbar .mono { font-size: 19px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">SOCIAL-CARD</span>
+      <div class="zoomer">
+        <button id="zoomOut" title="缩小">−</button>
+        <span class="zoomval" id="zoomVal">100%</span>
+        <button id="zoomIn" title="放大">＋</button>
+        <button id="zoom100" title="实际大小">1:1</button>
+        <button id="zoomFit" title="适配全部物料">适配</button>
+      </div>
+      <div class="topbar-right">
+        <span class="howto">拖拽平移 · Ctrl+滚轮缩放 · 预览确认后逐张下载</span>
+        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">我是不如怀念</a>
+      </div>
+    </header>
+
+    <div id="surface">
+      <div id="world">
+        <div class="world-bg"></div>
+
+        <section class="board" style="left: 0; top: 0;">
+          <div class="board-label">
+            <span>social-card-2.35-openrouter</span>
+            <span class="chip-sh">2.35:1 · 2350×1000 · 拼贴宣言</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-235" class="card" style="width:2350px;height:1000px">
+            <div class="marquee"><span>OPENROUTER STATE OF AI 2026</span><span>年度报告解读</span></div>
+            <div class="main">
+              <div class="left">
+                <span class="chip">SUPER INDIVIDUAL EDITION</span>
+                <h1 class="title">AI 的主要用户<br />换成了<em>程序</em></h1>
+                <p class="sub">模型供应链的第一份年度账单——调用方不再是人，工作流要为"被程序调用"重新设计。</p>
+                <div class="tags">
+                  <span class="t">44 个 · 季均试用模型</span>
+                  <span class="t">22% · ZDR 占比</span>
+                  <span class="t">33 pts · 缓存省点</span>
+                </div>
+              </div>
+              <div class="stackc">
+                <section class="blk purple s1">
+                  <p class="label">// AGENT 化</p>
+                  <p class="num">79<small>%</small></p>
+                  <p class="note">调用量来自 Agent，不再是人问 AI 答</p>
+                </section>
+                <span class="stick">82% · 新模型用量</span>
+                <section class="blk pink s2">
+                  <p class="label">// 价格塌陷</p>
+                  <p class="num">-84<small>%</small></p>
+                  <p class="note">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p>
+                </section>
+              </div>
+            </div>
+            <div class="footbar">
+              <p class="acts">超级个体的三个动作 —— 缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="mono">3.13Q TOKENS / YEAR</p>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 2470px; top: 0;">
+          <div class="board-label">
+            <span>social-card-16-9-openrouter</span>
+            <span class="chip-sh">16:9 · 1920×1080 · 非对称主块</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-169" class="card" style="width:1920px;height:1080px">
+            <div class="collage">
+              <section class="blk yellow heroS">
+                <p class="label">// AGENT 化</p>
+                <p class="num">79<small>%</small></p>
+                <p class="note">调用量来自 Agent，不再是人问 AI 答</p>
+              </section>
+              <div class="side">
+                <div class="tt">
+                  <h1 class="title">OpenRouter 年报：<br />AI 的主要用户<br />换成了<em>程序</em></h1>
+                </div>
+                <section class="blk purple pslab">
+                  <p class="label">// 价格塌陷</p>
+                  <p class="num">-84<small>%</small></p>
+                  <p class="note">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p>
+                </section>
+                <span class="stick">82% · 新模型用量</span>
+                <section class="blk wslab">
+                  <p class="label">// 总盘子</p>
+                  <p class="num">3.13<small>Q</small></p>
+                  <p class="note">全年 token 总调用量，第一条 AI 供应链</p>
+                </section>
+              </div>
+            </div>
+            <div class="footbar">
+              <p class="acts">超级个体的三个动作 —— 缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="mono">OPENROUTER · 2026</p>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 0; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-1-1-openrouter</span>
+            <span class="chip-sh">1:1 · 1800×1800 · 对角撞色</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-11" class="card" style="width:1800px;height:1800px">
+            <div class="head">
+              <div class="l">
+                <span class="chip">STATE OF AI 2026 · 年度报告解读</span>
+                <h1 class="title">AI 的主要用户<br />换成了<em>程序</em></h1>
+              </div>
+              <span class="stick">3.13Q TOKENS / YEAR</span>
+            </div>
+            <div class="diag">
+              <section class="blk purple big">
+                <p class="label">// AGENT 化</p>
+                <p class="num">79<small>%</small></p>
+                <p class="note">调用量来自 Agent，不再是人问 AI 答</p>
+                <span class="stick">第一条 AI 供应链</span>
+              </section>
+              <section class="blk pink over">
+                <p class="label">// 价格塌陷</p>
+                <p class="num">-84<small>%</small></p>
+                <p class="note">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p>
+              </section>
+              <div class="chips">
+                <span class="t">82% · 新模型</span>
+                <span class="t">44 个 · 季均</span>
+                <span class="t">22% · ZDR</span>
+              </div>
+            </div>
+            <div class="footbar">
+              <p class="acts">超级个体的三个动作 —— 缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="mono">OPENROUTER · 2026</p>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 1920px; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-3-4-openrouter</span>
+            <span class="chip-sh">3:4 · 1500×2000 · 变宽块阵</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-34" class="card" style="width:1500px;height:2000px">
+            <div class="head">
+              <span class="chip">STATE OF AI 2026 · 年度报告解读</span>
+              <h1 class="title">OpenRouter 年报：<br />AI 的主要用户换成了<em>程序</em></h1>
+              <p class="sub">3.13 千万亿 token 背后的三个信号，以及超级个体用得上的三个动作。</p>
+            </div>
+            <section class="blk yellow fullY">
+              <p class="label">// 总盘子</p>
+              <p class="num">3.13<small>Q</small></p>
+              <p class="note">全年 token 总调用量，世界第一条 AI 供应链的年度账单</p>
+            </section>
+            <div class="duo">
+              <section class="blk purple cell">
+                <p class="label">// AGENT 化</p>
+                <p class="num">79<small>%</small></p>
+                <p class="note">调用量来自 Agent，不再是人问 AI 答</p>
+              </section>
+              <section class="blk pink cell">
+                <p class="label">// 价格塌陷</p>
+                <p class="num">-84<small>%</small></p>
+                <p class="note">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p>
+              </section>
+            </div>
+            <section class="inklist">
+              <p class="ih">// 超级个体行动清单</p>
+              <ul>
+                <li>
+                  <span class="no">01</span>
+                  <p class="a1"><span class="y">缓存优先</span> —— 路由省 <span class="y">33 个点</span>，第一杠杆</p>
+                </li>
+                <li>
+                  <span class="no">02</span>
+                  <p class="a1"><span class="y">输入重负载</span> —— 把 token 花在输入侧</p>
+                </li>
+                <li>
+                  <span class="no">03</span>
+                  <p class="a1"><span class="y">多模型路由</span> —— 别绑死任何一家（大户季均试用 44 个）</p>
+                </li>
+              </ul>
+            </section>
+            <div class="footbar">
+              <p class="acts">护城河在路由层 —— 多模型 · 缓存 · 输入结构</p>
+              <p class="mono">OPENROUTER · 2026</p>
+            </div>
+          </main>
+        </section>
+
+        <section class="board" style="left: 3540px; top: 1480px;">
+          <div class="board-label">
+            <span>social-card-9-16-openrouter</span>
+            <span class="chip-sh">9:16 · 1080×1920 · 阶梯色带</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">下载 PNG (2x)</button>
+          </div>
+          <main id="card-916" class="card" style="width:1080px;height:1920px">
+            <div class="head">
+              <span class="chip">STATE OF AI 2026</span>
+              <h1 class="title">OpenRouter 年报：<br />AI 的主要用户<br />换成了<em>程序</em></h1>
+            </div>
+            <div class="ladder">
+              <section class="blk purple hero">
+                <p class="label">// AGENT 化</p>
+                <p class="num">79<small>%</small></p>
+                <p class="cap">全年 3.13 千万亿 token 的调用量，<br />近八成来自 Agent，不再是人问 AI 答</p>
+                <span class="stick">3.13Q TOKENS</span>
+              </section>
+              <section class="bar pink">
+                <p class="num">-84<small>%</small></p>
+                <p class="note">token 均价一年腰斩再腰斩，$0.88 → $0.14</p>
+              </section>
+              <section class="bar teal">
+                <p class="num">82<small>%</small></p>
+                <p class="note">用量来自发布不到 3 个月的新模型</p>
+              </section>
+              <section class="bar white2">
+                <p class="num">44<small>个</small></p>
+                <p class="note">大户平均每季度试用的模型数</p>
+              </section>
+            </div>
+            <div class="footbar">
+              <p class="acts">三个动作：缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="mono">2026</p>
+            </div>
+          </main>
+        </section>
+
+      </div>
+    </div>
+    <div id="test-status"></div>
+
+    <script>
+      (function () {
+        var surface = document.getElementById('surface');
+        var world = document.getElementById('world');
+        var zoomVal = document.getElementById('zoomVal');
+        var tx = 0, ty = 0, z = 1;
+
+        function apply() {
+          world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+          zoomVal.textContent = Math.round(z * 100) + '%';
+        }
+        function clampZoom(v) { return Math.min(Math.max(v, 0.08), 2); }
+        function zoomAt(f, cx, cy) {
+          var nz = clampZoom(z * f);
+          if (nz === z) return;
+          tx = cx - (cx - tx) * (nz / z);
+          ty = cy - (cy - ty) * (nz / z);
+          z = nz; apply();
+        }
+        function fitAll() {
+          var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          document.querySelectorAll('.board').forEach(function (b) {
+            minX = Math.min(minX, b.offsetLeft); minY = Math.min(minY, b.offsetTop);
+            maxX = Math.max(maxX, b.offsetLeft + b.offsetWidth);
+            maxY = Math.max(maxY, b.offsetTop + b.offsetHeight);
+          });
+          var pad = 80;
+          var vw = surface.clientWidth, vh = surface.clientHeight;
+          z = clampZoom(Math.min((vw - pad * 2) / (maxX - minX), (vh - pad * 2) / (maxY - minY), 1));
+          tx = (vw - (maxX - minX) * z) / 2 - minX * z;
+          ty = (vh - (maxY - minY) * z) / 2 - minY * z;
+          apply();
+        }
+
+        var drag = null;
+        surface.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.dl')) return;
+          drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+          surface.setPointerCapture(e.pointerId);
+          surface.classList.add('dragging');
+        });
+        surface.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          tx = drag.tx + (e.clientX - drag.x);
+          ty = drag.ty + (e.clientY - drag.y);
+          apply();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) {
+          surface.addEventListener(t, function () { drag = null; surface.classList.remove('dragging'); });
+        });
+        surface.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          if (e.ctrlKey || e.metaKey) {
+            zoomAt(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY);
+          } else {
+            tx -= e.deltaX; ty -= e.deltaY; apply();
+          }
+        }, { passive: false });
+
+        document.getElementById('zoomOut').addEventListener('click', function () {
+          zoomAt(1 / 1.25, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoomIn').addEventListener('click', function () {
+          zoomAt(1.25, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoom100').addEventListener('click', function () {
+          zoomAt(1 / z, surface.clientWidth / 2, surface.clientHeight / 2);
+        });
+        document.getElementById('zoomFit').addEventListener('click', fitAll);
+        window.addEventListener('resize', fitAll);
+        window.addEventListener('load', fitAll);
+        fitAll();
+      })();
+
+      document.querySelectorAll('.dl').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var status = btn.closest('.board-label').querySelector('.status');
+          status.textContent = 'exporting...';
+          try {
+            var result = await snapdom(document.getElementById(btn.dataset.target), { scale: 2 });
+            await result.download({ format: 'png', filename: btn.dataset.filename });
+            status.textContent = 'done';
+          } catch (e) {
+            status.textContent = 'error: ' + e.message;
+          }
+        });
+      });
+    </script>
+    <!-- snapdom 从技能 assets/ 相对引用：examples/<风格>/<内容>/ → ../../assets/，安装后目录结构不变，随技能整体分发 -->
+    <script src="../../../assets/snapdom.js"></script>
+    <script>
+      if (location.hash === '#selftest') {
+        window.addEventListener('load', async function () {
+          var status = document.getElementById('test-status');
+          try {
+            await new Promise(function (r) { setTimeout(r, 1800); });
+            var ids = ['card-235', 'card-169', 'card-11', 'card-34', 'card-916'];
+            var parts = ['SELFTEST_OK'];
+            for (var i = 0; i < ids.length; i++) {
+              var r = await snapdom(document.getElementById(ids[i]), { scale: 1, embedFonts: false });
+              var c = await r.toCanvas();
+              parts.push(ids[i] + '=' + c.width + 'x' + c.height);
+            }
+            status.textContent = parts.join(' ');
+          } catch (e) {
+            status.textContent = 'SELFTEST_FAIL ' + e.message;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

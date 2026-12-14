@@ -31,6 +31,7 @@ The CLI detects your installed agents (Claude Code, Codex, Cursor, OpenCode, etc
 | Skill | Description |
 | --- | --- |
 | [wechat-article-formatting](skills/wechat-article-formatting/) | Generate WeChat Official Account article HTML with a fixed brand header and an "About the author" signature footer — all styles inlined, dark-mode safe, ready to paste into the MP editor |
+| [social-card](skills/social-card/) | Generate social media graphics (covers, posters, info cards) as HTML — precise text, exact numbers, brand-consistent styles — preview in any browser and export PNG with one click via embedded SnapDOM |
 
 ## Updating Skills Locally
 

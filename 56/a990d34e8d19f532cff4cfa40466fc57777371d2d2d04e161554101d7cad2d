@@ -1,0 +1,38 @@
+skills/public-data/SKILL.md
+  s_968b7dab81bbe4::t_387b486708579f 1-66
+README.md
+  s_968b7dab81bbe4::t_854dcf0255045e 35
+README.zh-CN.md
+  s_968b7dab81bbe4::t_4b66e9ed276309 37
+skills/public-data/references/patterns.md
+  s_968b7dab81bbe4::t_5f16fc16abe156 1-70
+skills/public-data/references/provenance.md
+  s_968b7dab81bbe4::t_b47f8b025d6dad 1-61
+skills/public-data/references/endpoints.md
+  s_968b7dab81bbe4::t_1e2ac1576ee20e 1-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "56a990d34e8d19f532cff4cfa40466fc57777371d2d2d04e161554101d7cad2d",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1e2ac1576ee20e": 200,
+    "t_387b486708579f": 200,
+    "t_4b66e9ed276309": 200,
+    "t_5f16fc16abe156": 200,
+    "t_854dcf0255045e": 200,
+    "t_99996167432c68": 200,
+    "t_b47f8b025d6dad": 200
+  }
+}

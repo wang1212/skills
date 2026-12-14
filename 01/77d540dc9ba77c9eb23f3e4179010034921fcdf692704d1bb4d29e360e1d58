@@ -1,0 +1,58 @@
+skills/social-card/references/styles/bold-impact.md
+  s_968b7dab81bbe4::t_7ea3a2d9fc1023 1,3,5,7-11,13,15-19,21,23-34,36,38-45,47,49-51,53,55-58,60,62-66,68,70
+skills/social-card/references/styles/editorial-poster.md
+  s_968b7dab81bbe4::t_6bcb2e97bb3839 1,3,5,7-8,10,12-17,19,21-32,34,36-41,43,45-47,49,51-55,57,59-63,65,67
+skills/social-card/references/skeletons.md
+  s_968b7dab81bbe4::t_469995f55754d8 1,3,5,7,9-13,15-16,18,20,22-23,25,27,29,31-46
+skills/social-card/references/styles/storybook.md
+  s_968b7dab81bbe4::t_a66c7350c3c382 3,5,7,9-17,19,21-30,32,34-39,41,43,45-46,48-49,51,53,55-61,63,65-69,71,73
+skills/social-card/references/fonts.md
+  s_968b7dab81bbe4::t_3f9142f8b88a6b 1,3,5,7,9-11,13,15,17,19,21-28,30,32,34,36-50
+skills/social-card/references/styles/hand-doodle.md
+  s_968b7dab81bbe4::t_6831d5aa387ef6 3,5,7,9-19,21,23-33,35,37-42,44,46,48-52,54,56,58-65,67,69-73,75,77
+skills/social-card/references/styles/minimal-air.md
+  s_968b7dab81bbe4::t_06b9975cfaaede 3,5,7,9-14,16,18-25,27,29-35,37,39,41,46,48,50-55,58,60-64,66,68
+skills/social-card/references/styles/mono-geek.md
+  s_968b7dab81bbe4::t_bccb01c6549e90 3,5,7,9-15,17,19-25,27,29-35,37,39,41-44,46,48,50-56,58,60-65,67,69
+skills/social-card/references/styles/dither.md
+  s_968b7dab81bbe4::t_24dc4b44bf2293 3,5,7,9-16,18,20-29,31,33-38,40,42,44,46-47,49,51,53-58,60,62-66,68,70
+skills/social-card/references/qa-checklist.md
+  s_968b7dab81bbe4::t_758426cac9f01b 1,3,5,7-16,18,20-24,26,28-33,35,37-38
+skills/social-card/references/ratios.md
+  s_968b7dab81bbe4::t_3079e89125a3a6 1,3,5,7,9,11-19,21,23,25,27-42
+skills/social-card/SKILL.md
+  s_968b7dab81bbe4::t_85cb06efde0ccd 4-10,12,19,21-22,24,26,30-31,34-41,48-51,53,55,57-62,64,66-71,73,75-81,83,85,87-101
+skills/social-card/references/styles/neo-brutalism.md
+  s_968b7dab81bbe4::t_723f3ed62833ee 3,5,7,9-15,17,19-24,26,28-33,35,37,39-41,43,45,47-51,53,55-60,62,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0177d540dc9ba77c9eb23f3e4179010034921fcdf692704d1bb4d29e360e1d58",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_06b9975cfaaede": 172,
+    "t_24dc4b44bf2293": 172,
+    "t_3079e89125a3a6": 172,
+    "t_3f9142f8b88a6b": 172,
+    "t_469995f55754d8": 172,
+    "t_6831d5aa387ef6": 172,
+    "t_6bcb2e97bb3839": 172,
+    "t_723f3ed62833ee": 172,
+    "t_758426cac9f01b": 172,
+    "t_7ea3a2d9fc1023": 172,
+    "t_85cb06efde0ccd": 172,
+    "t_a66c7350c3c382": 172,
+    "t_bccb01c6549e90": 172
+  }
+}

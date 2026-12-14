@@ -1,0 +1,24 @@
+skills/social-card/SKILL.md
+  s_968b7dab81bbe4::t_093d74e90b840a 14
+  s_968b7dab81bbe4::t_74ed4fdaebff4c 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "811e47a9c1726a2fcfe048b30f3e1bdb66736a764096d6159ad7998868c8ed45",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_093d74e90b840a": 190,
+    "t_74ed4fdaebff4c": 190
+  }
+}

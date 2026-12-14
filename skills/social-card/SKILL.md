@@ -11,7 +11,7 @@ description: >-
   Triggers: social card, cover image, info card, poster, social graphic,
   HTML to image, og image.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # social-card
@@ -67,6 +67,7 @@ await result.download({ format: 'png', filename: 'social-card-{ratio}-{slug}' })
    - Asset allocation: what content goes on each ratio, which layout-language entry of the chosen pack, the density tier
    - Material inventory: number layer + narrative layer, with gaps marked (gaps = the list to request from the user)
 2. **Generate only after confirmation**: when the user has already specified everything (ratios, style, complete material), still restate intent and key judgments first — problems found, better alternatives, risks — give feedback, and generate only after confirmation. **Before confirmation: read-only, produce no files**
+   - **The confirmed scope is binding, literally**: the plan presents N options and the user's answer authorizes exactly what those options described. If the reply reaches beyond the listed options — an aggregate like "都要 / all", a custom phrase, an ambiguous shorthand — restate your interpretation of the scope and get an explicit yes before generating. Never silently widen it: more ratios, more styles, more cards than confirmed is a violation, even when the extra work is high quality
 
 **Phase 2 · Generation**
 

@@ -1,0 +1,82 @@
+skills/social-card/references/styles/editorial-poster.md
+  s_968b7dab81bbe4::t_9bcfe4e180329f 72
+skills/social-card/examples/bold-impact/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-947
+skills/social-card/examples/mono-geek/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 6,58-59,353-354,392-393,441-442,481-482,545-546,602-603,641-642,680-681,720-721,776-777,854,909,946
+skills/social-card/references/ratios.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 3,5,9,24
+skills/social-card/references/styles/dither.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 24,49
+skills/social-card/examples/editorial-poster/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-934
+skills/social-card/examples/neo-brutalism/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-946
+skills/social-card/references/styles/neo-brutalism.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 3,9,19,43,48
+skills/social-card/examples/minimal-air/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-723
+skills/social-card/references/styles/storybook.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 9,51
+skills/social-card/examples/storybook/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-928
+skills/social-card/references/styles/minimal-air.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 9,34,46
+skills/social-card/references/qa-checklist.md
+  s_968b7dab81bbe4::t_4be2fabcc97375 3
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 7-8,12,20,24,37
+skills/social-card/references/styles/bold-impact.md
+  s_968b7dab81bbe4::t_9bcfe4e180329f 75
+skills/social-card/examples/hand-doodle/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-959
+skills/social-card/references/styles/hand-doodle.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 54
+skills/social-card/references/styles/mono-geek.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 9,46
+skills/social-card/SKILL.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 47,82,94
+  s_968b7dab81bbe4::t_b7060ec3582bc4 26,30,34-42,44-45
+  s_968b7dab81bbe4::t_6fef8fc1849291 57-58
+  s_968b7dab81bbe4::t_1cbcd1a43e4475 77
+  s_968b7dab81bbe4::t_1c0657812ac826 106
+  s_968b7dab81bbe4::t_9bcfe4e180329f 87
+  s_968b7dab81bbe4::t_811b03e9d0d200 108
+skills/social-card/examples/dither/openrouter/openrouter.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-864
+skills/social-card/assets/template-workbench.html
+  s_968b7dab81bbe4::t_818179db7eef51 1-242
+skills/social-card/references/skeletons.md
+  s_968b7dab81bbe4::t_cc2e482cc7e1a7 15,17,35,43-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "910b64c2c4dfea3803d9992502c45f38e98b10f83dca3f932dec02091b7c404d",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0458b4bdf2a93f": 186,
+    "t_140daf975715d6": 186,
+    "t_4387e63df68f65": 186,
+    "t_45bce6640eb573": 186,
+    "t_6cb68551cf9705": 186,
+    "t_91315988fe7613": 186,
+    "t_98c3e2357ef45a": 186,
+    "t_9ede7396bd7fe5": 186,
+    "t_a08861b336ca45": 186,
+    "t_b18011271753f7": 186,
+    "t_b2dc6f016fdf84": 186,
+    "t_c3d4475715abf1": 184,
+    "t_dc0e2cba7c3d01": 186,
+    "t_f90beea31804f8": 186
+  }
+}

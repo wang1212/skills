@@ -1,0 +1,23 @@
+.gitignore
+  s_968b7dab81bbe4::t_d26528367e5760 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "d0a9eac96c13490721c1cc8015b1ffa707eae87d47226b75726c884e1bd6926b",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_493770c5e6060e": 194,
+    "t_7e4c9d88eca711": 193
+  }
+}

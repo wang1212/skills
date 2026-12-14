@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>social-card · examples · editorial-poster · openrouter</title>
-    <!-- 五比例全套示例：OpenRouter State of AI 2026 素材 × editorial-poster 风格包
-         平面编辑部海报语法（非点阵、非绘本）：暖奶油纸底、焦橙大色块 + 琥珀强调词、
-         黑块反白词、mono 编辑部排版（kicker 节标 + 侧注）、白/橙/黑三联同构卡、
-         stat 细框条、黑白引语带、定价三联、黑 CTA + 橙按钮。
-         每比例一种编辑部组织：封面横幅 / 三联精选 / 步骤页 / 定价三联 / 收尾 CTA -->
+    <!-- Five-ratio full set: OpenRouter State of AI 2026 material × editorial-poster style pack
+         Print-editorial poster grammar (not dither, not storybook): warm cream paper, burnt-orange slabs + amber accent words,
+         black-box reversed words, mono editorial typography (kicker markers + side notes), white/orange/black isomorphic triptych cards,
+         thin-frame stat strip, black-white quote band, pricing triptych, black CTA + orange button.
+         One editorial organization per ratio: cover banner / triptych selection / steps page / pricing triptych / closing CTA -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -87,7 +87,7 @@
       .card, .card * { margin: 0; border-radius: 0; }
       #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px "JetBrains Mono", monospace; color: #CC8800; background: rgba(255,255,255,0.9); padding: 4px 8px; }
 
-      /* ===== 风格组件 ===== */
+      /* ===== Style components ===== */
       .amber { color: var(--amber); }
       .bb { background: var(--ink); color: var(--paper); padding: 0 16px; }
       .title { font: 900 1em/1.32 "Noto Sans SC", "Chakra Petch", sans-serif; color: var(--ink); letter-spacing: 0.01em; }
@@ -116,7 +116,7 @@
       .sec-head .krow { display: flex; justify-content: space-between; align-items: baseline; }
       .footm { display: flex; justify-content: space-between; font: 500 17px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: rgba(28, 23, 20, 0.55); }
 
-      /* ============ 2.35:1 封面横幅 ============ */
+      /* ============ 2.35:1 cover banner ============ */
       #card-235 { display: grid; grid-template-rows: auto 1fr auto; }
       #card-235 .meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid rgba(28, 23, 20, 0.75); padding: 20px 64px; font: 700 19px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.16em; color: var(--ink); }
       #card-235 .main { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 56px; padding: 48px 64px; align-items: center; min-height: 0; }
@@ -131,7 +131,7 @@
       #card-235 .poster .footstrip { display: flex; justify-content: space-between; padding: 16px 28px; border-top: 1.5px solid rgba(239, 233, 220, 0.5); font: 500 18px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; }
       #card-235 .statbar { margin: 0 64px 48px; }
 
-      /* ============ 16:9 三联精选 ============ */
+      /* ============ 16:9 triptych selection ============ */
       #card-169 { display: grid; grid-template-rows: auto 1fr auto; }
       #card-169 .sec-head { padding: 44px 64px 0; }
       #card-169 .title { font-size: 58px; }
@@ -147,7 +147,7 @@
       #card-169 .quote { margin: 40px 0 0; padding: 36px 64px; }
       #card-169 .quote .qt { font-size: 36px; }
 
-      /* ============ 1:1 步骤页 ============ */
+      /* ============ 1:1 steps page ============ */
       #card-11 { display: grid; grid-template-rows: auto 1fr auto auto; }
       #card-11 .sec-head { padding: 48px 64px 0; }
       #card-11 .title { font-size: 62px; }
@@ -162,7 +162,7 @@
       #card-11 .quote { margin: 40px 0 0; padding: 34px 64px; }
       #card-11 .quote .qt { font-size: 34px; }
 
-      /* ============ 3:4 定价三联 ============ */
+      /* ============ 3:4 pricing triptych ============ */
       #card-34 { display: grid; grid-template-rows: auto 1fr auto auto; }
       #card-34 .sec-head { padding: 48px 64px 0; }
       #card-34 .title { font-size: 58px; }
@@ -186,7 +186,7 @@
       #card-34 .frow .fa { font: 400 18px/1.6 "JetBrains Mono", "Noto Sans SC", monospace; color: rgba(28, 23, 20, 0.68); margin-top: 5px; }
       #card-34 .footm { padding: 30px 64px 40px; border-top: 1.5px solid rgba(28, 23, 20, 0.35); margin-top: 30px; }
 
-      /* ============ 9:16 收尾 CTA ============ */
+      /* ============ 9:16 closing CTA ============ */
       #card-916 { display: grid; grid-template-rows: auto 1fr auto auto; gap: 32px; padding: 48px 56px 0; }
       #card-916 .sec-head { gap: 16px; }
       #card-916 .title { font-size: 50px; }
@@ -209,15 +209,15 @@
     <header class="topbar">
       <span class="brand">SOCIAL-CARD</span>
       <div class="zoomer">
-        <button id="zoomOut" title="缩小">−</button>
+        <button id="zoomOut" title="Zoom out">−</button>
         <span class="zoomval" id="zoomVal">100%</span>
-        <button id="zoomIn" title="放大">＋</button>
-        <button id="zoom100" title="实际大小">1:1</button>
-        <button id="zoomFit" title="适配全部物料">适配</button>
+        <button id="zoomIn" title="Zoom in">＋</button>
+        <button id="zoom100" title="Actual size">1:1</button>
+        <button id="zoomFit" title="Fit all boards">Fit</button>
       </div>
       <div class="topbar-right">
-        <span class="howto">拖拽平移 · Ctrl+滚轮缩放 · 预览确认后逐张下载</span>
-        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">我是不如怀念</a>
+        <span class="howto">Drag to pan · Ctrl+wheel to zoom · review, then download</span>
+        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">wang1212</a>
       </div>
     </header>
 
@@ -228,9 +228,9 @@
         <section class="board" style="left: 0; top: 0;">
           <div class="board-label">
             <span>social-card-2.35-openrouter</span>
-            <span class="chip-sh">2.35:1 · 2350×1000 · 封面横幅</span>
+            <span class="chip-sh">2.35:1 · 2350×1000 · Cover banner</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-235" class="card" style="width:2350px;height:1000px">
             <div class="meta">
@@ -239,17 +239,17 @@
             </div>
             <div class="main">
               <div class="l">
-                <h1 class="title">AI 的主要<span class="bb">用户</span>，<br />换成了<span class="amber">程序</span></h1>
-                <p class="sub">// 79% 的调用量来自 Agent。调用方变成了程序——人问 AI 答的时代结束，工作流要为"被程序调用"重新设计。</p>
+                <h1 class="title">AI's main <span class="bb">users</span> are<br />now <span class="amber">programs</span></h1>
+                <p class="sub">// 79% of calls come from agents. The caller is a program now — the human-asks-AI era is over; workflows get redesigned for being called.</p>
                 <div class="btnrow">
-                  <span class="btn b">翻开年度工单</span>
+                  <span class="btn b">OPEN THE ANNUAL REPORT</span>
                   <span class="btn k">3.13Q TOKENS</span>
                 </div>
               </div>
               <div class="poster">
                 <div class="strip"><span>VOL. 2026</span><span>STATE OF AI</span></div>
                 <div class="big">79<small>%</small></div>
-                <div class="footstrip"><span>REPORT #2026</span><span>AGENT SHARE · 主用户占比</span></div>
+                <div class="footstrip"><span>REPORT #2026</span><span>AGENT SHARE · MAIN USERS</span></div>
               </div>
             </div>
             <div class="statbar">
@@ -264,44 +264,44 @@
         <section class="board" style="left: 2470px; top: 0;">
           <div class="board-label">
             <span>social-card-16-9-openrouter</span>
-            <span class="chip-sh">16:9 · 1920×1080 · 三联精选</span>
+            <span class="chip-sh">16:9 · 1920×1080 · Triptych selection</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-169" class="card" style="width:1920px;height:1080px">
             <div class="sec-head">
-              <div class="krow"><p class="kicker">– THIS YEAR'S SELECTION · 三条判断 –</p><p class="side">FEATURED · 03</p></div>
-              <h1 class="title">三条<span class="amber">判断</span>，从调用到<span class="bb">路由</span></h1>
+              <div class="krow"><p class="kicker">– THIS YEAR'S SELECTION · THREE CALLS –</p><p class="side">FEATURED · 03</p></div>
+              <h1 class="title">THREE <span class="amber">CALLS</span>, FROM CALLING TO <span class="bb">ROUTING</span></h1>
             </div>
             <div class="triptych">
               <section class="tcard frame">
                 <div class="no"><span>POSTER 01</span><span>AGENT</span></div>
                 <div class="tmid">
-                  <p class="name">Agent 接管调用</p>
-                  <p class="body">调用方变成了程序，不再是人问 AI 答——79% 的流量已经先走了一步。</p>
+                  <p class="name">Agents take the calls</p>
+                  <p class="body">The caller is now a program, not a human asking — 79% of traffic already moved first.</p>
                 </div>
                 <div class="footline">AGENT SHARE · 79%</div>
               </section>
               <section class="tcard cardo rev">
                 <div class="no"><span>POSTER 02</span><span>CACHE</span></div>
                 <div class="tmid">
-                  <p class="name">缓存是第一杠杆</p>
-                  <p class="body">提示词缓存省 33 个点，比换模型（28 个点）更狠——先缓存，再路由。</p>
+                  <p class="name">Cache, the first lever</p>
+                  <p class="body">Prompt-cache saves 33 points, beating model-switch's 28 — cache first, then route.</p>
                 </div>
                 <div class="footline">CACHE SAVE · 33PTS</div>
               </section>
               <section class="tcard cardk rev">
                 <div class="no"><span>POSTER 03</span><span>ROUTE</span></div>
                 <div class="tmid">
-                  <p class="name">路由即护城河</p>
-                  <p class="body">别把工作流绑死在任何一家模型上——大户平均每季度试用 44 个。</p>
+                  <p class="name">Routing is the moat</p>
+                  <p class="body">Never weld your workflow to one model — power users trial 44 per quarter.</p>
                 </div>
                 <div class="footline">44 MODELS / QUARTER</div>
               </section>
             </div>
             <div class="quote">
-              <p class="qt">"便宜到可以<span style="color:var(--burnt)">试错</span>——这不是折扣，是经济学变了。"</p>
-              <p class="by">— OPENROUTER · 年度工单</p>
+              <p class="qt">"Cheap enough to <span style="color:var(--burnt)">experiment</span> — not a discount, new economics."</p>
+              <p class="by">— OPENROUTER · ANNUAL REPORT</p>
             </div>
           </main>
         </section>
@@ -309,38 +309,38 @@
         <section class="board" style="left: 0; top: 1480px;">
           <div class="board-label">
             <span>social-card-1-1-openrouter</span>
-            <span class="chip-sh">1:1 · 1800×1800 · 步骤页</span>
+            <span class="chip-sh">1:1 · 1800×1800 · Steps page</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-11" class="card" style="width:1800px;height:1800px">
             <div class="sec-head">
-              <div class="krow"><p class="kicker">– PROCESS · 四个动作 –</p><p class="side">04 STEPS</p></div>
-              <h1 class="title">为<span class="amber">Agent</span> 时代，<span class="bb">重构</span>工作流</h1>
+              <div class="krow"><p class="kicker">– PROCESS · FOUR MOVES –</p><p class="side">04 STEPS</p></div>
+              <h1 class="title">REBUILD <span class="bb">WORKFLOWS</span> FOR THE <span class="amber">AGENT</span> ERA</h1>
             </div>
             <div class="steps">
               <section class="step frame">
                 <p class="snum">01</p>
-                <p class="sname">缓存优先</p>
-                <p class="sbody">提示词缓存是第一杠杆：命中即省 33 个点，比换模型的 28 个点更狠——所有路由决策先过缓存。</p>
+                <p class="sname">Cache first</p>
+                <p class="sbody">Prompt caching is the first lever: a hit saves 33 points, beating model-switch's 28 — every routing decision goes through cache first.</p>
                 <p class="sdata">CACHE SAVE · 33PTS</p>
               </section>
               <section class="step frame">
                 <p class="snum">02</p>
-                <p class="sname">重负载输入</p>
-                <p class="sbody">均价从 $0.88 降到 $0.14，试错门槛消失——整本文档、完整代码库直接重跑，不用再省着用。</p>
+                <p class="sname">Heavy inputs</p>
+                <p class="sbody">Average price fell from $0.88 to $0.14 and the trial barrier is gone — rerun whole documents and full codebases, no more rationing.</p>
                 <p class="sdata">$0.88 → $0.14 · -84%</p>
               </section>
               <section class="step frame">
                 <p class="snum">03</p>
-                <p class="sname">多模型路由</p>
-                <p class="sbody">别绑死任何一家模型：大户平均每季度试用 44 个，82% 的用量来自发布不到 3 个月的新模型。</p>
+                <p class="sname">Multi-model routing</p>
+                <p class="sbody">Never lock in one model: power users trial 44 per quarter, and 82% of usage is on models under 3 months old.</p>
                 <p class="sdata">44 MODELS · 82% NEW</p>
               </section>
               <section class="step frame">
                 <p class="snum">04</p>
-                <p class="sname">合规先行</p>
-                <p class="sbody">企业客户零数据保留（ZDR）一年内从 9% 涨到 22%——规模化之前，合规是入场券。</p>
+                <p class="sname">Compliance first</p>
+                <p class="sbody">Enterprise zero data retention (ZDR) went from 9% to 22% in a year — before you scale, compliance is the ticket in.</p>
                 <p class="sdata">ZDR · 9% → 22%</p>
               </section>
             </div>
@@ -348,10 +348,10 @@
               <div><p class="lb">MAIN CALLER</p><p class="v a">79<small>%</small></p></div>
               <div><p class="lb">AVG PRICE</p><p class="v">$0.14</p></div>
               <div><p class="lb">TOTAL TOKENS</p><p class="v a">3.13<small>Q</small></p></div>
-              <div><p class="lb">PER QUARTER</p><p class="v">44<small>个</small></p></div>
+              <div><p class="lb">PER QUARTER</p><p class="v">44</p></div>
             </div>
             <div class="quote">
-              <p class="qt">"缓存不是<span style="color:var(--burnt)">优化技巧</span>——是这一年的第一杠杆。"</p>
+              <p class="qt">"Caching isn't an <span style="color:var(--burnt)">optimization trick</span> — it's the year's first lever."</p>
               <p class="by">— OPENROUTER · 2026</p>
             </div>
           </main>
@@ -360,51 +360,51 @@
         <section class="board" style="left: 1920px; top: 1480px;">
           <div class="board-label">
             <span>social-card-3-4-openrouter</span>
-            <span class="chip-sh">3:4 · 1500×2000 · 定价三联</span>
+            <span class="chip-sh">3:4 · 1500×2000 · Pricing triptych</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-34" class="card" style="width:1500px;height:2000px">
             <div class="sec-head">
-              <div class="krow"><p class="kicker">– PRICING · 试错定价三档 –</p><p class="side">03 TIERS</p></div>
-              <h1 class="title">从<span class="amber">试错</span>到规模化，<span class="bb">三档</span>烧完</h1>
+              <div class="krow"><p class="kicker">– PRICING · THREE TIERS –</p><p class="side">03 TIERS</p></div>
+              <h1 class="title">FROM <span class="amber">TRIAL</span> TO SCALE, THREE <span class="bb">TIERS</span></h1>
             </div>
             <div class="trio">
               <section class="tier frame">
-                <div class="thead"><span>SINGLE · 试用档</span><span>TIER 01</span></div>
+                <div class="thead"><span>SINGLE · TRIAL</span><span>TIER 01</span></div>
                 <div class="tmid">
-                  <p class="tname">先用贵模型验证</p>
+                  <p class="tname">Try premium first</p>
                   <p class="price amber">$0.88<small>/1M TOKENS</small></p>
                   <div class="items">
-                    <p class="it">贵模型验证想法，不省试错</p>
-                    <p class="it">新模型一上线就用</p>
-                    <p class="it">验证完立刻切量产档</p>
+                    <p class="it">Premium models prove the idea</p>
+                    <p class="it">New models used on day one</p>
+                    <p class="it">Switch to production once proven</p>
                   </div>
                 </div>
                 <div class="tfoot">OPENROUTER · TIER 01</div>
               </section>
               <section class="tier cardo mid rev">
-                <div class="thead"><span>ANNUAL · 量产档</span><span>TIER 02</span></div>
+                <div class="thead"><span>ANNUAL · PRODUCTION</span><span>TIER 02</span></div>
                 <div class="tmid">
-                  <p class="tname">日常调用走量产</p>
+                  <p class="tname">Cheap by default</p>
                   <p class="price rev">$0.14<small>/1M TOKENS</small></p>
                   <div class="items">
-                    <p class="it">均价一年降 84%</p>
-                    <p class="it">缓存再省 33 个点</p>
-                    <p class="it">大头流量压在便宜模型</p>
+                    <p class="it">Average price down 84% a year</p>
+                    <p class="it">Cache saves 33 more points</p>
+                    <p class="it">Most traffic on cheap models</p>
                   </div>
                 </div>
                 <div class="tfoot">OPENROUTER · TIER 02</div>
               </section>
               <section class="tier cardk dark rev">
-                <div class="thead"><span>COLLECTOR · 规模档</span><span>TIER 03</span></div>
+                <div class="thead"><span>COLLECTOR · SCALE</span><span>TIER 03</span></div>
                 <div class="tmid">
-                  <p class="tname">规模化重负载</p>
+                  <p class="tname">Scale-heavy loads</p>
                   <p class="price amber">-84<small>%</small></p>
                   <div class="items">
-                    <p class="it">$0.88 → $0.14，腰斩再腰斩</p>
-                    <p class="it">重输入整文档重跑</p>
-                    <p class="it">不绑定任何单家模型</p>
+                    <p class="it">$0.88 → $0.14, halved twice</p>
+                    <p class="it">Rerun whole docs on heavy inputs</p>
+                    <p class="it">Never tied to one model</p>
                   </div>
                 </div>
                 <div class="tfoot">OPENROUTER · TIER 03</div>
@@ -413,15 +413,15 @@
             <div class="faq">
               <div class="frow">
                 <p class="qno">Q/01</p>
-                <div><p class="fq">为什么缓存是第一杠杆？</p><p class="fa">提示词缓存省 33 个点，超过换模型的 28 个点——先做缓存，再做路由，最后才谈换模型。</p></div>
+                <div><p class="fq">Why is cache the first lever?</p><p class="fa">Prompt-cache saves 33 points versus model-switch's 28 — cache first, then route, switch only as the last resort.</p></div>
               </div>
               <div class="frow">
                 <p class="qno">Q/02</p>
-                <div><p class="fq">现在的"用户"怎么定义？</p><p class="fa">看调用方：79% 的流量来自 Agent，人问 AI 答的时代结束——工作流要为"被程序调用"重新设计。</p></div>
+                <div><p class="fq">Who counts as a "user" now?</p><p class="fa">Look at the caller: 79% of traffic comes from agents — workflows get redesigned for being called by programs.</p></div>
               </div>
               <div class="frow">
                 <p class="qno">Q/03</p>
-                <div><p class="fq">新模型多快被用上？</p><p class="fa">82% 的用量来自发布不到 3 个月的新模型，大户平均每季度试用 44 个——选型从单选变成了组合。</p></div>
+                <div><p class="fq">How fast do new models get adopted?</p><p class="fa">82% of usage is on models under 3 months old; power users trial 44 per quarter — a portfolio, not a single pick.</p></div>
               </div>
             </div>
             <div class="footm"><span>© 2026 EDITORIAL POSTER · OPENROUTER</span><span>WARM CREAM · BURNT ORANGE</span></div>
@@ -431,34 +431,34 @@
         <section class="board" style="left: 3540px; top: 1480px;">
           <div class="board-label">
             <span>social-card-9-16-openrouter</span>
-            <span class="chip-sh">9:16 · 1080×1920 · 收尾 CTA</span>
+            <span class="chip-sh">9:16 · 1080×1920 · Closing CTA</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-916" class="card" style="width:1080px;height:1920px">
             <div class="sec-head">
-              <div class="krow"><p class="kicker">– FINAL CALL · 收尾 –</p><p class="side">2026</p></div>
-              <h1 class="title"><span class="bb">路由</span>调对，别<span class="amber">锁死</span></h1>
+              <div class="krow"><p class="kicker">– FINAL CALL · CLOSING –</p><p class="side">2026</p></div>
+              <h1 class="title"><span class="bb">ROUTE</span> IT RIGHT, DON'T <span class="amber">LOCK IN</span></h1>
             </div>
             <div class="ctab">
               <p class="ctop">– ANNUAL REPORT · 2026 –</p>
-              <p class="ctitle">缓存优先，<br /><span class="amber">路由</span>为地基。</p>
-              <p class="csub">三个动作：缓存优先 · 输入重负载 · 多模型路由——这是把 79% Agent 流量变成自己工作流的全部前置。</p>
-              <span class="btn b" style="justify-self: start;">翻开 REPORT #2026</span>
+              <p class="ctitle">CACHE FIRST,<br /><span class="amber">ROUTE</span> AS THE FOUNDATION.</p>
+              <p class="csub">Three moves: cache first · heavy inputs · multi-model routing — everything needed to turn 79% agent traffic into your workflow.</p>
+              <span class="btn b" style="justify-self: start;">OPEN REPORT #2026</span>
               <p class="cdata">79% AGENT · 3.13Q TOKENS · $0.14 AVG</p>
             </div>
             <div class="triom">
               <section class="mcard frame">
-                <div class="ml"><p class="mno">POSTER 01 · AGENT</p><p class="mname">Agent 接管调用</p></div>
+                <div class="ml"><p class="mno">POSTER 01 · AGENT</p><p class="mname">Agents take the calls</p></div>
                 <p class="mv amber">79<small>%</small></p>
               </section>
               <section class="mcard cardo rev">
-                <div class="ml"><p class="mno">POSTER 02 · CACHE</p><p class="mname">缓存第一杠杆</p></div>
+                <div class="ml"><p class="mno">POSTER 02 · CACHE</p><p class="mname">Cache, the first lever</p></div>
                 <p class="mv rev">33<small>PTS</small></p>
               </section>
               <section class="mcard cardk rev">
-                <div class="ml"><p class="mno">POSTER 03 · ROUTE</p><p class="mname">路由即护城河</p></div>
-                <p class="mv amber">44<small>个</small></p>
+                <div class="ml"><p class="mno">POSTER 03 · ROUTE</p><p class="mname">Routing is the moat</p></div>
+                <p class="mv amber">44</p>
               </section>
             </div>
             <div class="footm" style="border-top: 1.5px solid rgba(28,23,20,0.35); padding: 24px 0 38px;"><span>© 2026 OPENROUTER</span><span>WARM CREAM · BURNT ORANGE</span></div>
@@ -557,7 +557,7 @@
         });
       });
     </script>
-    <!-- snapdom 从技能 assets/ 相对引用：examples/<风格>/<内容>/ → ../../assets/，安装后目录结构不变，随技能整体分发 -->
+    <!-- snapdom is referenced relatively from the skill's assets/: examples/<style>/<content>/ → ../../assets/; the directory layout stays unchanged after install and ships with the skill as a whole -->
     <script src="../../../assets/snapdom.js"></script>
     <script>
       if (location.hash === '#selftest') {

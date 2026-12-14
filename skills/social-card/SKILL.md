@@ -8,8 +8,8 @@ description: >-
   text/number-dominant, needs brand consistency, or requires exact platform
   ratios (WeChat article covers, OG images, X/Twitter cards, LinkedIn,
   Instagram, Xiaohongshu, Moments, and similar).
-  Triggers: 运营图、封面图、图文卡、信息卡、海报、社交图、social card,
-  HTML to image, og image, cover image, poster.
+  Triggers: social card, cover image, info card, poster, social graphic,
+  HTML to image, og image.
 metadata:
   version: 0.1.0
 ---
@@ -48,7 +48,7 @@ await result.download({ format: 'png', filename: 'social-card-{ratio}-{slug}' })
 - Export = the user confirms each card in the browser and clicks its button. Agent-side self-check: open the page in a browser tool and inspect screenshots; never rely on CLI screenshots
 - Fonts load from Google Fonts (`display=swap` + forced fallback chains); when opened offline they degrade to system fonts — the layout must survive fallback
 - Template starting point: `assets/template-set.html`, with the canvas shell, artboard labels, per-card download buttons, and adaptive preview
-- Example sets under `examples/` use Chinese demo content; the layout grammar is language-agnostic — always generate card copy in the user's language
+- Example sets under `examples/` demo the material with the OpenRouter "State of AI 2026" annual report; the layout grammar is language-agnostic — always generate card copy in the user's language
 
 ## Workflow
 
@@ -96,6 +96,6 @@ await result.download({ format: 'png', filename: 'social-card-{ratio}-{slug}' })
 | `references/styles/dither.md` | Style pack: dither — halftone dot texture, hard right angles (radius 0), warm-white paper + 1-2px ink frames, blue as the only accent, black marquee bars, ticket cards + spec tables (mid-high density) |
 | `references/styles/editorial-poster.md` | Style pack: editorial poster — warm cream base, burnt-orange blocks + amber accent words, black-box reversed keywords, mono editorial typography (kicker + side notes), white/orange/black triptych cards, black quote bands, black CTA (mid-high density) |
 | `references/styles/bold-impact.md` | Style pack: bold impact — Archivo Black type-as-image, color-cycling mega lines (blue/hollow/black), black/blue slabs, green giant numbers and checks, green chip kickers, manifesto grid, black work-row lists, blue CTA (mid-high density; skeleton components are mutually exclusive with editorial-poster — exclusivity list in the spec) |
-| `examples/` | **One full example set per style pack**: `examples/<style>/<content>/set.html`, covering all five ratios and demonstrating the pack's font stack. Existing: `mono-geek/openrouter` (terminal-native: full-card terminal / tmux / man page / changelog / session), `neo-brutalism/openrouter` (collage poster: stacking / hero slab / diagonal / variable-width blocks / stepped bands), `minimal-air/openrouter` (typography-native: giant type / two-column claim / vertical rail), `hand-doodle/openrouter` (notebook annotations: note-page banner / index-card wall / notebook page / review deck / journal page), `storybook/openrouter` (picture-book grid: cover banner / three-panel story / collection page / itinerary page / bedtime page), `dither/openrouter` (print workshop: halftone banner / ticket page / spec-sheet page / proofing duo page / closing ticket page), `editorial-poster/openrouter` (editorial poster: cover banner / triptych selection / steps page / pricing triptych / closing CTA), `bold-impact/openrouter` (type-as-image: mega manifesto / opposed slabs / manifesto grid / work-row list / closing CTA). Example copy is Chinese demo content — grammar is language-agnostic |
+| `examples/` | **One full example set per style pack**: `examples/<style>/<content>/set.html`, covering all five ratios and demonstrating the pack's font stack. Existing: `mono-geek/openrouter` (terminal-native: full-card terminal / tmux / man page / changelog / session), `neo-brutalism/openrouter` (collage poster: stacking / hero slab / diagonal / variable-width blocks / stepped bands), `minimal-air/openrouter` (typography-native: giant type / two-column claim / vertical rail), `hand-doodle/openrouter` (notebook annotations: note-page banner / index-card wall / notebook page / review deck / journal page), `storybook/openrouter` (picture-book grid: cover banner / three-panel story / collection page / itinerary page / bedtime page), `dither/openrouter` (print workshop: halftone banner / ticket page / spec-sheet page / proofing duo page / closing ticket page), `editorial-poster/openrouter` (editorial poster: cover banner / triptych selection / steps page / pricing triptych / closing CTA), `bold-impact/openrouter` (type-as-image: mega manifesto / opposed slabs / manifesto grid / work-row list / closing CTA). Example copy uses the OpenRouter "State of AI 2026" report as demo material |
 | `assets/snapdom.js` | SnapDOM v3.10.1 (MIT © Zumerlab), export library |
 | `assets/template-set.html` | Infinite-canvas workbench template (one artboard per asset) |

@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>social-card · examples · mono-geek · openrouter</title>
-    <!-- 五比例全套示例：OpenRouter State of AI 2026 素材 × mono-geek 风格包
-         终端原生语法（不是"页面+终端点缀"）：宽幅=全卡终端横幅 / tmux 窗格仪表盘；
-         方形·竖幅=geek 文档（man page / git changelog + diffstat）；竖长=交互式会话。
-         亮暗二分：终端形态吃深色底，文档形态吃纸面色底 -->
+    <!-- Five-ratio full set: OpenRouter State of AI 2026 data x mono-geek style pack.
+         Native terminal syntax (not a page with terminal garnish): ultra-wide = full-card
+         terminal banner / tmux pane dashboard; square + portrait = geek docs (man page /
+         git changelog + diffstat); tall portrait = interactive session. Light/dark split:
+         terminal forms take the dark base, document forms take the paper base -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -82,11 +83,11 @@
       .card, .card * { margin: 0; }
       #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px "JetBrains Mono", monospace; color: #00A6F4; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; }
 
-      /* ===== 风格组件 ===== */
+      /* ===== style components ===== */
       .hl { background: #37F712; color: #1C1917; padding: 0 0.16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
       .mk { font: 700 24px "JetBrains Mono", "Noto Sans SC", monospace; letter-spacing: 0.14em; color: #00A6F4; }
       .title { font-weight: 900; color: #1C1917; }
-      /* 终端原语：标题栏 / 会话行 / 虚线输出行 / 绿色状态栏 */
+      /* terminal primitives: title bar / session rows / dotted output rows / green status bar */
       .tbar { display: flex; align-items: center; gap: 8px; padding: 15px 24px; border-bottom: 1px solid rgba(231, 229, 228, 0.16); }
       .tdot { width: 11px; height: 11px; border-radius: 50%; background: #78716B; }
       .ttitle { margin-left: auto; font: 400 15px "JetBrains Mono", monospace; letter-spacing: 0.06em; color: rgba(231, 229, 228, 0.55); }
@@ -102,7 +103,7 @@
       .sbar .acts { font-weight: 700; font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
       .sbar .mono { font: 700 22px "JetBrains Mono", monospace; letter-spacing: 0.12em; }
 
-      /* ============ 2.35:1 全卡终端 · 年度报告横幅 ============ */
+      /* ============ 2.35:1 full-card terminal · annual-report banner ============ */
       #card-235 { display: grid; grid-template-rows: auto 1fr auto; background: #1C1917; color: #E7E5E4; }
       #card-235 .tbody { padding: 34px 64px; display: grid; align-content: space-evenly; gap: 28px; }
       #card-235 .cmdline { font-size: 26px; }
@@ -121,7 +122,7 @@
       #card-235 .sbar .acts { font-size: 26px; }
       #card-235 .sbar .mono { font-size: 24px; }
 
-      /* ============ 16:9 tmux 窗格仪表盘 ============ */
+      /* ============ 16:9 tmux pane dashboard ============ */
       #card-169 { display: grid; grid-template-rows: auto 1fr auto; background: #1C1917; color: #E7E5E4; }
       #card-169 .tstrip { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; background: rgba(231, 229, 228, 0.07); font: 400 23px "JetBrains Mono", monospace; color: #37F712; }
       #card-169 .tstrip .right { color: rgba(231, 229, 228, 0.55); }
@@ -201,7 +202,7 @@
       #card-34 .footnote .acts { font-weight: 700; font-size: 25px; color: #1C1917; }
       #card-34 .footnote .mono { font: 700 21px "JetBrains Mono", monospace; letter-spacing: 0.12em; color: #78716B; }
 
-      /* ============ 9:16 交互式终端会话 ============ */
+      /* ============ 9:16 interactive terminal session ============ */
       #card-916 { display: grid; grid-template-rows: auto 1fr auto; background: #1C1917; color: #E7E5E4; }
       #card-916 .tbody { padding: 34px 46px; display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 26px; }
       #card-916 .lead { display: grid; gap: 10px; }
@@ -229,15 +230,15 @@
     <header class="topbar">
       <span class="brand">SOCIAL-CARD</span>
       <div class="zoomer">
-        <button id="zoomOut" title="缩小">−</button>
+        <button id="zoomOut" title="Zoom out">−</button>
         <span class="zoomval" id="zoomVal">100%</span>
-        <button id="zoomIn" title="放大">＋</button>
-        <button id="zoom100" title="实际大小">1:1</button>
-        <button id="zoomFit" title="适配全部物料">适配</button>
+        <button id="zoomIn" title="Zoom in">＋</button>
+        <button id="zoom100" title="Actual size">1:1</button>
+        <button id="zoomFit" title="Fit all cards">Fit</button>
       </div>
       <div class="topbar-right">
-        <span class="howto">拖拽平移 · Ctrl+滚轮缩放 · 预览确认后逐张下载</span>
-        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">我是不如怀念</a>
+        <span class="howto">Drag to pan · Ctrl+wheel to zoom · review, then download</span>
+        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">wang1212</a>
       </div>
     </header>
 
@@ -248,9 +249,9 @@
         <section class="board" style="left: 0; top: 0;">
           <div class="board-label">
             <span>social-card-2.35-openrouter</span>
-            <span class="chip-sh">2.35:1 · 2350×1000 · 全卡终端</span>
+            <span class="chip-sh">2.35:1 · 2350×1000 · full-card terminal</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-235" class="card" style="width:2350px;height:1000px">
             <div class="tbar">
@@ -261,24 +262,24 @@
               <p class="cmdline">$ cat state-of-ai-2026.summary</p>
               <div class="headgrid">
                 <div>
-                  <h1 class="motd">AI 的主要用户，换成了<span class="hl">程序</span></h1>
-                  <p class="motdsub">模型供应链的第一份年度账单——调用方不再是人，工作流要为"被程序调用"重新设计。</p>
+                  <h1 class="motd">AI's main users are now <span class="hl">agents</span></h1>
+                  <p class="motdsub">The model supply chain's first annual bill — the caller is no longer human, and workflows must be redesigned for program callers.</p>
                 </div>
                 <div class="cmt">
-                  <p># 全年 3.13Q token 从 OpenRouter 流过</p>
-                  <p># 人问 AI 答的时代结束了</p>
+                  <p># 3.13Q tokens via OpenRouter this year</p>
+                  <p># the human-asks-AI-answers era is over</p>
                   <p># main caller: <span class="key">agent</span>, not human</p>
                 </div>
               </div>
               <div class="orows">
-                <div class="orow"><span class="okc">✓</span><span class="k">agent_share</span><span class="lead"></span><span class="v">79%</span><span class="vx">调用量来自 Agent，不再是人问 AI 答</span></div>
-                <div class="orow"><span class="okc">✓</span><span class="k">total_tokens</span><span class="lead"></span><span class="v">3.13Q</span><span class="vx">全年 token 总调用量，第一条 AI 供应链</span></div>
-                <div class="orow"><span class="okc">✓</span><span class="k">price_drop</span><span class="lead"></span><span class="v">-84%</span><span class="vx">token 均价 $0.88 → $0.14，一年腰斩再腰斩</span></div>
-                <div class="orow"><span class="okc">✓</span><span class="k">new_model_share</span><span class="lead"></span><span class="v">82%</span><span class="vx">用量来自发布不到 3 个月的新模型</span></div>
+                <div class="orow"><span class="okc">✓</span><span class="k">agent_share</span><span class="lead"></span><span class="v">79%</span><span class="vx">traffic now comes from agents, not humans</span></div>
+                <div class="orow"><span class="okc">✓</span><span class="k">total_tokens</span><span class="lead"></span><span class="v">3.13Q</span><span class="vx">total tokens served this year — the first AI supply chain</span></div>
+                <div class="orow"><span class="okc">✓</span><span class="k">price_drop</span><span class="lead"></span><span class="v">-84%</span><span class="vx">avg token price $0.88 → $0.14, halved twice in a year</span></div>
+                <div class="orow"><span class="okc">✓</span><span class="k">new_model_share</span><span class="lead"></span><span class="v">82%</span><span class="vx">usage from models less than 3 months old</span></div>
               </div>
             </div>
             <div class="sbar">
-              <p class="acts">超级个体的三个动作 —— 缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="acts">Three super-individual moves — cache-first · input-heavy · multi-model routing</p>
               <p class="mono">3.13Q TOKENS / YEAR</p>
             </div>
           </main>
@@ -287,9 +288,9 @@
         <section class="board" style="left: 2470px; top: 0;">
           <div class="board-label">
             <span>social-card-16-9-openrouter</span>
-            <span class="chip-sh">16:9 · 1920×1080 · tmux 窗格</span>
+            <span class="chip-sh">16:9 · 1920×1080 · tmux dashboard</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-169" class="card" style="width:1920px;height:1080px">
             <div class="tstrip">
@@ -299,9 +300,9 @@
             <div class="panes">
               <section class="pane mainpane">
                 <p class="lb">// MOTD</p>
-                <h1 class="title">AI 的主要用户，<br />换成了<span class="hl">程序</span></h1>
-                <p class="sub">模型供应链的第一份年度账单——调用方不再是人，工作流要为"被程序调用"重新设计。</p>
-                <p class="echo">&gt; 调用方变成了程序 <span class="dim2">—— 人问 AI 答的时代结束</span></p>
+                <h1 class="title">AI's main users,<br />now <span class="hl">agents</span></h1>
+                <p class="sub">The model supply chain's first annual bill — the caller is no longer human, and workflows must be redesigned for program callers.</p>
+                <p class="echo">&gt; callers are now programs <span class="dim2">— the human Q&amp;A era is over</span></p>
                 <div class="minis">
                   <div class="orow"><span class="okc">✓</span><span class="k">zdr_enterprise</span><span class="lead"></span><span class="v">9% → 22%</span></div>
                   <div class="orow"><span class="okc">✓</span><span class="k">models_per_quarter</span><span class="lead"></span><span class="v">44</span></div>
@@ -312,23 +313,23 @@
                 <section class="pane sp">
                   <p class="lb">// AGENT SHARE</p>
                   <p class="num"><span class="gk">79%</span></p>
-                  <p class="nt">调用量来自 Agent，不再是人问 AI 答</p>
+                  <p class="nt">traffic now comes from agents, not humans</p>
                 </section>
                 <section class="pane sp">
                   <p class="lb">// PRICE DROP</p>
                   <p class="num">-84%</p>
-                  <p class="nt">token 均价 $0.88 → $0.14，一年腰斩再腰斩</p>
+                  <p class="nt">avg token price $0.88 → $0.14, halved twice over</p>
                 </section>
                 <section class="pane sp">
                   <p class="lb">// TOTAL VOLUME</p>
                   <p class="num">3.13Q</p>
-                  <p class="nt">全年 token 总调用量，第一条 AI 供应链</p>
+                  <p class="nt">total tokens this year — the first AI supply chain</p>
                 </section>
               </div>
             </div>
             <div class="sbar">
               <p class="mono">0:state-of-ai  1:agent*  2:price  3:tokens</p>
-              <p class="acts">缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="acts">cache-first · input-heavy · multi-model routing</p>
             </div>
           </main>
         </section>
@@ -338,7 +339,7 @@
             <span>social-card-1-1-openrouter</span>
             <span class="chip-sh">1:1 · 1800×1800 · man page</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-11" class="card" style="width:1800px;height:1800px">
             <div class="manhead">
@@ -348,19 +349,19 @@
             </div>
             <div class="sec">
               <p class="seclabel">NAME</p>
-              <p class="nameline">agent_share —— <span class="hl">调用方变成了程序</span></p>
+              <p class="nameline">agent_share — <span class="hl">the caller is now a program</span></p>
             </div>
             <div class="sec syn">
               <p class="bignum"><span class="hlu">79%</span></p>
               <div class="snote">
-                <p># 调用量来自 Agent，不再是人问 AI 答</p>
-                <p># 全年 3.13Q token · 第一条 AI 供应链</p>
+                <p># traffic from agents, not humans asking</p>
+                <p># 3.13Q tokens this year · the first AI supply chain</p>
               </div>
             </div>
             <div class="opts">
               <div class="opt"><span class="k">--price-collapse</span><span class="lead"></span><span class="v">-84% · $0.88 → $0.14</span></div>
-              <div class="opt"><span class="k">--new-models</span><span class="lead"></span><span class="v">82% · 发布 &lt;3 个月</span></div>
-              <div class="opt"><span class="k">--models-per-quarter</span><span class="lead"></span><span class="v">44 个 · 大户季均试用</span></div>
+              <div class="opt"><span class="k">--new-models</span><span class="lead"></span><span class="v">82% · models &lt;3 months old</span></div>
+              <div class="opt"><span class="k">--models-per-quarter</span><span class="lead"></span><span class="v">44 models · quarterly power-user trials</span></div>
             </div>
             <div class="sec">
               <p class="seclabel">SEE ALSO</p>
@@ -368,7 +369,7 @@
             </div>
             <div class="manfoot">
               <span>OpenRouter · State of AI 2026</span>
-              <span>2026 · 第 1/1 页</span>
+              <span>2026 · page 1/1</span>
             </div>
           </main>
         </section>
@@ -378,7 +379,7 @@
             <span>social-card-3-4-openrouter</span>
             <span class="chip-sh">3:4 · 1500×2000 · changelog</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-34" class="card" style="width:1500px;height:2000px">
             <div class="chead">
@@ -386,40 +387,40 @@
               <p class="cm">openrouter · state-of-ai · 2026</p>
             </div>
             <div class="rel">
-              <p class="rtag">## v2026 · 年度发布</p>
-              <h1 class="title">AI 的主要用户，换成了<span class="hl">程序</span></h1>
+              <p class="rtag">## v2026 · annual release</p>
+              <h1 class="title">AI's main users are now <span class="hl">agents</span></h1>
             </div>
             <div class="entries">
               <div class="entry">
                 <p class="sign add">+</p>
                 <div class="eb">
                   <p class="ekey">agent_takeover</p>
-                  <p class="emain">Agent 接管调用——人问 AI 答的时代结束，<span class="hl">调用方变成了程序</span>（<span class="hl">79%</span>）</p>
-                  <p class="esub">工作流要为"被程序调用"重新设计</p>
+                  <p class="emain">Agents take over the calls — the human-asks era ends, <span class="hl">the caller is a program</span> (<span class="hl">79%</span>)</p>
+                  <p class="esub">workflows redesigned for machine callers</p>
                 </div>
               </div>
               <div class="entry">
                 <p class="sign add">+</p>
                 <div class="eb">
                   <p class="ekey">cache_economy</p>
-                  <p class="emain">缓存大于一切——提示词缓存省 <span class="hl">33 个点</span>，比换模型（28 个点）更狠</p>
-                  <p class="esub">提示词缓存是第一杠杆，模型迁移只是第二</p>
+                  <p class="emain">Cache beats everything — prompt caching saves <span class="hl">33pts</span>, beating model switching (28pts)</p>
+                  <p class="esub">prompt caching is the first lever; model migration the second</p>
                 </div>
               </div>
               <div class="entry">
                 <p class="sign mod">~</p>
                 <div class="eb">
                   <p class="ekey">model_churn</p>
-                  <p class="emain">多模型常态——大户平均每季度试用 <span class="hl">44 个</span>模型</p>
-                  <p class="esub">选型从押注变成组合</p>
+                  <p class="emain">Multi-model is normal — power users try <span class="hl">44 models</span> per quarter</p>
+                  <p class="esub">model choice shifts from bets to portfolios</p>
                 </div>
               </div>
               <div class="entry">
                 <p class="sign mod">~</p>
                 <div class="eb">
                   <p class="ekey">privacy_zdr</p>
-                  <p class="emain">隐私抬头——企业客户 ZDR 协议占比 <span class="hl">9% → 22%</span></p>
-                  <p class="esub">零数据保留需求一年翻倍，合规开始影响模型选择</p>
+                  <p class="emain">Privacy rising — enterprise ZDR agreements <span class="hl">9% → 22%</span></p>
+                  <p class="esub">zero-retention demand doubled in a year; compliance now shapes model choice</p>
                 </div>
               </div>
             </div>
@@ -431,7 +432,7 @@
               <div class="bars"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i></div>
             </div>
             <div class="footnote">
-              <p class="acts">超级个体的三个动作：缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="acts">Super-individual: cache-first · input-heavy · multi-model routing</p>
               <p class="mono">OPENROUTER · 2026</p>
             </div>
           </main>
@@ -440,9 +441,9 @@
         <section class="board" style="left: 3540px; top: 1480px;">
           <div class="board-label">
             <span>social-card-9-16-openrouter</span>
-            <span class="chip-sh">9:16 · 1080×1920 · 终端会话</span>
+            <span class="chip-sh">9:16 · 1080×1920 · interactive session</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">下载 PNG (2x)</button>
+            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">Download PNG (2x)</button>
           </div>
           <main id="card-916" class="card" style="width:1080px;height:1920px">
             <div class="tbar">
@@ -457,28 +458,28 @@
               <div class="heropane">
                 <p class="herolb">// AGENT SHARE</p>
                 <p class="heronum">79%</p>
-                <p class="herocap">全年 3.13 千万亿 token 的调用量，<br />近八成来自 Agent，不再是人问 AI 答</p>
+                <p class="herocap">3.13 quadrillion tokens served this year,<br />~79% of traffic from agents, not humans</p>
               </div>
               <div class="session">
                 <div class="qg">
                   <p class="cmdline">$ query --metric price_drop</p>
-                  <p class="ans"><span class="arr">→</span> <span class="v">-84%</span> · $0.88 → $0.14，一年腰斩再腰斩</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">-84%</span> · $0.88 → $0.14, halved twice over</p>
                 </div>
                 <div class="qg">
                   <p class="cmdline">$ query --metric new_model_share</p>
-                  <p class="ans"><span class="arr">→</span> <span class="v">82%</span> · 发布不到 3 个月的新模型</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">82%</span> · from models less than 3 months old</p>
                 </div>
                 <div class="qg">
                   <p class="cmdline">$ query --metric models_per_quarter</p>
-                  <p class="ans"><span class="arr">→</span> <span class="v">44 个</span> · 大户每季度试用，选型变组合</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">44 models</span> · power-user trials every quarter</p>
                 </div>
                 <div class="qg">
                   <p class="cmdline">$ query --metric zdr_enterprise</p>
-                  <p class="ans"><span class="arr">→</span> <span class="v">9% → 22%</span> · 企业客户零数据保留</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">9% → 22%</span> · enterprise zero-data retention</p>
                 </div>
                 <div class="qg">
                   <p class="cmdline">$ query --metric cache_save</p>
-                  <p class="ans"><span class="arr">→</span> <span class="v">33pts</span> · 比换模型（28pts）更狠</p>
+                  <p class="ans"><span class="arr">→</span> <span class="v">33pts</span> · beats model switching (28pts)</p>
                 </div>
               </div>
               <div class="typed">
@@ -488,7 +489,7 @@
               <p class="cursorline">$ ▊</p>
             </div>
             <div class="sbar">
-              <p class="acts">三个动作：缓存优先 · 输入重负载 · 多模型路由</p>
+              <p class="acts">Three moves: cache-first · input-heavy · multi-model routing</p>
               <p class="mono">$ 2026</p>
             </div>
           </main>
@@ -586,7 +587,7 @@
         });
       });
     </script>
-    <!-- snapdom 从技能 assets/ 相对引用：examples/<风格>/<内容>/ → ../../assets/，安装后目录结构不变，随技能整体分发 -->
+    <!-- snapdom referenced relatively from the skill assets/: examples/<style>/<content>/ -> ../../assets/; the installed layout is unchanged and ships with the skill -->
     <script src="../../../assets/snapdom.js"></script>
     <script>
       if (location.hash === '#selftest') {

@@ -67,6 +67,11 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 - Square 1:1 (**collection page**): centered section marker + title + subline → color-cap cards 2×2 (79 / 3.13Q / -84% / 82%, four colors) → cream CTA block
 - Portrait 3:4 (**itinerary page**): centered section marker + title → large itinerary white card (`STORY #001` head + dashed chapters + 4 colored-round-number entries) → stat strip ×4 → cream CTA
 - Portrait 9:16 (**bedtime story page**): centered section marker + title → color-cap giant-number card (teal cap hero, 1fr) → three white-card itinerary rows (colored round numbers) → cream CTA (three actions) → wave footer
+- Ultra-wide 1.91:1 (2400×1260, **cover banner · variant**): left: teal section marker + large title (black chip highlight) + lead line + pill row; right: two color-cap cards stacked (type +6-8% vs 2.35) → wave footer
+- Ultra-wide 2:1 (2400×1200, **three-panel story · variant**): centered marker + title + subline → three color-cap cards in a row → cream CTA block
+- Portrait 5:6 (1440×1728, **collection page · squat**): centered marker + title → color-cap cards 2×2 (four colors, cap zones compress) → cream CTA block
+- Portrait 4:5 (2160×2700, **itinerary page · variant**): centered marker + title → large itinerary white card (4 colored-round-number entries, 1fr) → stat strip ×4 → cream CTA
+- Portrait 2:3 (2000×3000, **bedtime story · variant**): centered marker + title → color-cap giant-number hero (1fr) → three white-card itinerary rows → cream CTA → wave footer
 
 ## Density tier
 

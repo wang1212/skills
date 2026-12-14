@@ -71,6 +71,11 @@ Hand-doodle: "notebook annotations" on grid paper. The signature is **highlighti
 - Square 1:1 (**notebook page**): left-edge dashed binding rail (vertical caps + small handwriting) runs the full height → main column: date row → highlighted title → 3 note rows (key + big value + note, dashed dividers, 1fr splits) → large sticky note (quote + tape + pin, annotation arrow alongside) → pill action band
 - Portrait 3:4 (**review deck**): head (tag + highlighted title + handwritten annotation) → 3 review cards stacked (white card + tape + colored round number + main + sub, space-evenly, alternating tilts) → highlighted quote row → pill band
 - Portrait 9:16 (**journal page**): date row (pill right) → highlighted title + annotation → hand-drawn double-line big circle around the giant number (hero, 1fr) → 3 white-card data rows (alternating tilts) → sticky-note quote → pill three actions → handwritten footer line
+- Ultra-wide 1.91:1 (2400×1260, **note-page banner · variant**): left column: tag pill → Long Cang large title (highlighted keyword) + annotation → 3 highlighted data rows; right column: sticky note (tape + pin + giant number) overlapping a white card → bottom pill band (type +6-8% vs 2.35)
+- Ultra-wide 2:1 (2400×1200, **index-card wall · variant**): header title cluster → 3 index cards in a row (tape + colored round number + big number + note) → bottom yellow sticky strip (three actions ☑×3 + total)
+- Portrait 5:6 (1440×1728, **notebook page · squat**): binding rail → date row → highlighted title → 2 note rows (1fr splits) → sticky-note quote → pill band
+- Portrait 4:5 (2160×2700, **review deck · variant**): head (tag + highlighted title + annotation) → 3 review cards stacked (1fr, alternating tilts) → highlighted quote row → pill band
+- Portrait 2:3 (2000×3000, **journal page · variant**): date row → highlighted title + annotation → circled giant hero (1fr) → 3 white-card data rows → sticky-note quote → pill actions → handwritten footer
 
 ## Density tier
 

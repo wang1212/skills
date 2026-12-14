@@ -64,6 +64,11 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 - Square 1:1 (**spec-sheet page**): centered section marker + title → large spec card (8 two-column rows with every metric, 1px row rules, 1fr splits) → black marquee bar → three-button row (three actions)
 - Portrait 3:4 (**proofing duo page**): centered section marker + title → left white card (giant number + ☑ checklist) / right halftone-dark card (white giant number + small rows) → black marquee → stats white cards ×4 → mono footer line
 - Portrait 9:16 (**closing ticket page**): centered section marker + title → halftone-dark hero block (1fr, white giant number) → white-card stats ×3 column → dark dot-texture CTA block (three actions + blue button) → mono footer line
+- Ultra-wide 1.91:1 (2400×1260, **halftone banner · variant**): mono meta two-end row → left title cluster + subline + button row / right halftone-dark hero block (white giant number, +8% taller than 2.35) → black marquee closing the bottom
+- Ultra-wide 2:1 (2400×1200, **ticket page · wide variant**): centered section marker + title → dark halftone ticket card (mono head + status pill + 4 phase rows in 1fr) → stats white cards ×4
+- Portrait 5:6 (1440×1728, **proofing duo · squat**): centered marker + title → left white card (giant number + ☑ checklist) / right halftone-dark card (white giant number + small rows) → stats white cards ×4
+- Portrait 4:5 (2160×2700, **spec-sheet page · variant**): centered marker + title → spec card (6 two-column rows, 1fr) → black marquee → three-button row
+- Portrait 2:3 (2000×3000, **closing ticket · variant**): centered marker + title → halftone-dark hero block (1fr) → stats white cards ×3 → dark dot-texture CTA block → mono footer line
 
 ## Density tier
 

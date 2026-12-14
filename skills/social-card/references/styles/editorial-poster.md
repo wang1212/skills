@@ -61,6 +61,11 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 - **1:1 steps page**: kicker (`– PROCESS –` + side note) + large title → 01-04 step cards ×4 (1fr, every remaining judgment listed) → stat strip → black-white quote band.
 - **3:4 pricing triptych**: kicker (`– PRICING –`) + large title → pricing triptych (white/orange/black, middle orange protrudes, 1fr) → FAQ ×3 (real Q&A) → mono footer.
 - **9:16 closing CTA**: kicker + large title → black CTA slab (1fr: reversed large title with amber word + mono sub + orange button + mono data row) → triptych mini-cards stacked (white/orange/black isomorphic closing) → mono footer.
+- **1.91:1 cover banner** (2400×1260, **2.35 variant**): meta band → left title cluster (black-box word + amber word + mono sub + two solid buttons) / right burnt-orange slab (reversed core giant number, +8% taller) → 4-cell stat strip.
+- **2:1 triptych selection** (2400×1200, **16:9 variant**): kicker + side note + large title → isomorphic triptych (three judgments, white/orange/black) → black-white quote band.
+- **5:6 steps page** (1440×1728, **squat**): kicker + large title → 01-04 step cards in a 2×2 grid (1fr) → stat strip.
+- **4:5 pricing triptych** (2160×2700, **3:4 variant**): kicker + large title → pricing trio (1fr, middle orange protrudes) → FAQ ×2 → mono footer.
+- **2:3 steps + stats** (2000×3000, **3:4 variant**): kicker + large title → 01-04 step cards 2×2 (1fr, taller cards) → stat strip → black-white quote band.
 
 ## Density
 

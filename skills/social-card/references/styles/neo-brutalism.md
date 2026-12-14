@@ -58,6 +58,11 @@ Neo-brutalism: thick borders, vivid clash colors, hard offset shadows with zero 
 - Portrait 3:4 (**variable-width block array**): head zone → full-width yellow block → two unequal-width blocks (purple 1.08fr / pink 0.92fr) → full-width ink action-list block (1fr, yellow numbers + white items, row rules, space-evenly) → bottom ink bar (items already live on blocks; the bar keeps only the moat line)
 - Portrait 9:16 (**stepped color bands**): head zone → giant purple number block (sticker with negative-margin overlap at its base) → three right-stepped bars (pink 100% / teal -56px at 0.8° / white -116px) → bottom ink bar
 - Collage discipline: the block organization must differ per ratio (stacking / hero slab / diagonal / variable-width / stepped); equal grids are banned as the whole-card skeleton; slight tilt goes only to stickers and a few blocks (within ±2°), title zones stay upright for readability
+- Ultra-wide 1.91:1 (2400×1260, **collage manifesto · variant**): top yellow marquee → left title cluster (chip + purple-highlighted title) / right stacked purple + pink blocks (each +8% taller than 2.35) → bottom ink bar
+- Ultra-wide 2:1 (2400×1200, **asymmetric hero · variant**): left giant yellow slab (hero number) / right stack: purple block + white block → bottom ink bar
+- Portrait 5:6 (1440×1728, **diagonal clash · squat**): head zone → giant purple block → pink block with negative-margin overlap → white chips row → bottom ink bar
+- Portrait 4:5 (2160×2700, **variable-width array · variant**): head zone → full-width yellow block → purple/pink unequal pair → ink action-list block (1fr) → bottom ink bar
+- Portrait 2:3 (2000×3000, **stepped bands · variant**): head zone → giant purple block (sticker overlap at base) → 3 right-stepped bars → bottom ink bar
 
 ## Density tier
 

@@ -64,6 +64,11 @@ Type-as-image impact posters: Archivo Black ultra-black giant type as the protag
 - **1:1 manifesto grid page**: kicker chip + large title → manifesto grid (2×4; each cell: label + giant number + title + body + data line, 1fr) → large-quote-mark quote cards ×2.
 - **3:4 work-row list page**: kicker chip + large title → black-base work-row list (1fr, every remaining judgment listed; per row: row number + title + sub + data line + chip) → statband.
 - **9:16 closing CTA page**: kicker chip + mega doublet (hollow + blue) → kblock (1fr: green giant number + title + body + green-check checklist + button row + mono quote line) → statband → blue CTA block.
+- **1.91:1 mega manifesto** (2400×1260, **2.35 variant**): top bar (● masthead + blue button) → mega triptych (blue / hollow / black, 1fr, type +6-8%) → mono metaline (3 columns).
+- **2:1 opposed slabs** (2400×1200, **16:9 variant**): kicker chip + large title → black/blue slab pair (1fr) → statband.
+- **5:6 manifesto grid** (1440×1728, **squat**): kicker chip + large title → manifesto grid 2×2 (4 cells) → two quote cards.
+- **4:5 manifesto grid** (2160×2700, **1:1 variant**): kicker chip + large title → manifesto grid 2×4 (8 cells, taller cells) → two quote cards.
+- **2:3 work-row list** (2000×3000, **3:4 variant**): kicker chip + large title → black-base work-row list (1fr, 7 rows) → statband.
 
 ## Density
 

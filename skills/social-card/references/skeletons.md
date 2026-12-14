@@ -6,11 +6,13 @@ This file contains only two global layers: the **ratio-family slot list** (a sty
 
 | Ratio family | Slots | Constraints |
 | --- | --- | --- |
-| Ultra-wide (2.35:1) | Title slot · subtitle slot · hero-number slot (0-1) · tag row · footer slot | Few large blocks; no orphan line in the subtitle (last line ≥ 3 characters) |
+| Ultra-wide (2.35 / 2:1 / 1.91:1) | Title slot · subtitle slot · hero-number slot (0-1) · tag row · footer slot | Few large blocks; no orphan line in the subtitle (last line ≥ 3 characters) |
 | Landscape (16:9) | Title slot · subtitle slot · number-slot group (2-3) · footer slot | — |
 | Square (1:1) | Title slot · number-slot group (≤3) · list slot (main line + subnote) · footer slot | Avoid four equal homogeneous quarters |
-| Portrait (3:4) | Title slot · subtitle slot · number-slot group · list slot · footer slot | Two columns allowed in the lower half |
+| Portrait (3:4 / 4:5 / 5:6 / 2:3) | Title slot · subtitle slot · number-slot group · list slot · footer slot | Two columns allowed in the lower half |
 | Portrait (9:16) | Title slot · giant hero-number slot · point-slot group (0-3) | Poster density may cut down to title slot + hero-number slot |
+
+**Family scaling rule**: within a family, reuse the nearest demonstrated ratio's composition and scale it — font sizes scale roughly with the canvas's shorter edge; taller canvases (e.g. 2:3 vs 3:4) absorb the extra height by adding one band or stretching the 1fr section; squatter canvases (e.g. 5:6 vs 3:4) drop one band; other ultra-wide members (2:1 / 1.91:1 vs 2.35:1) keep the band structure and breathe +6-8% on type. The example sets demonstrate every preset ratio — treat them as the per-ratio baseline.
 
 - Content volume mismatching canvas area: add content layers (main line + subnote) or cut content layers (bounded by the style pack's density tier); never stretch containers, never fake it with alignment tricks
 - Stretching a container requires that the content fills it; an empty stretched container is an incident

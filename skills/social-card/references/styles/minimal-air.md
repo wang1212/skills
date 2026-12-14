@@ -62,6 +62,11 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature �
 - Square 1:1 (**two-column claim**): meta → two columns — left (title + centered pull quote 54px+) / right hairline vertical rule separating a numbered-row stack (3 rows in 1fr splits) → three-column footer
 - Portrait 3:4 (**vertical rail**): left-edge vertical rail (Inconsolata caps in two segments + indigo tick + vertical hairline) runs the full height → main column: title → three numbered rows (full-width 1fr splits, strong black-heavy on key numbers) → quote row → two-cell stat (vertical hairline split) → three-column footer
 - Portrait 9:16: giant-number hero centered (Inter 900 280px+) → 1-2 number rows → footer row
+- Ultra-wide 1.91:1 (2400×1260, **2.35 variant**): meta row → giant title + right hairline-separated quote → full-width four-cell stat strip → footer row (2.35 composition, type +6-8%)
+- Ultra-wide 2:1 (2400×1200, **2.35 variant**): meta row → giant title → full-width three-cell stat strip → footer row
+- Portrait 5:6 (1440×1728, **two-column claim · squat**): meta → left title + pull quote / right hairline-separated 2 numbered rows → footer
+- Portrait 4:5 (2160×2700, **vertical rail · variant**): rail runs the full height → title → 3 numbered rows (1fr splits) → two-cell stat → footer
+- Portrait 2:3 (2000×3000, **giant-number hero · variant**): meta row → giant-number hero (Inter 900 300px+) → 2 number rows → footer row
 
 ## Density tier
 

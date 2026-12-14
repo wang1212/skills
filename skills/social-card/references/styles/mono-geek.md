@@ -63,6 +63,11 @@ Default style pack: monospace geek. Terminal skeuomorphism on a warm-gray paper 
 - Portrait 3:4 (**changelog**): paper document — `# CHANGELOG` head → `## v2026` + title → 4 release entries (`+` added / `~` changed, space-evenly) → diffstat block (green/red add/del bars + two totals) → footer note
 - Portrait 9:16 (**interactive session**): the card IS a terminal — command line + ✓ summary → bordered hero pane (highlighter-green giant word + caption) → **5 groups of `$ query --metric` Q&A** (1fr space-evenly, every remaining metric listed — never just 2-3) → typed three actions + done + `$ ▊` cursor → bottom green status bar
 - Light/dark split: terminal forms (2.35 / 16:9 / 9:16) take the dark base for the whole card; document forms (1:1 / 3:4) take the paper base — the same component primitives (tbar / cmdline / ✓ dashed rows / green status bar) reuse across both bases
+- Ultra-wide 1.91:1 (2400×1260, **full-card terminal · variant**): the 2.35 full-card terminal at a taller relative height (type +6-8%) — title bar → `$ cat` cmdline → MOTD leading with the supply-chain fact (3.13Q, green underlay) → 4 `✓` output rows → green status bar
+- Ultra-wide 2:1 (2400×1200, **full-card terminal · variant**): same terminal skeleton; MOTD leads with the price story ($0.88 → $0.14, -84% green underlay)
+- Portrait 5:6 (1440×1728, **man page · squat variant**): NAME + SYNOPSIS + OPTIONS (3 dashed rows in 1fr); SEE ALSO merges into the footer line
+- Portrait 4:5 (2160×2700, **changelog · variant**): `# CHANGELOG` head → `##` + title → 3 release entries (1fr space-evenly) → diffstat block → footer note
+- Portrait 2:3 (2000×3000, **interactive session · variant**): cmdline + ✓ summary → hero pane → 4 `$ query` groups (1fr space-evenly) → typed actions + `$ ▊` cursor → status bar
 
 ## Density tier
 

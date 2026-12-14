@@ -1,73 +1,73 @@
 # storybook
 
-故事绘本：奶油纸面上的"印刷绘本页"。签名是**分格绘本**——色帽卡（上半纯色帽 + 下半白区）、粗 ink 轮廓、黑底白字 chip 高亮、居中节标。气质来自"每晚睡前翻开的那本绘本"：规整、温暖、印刷感——**不是手账**（歪斜、胶带、手写批注是 hand-doodle 的语言，这里全部禁止）。
+Storybook: "a printed picture-book page" on cream paper. The signature is **storybook grid panels** — color-cap cards (solid-color upper cap + white lower zone), chunky ink outlines, black-base white-text highlight chips, centered section markers. The temperament comes from "the picture book you open every night before sleep": orderly, warm, printed — **not a journal** (tilts, tape, handwritten annotations are hand-doodle's language; all forbidden here).
 
-## 色板
+## Palette
 
-| Token | 值 | 用途 |
+| Token | Value | Use |
 | --- | --- | --- |
-| surface | #FFE9CE | 奶油画布底（DESIGN secondary） |
-| card | #FFFFFF | 白卡面 |
-| ink | #222222 | 粗轮廓、标题、chip、数字（DESIGN primary） |
-| teal | #2FA47C | 糖果主色：色帽、节标胶囊、按钮 |
-| orange | #F4643C | 糖果：色帽、CTA 按钮 |
-| pink | #F585A8 | 糖果：色帽 |
-| purple | #7C5CC4 | 糖果点缀：圆号、色帽（少量） |
-| softshadow | rgba(34,34,34,0.15) | 卡片 offset 实心投影（印刷浮起感，比 neo-brutalism 轻小） |
-| note | rgba(34,34,34,0.68) | 说明文字灰 |
+| surface | #FFE9CE | Cream canvas base (DESIGN secondary) |
+| card | #FFFFFF | White card face |
+| ink | #222222 | Chunky outlines, titles, chips, numbers (DESIGN primary) |
+| teal | #2FA47C | Candy primary: color caps, section-marker pills, buttons |
+| orange | #F4643C | Candy: color cap, CTA button |
+| pink | #F585A8 | Candy: color cap |
+| purple | #7C5CC4 | Candy accent: round numbers, color cap (sparse) |
+| softshadow | rgba(34,34,34,0.15) | Card offset solid shadow (a printed floating feel, lighter and smaller than neo-brutalism) |
+| note | rgba(34,34,34,0.68) | Note-text gray |
 
-## 组件语言
+## Component language
 
-- **色帽卡**（第一签名）：白卡 3px ink 轮廓 + 18px 圆角 + 轻实心 offset 投影；上半纯色帽（teal/orange/pink/purple，内含白圈序号徽 + caps 标签），下半白区（大数字 + 说明）
-- **黑底白字 chip**（第二签名）：标题关键词黑底白字圆角 chip（`border-radius: 12px`）——绘本封面书名式强调；**每卡 1-2 处**
-- **teal 节标胶囊**：分节标签（teal/orange 实心胶囊白字 caps）——每比例一个"章节名"
-- **圆序号徽**：白底 3px ink 边圆徽，Cossette 数字——色帽内、行程条目用彩色实心圆号
-- **虚线分隔**：3px dashed rgba(34,34,34,0.25)——行程卡内章节分隔
-- **奶油 CTA 块**：奶油底 3px ink 轮廓大圆角块（24px 圆角），绘本"今晚的故事"收尾位——quote / 三动作 + 胶囊按钮
-- **白 wcard**：白底 3px ink 轮廓 16px 圆角块——行程条、统计块
-- **统计块横排**：白卡 ×4（大数字 + 下方 caps 微标）
-- **斜体波浪页脚**：`~ OPENROUTER · STATE OF AI 2026 ~` teal，收尾签名行
-- **居中节标 + 居中标题**：绘本章节页的版式轴心（区别于其他风格的左对齐轴）
+- **Color-cap card** (first signature): white card, 3px ink outline + 18px radius + light solid offset shadow; upper half is a solid color cap (teal/orange/pink/purple, containing a white-ring number badge + caps label), lower half is a white zone (big number + note)
+- **Black-base white-text chip** (second signature): title keywords as black-base white-text rounded chips (`border-radius: 12px`) — picture-book book-title emphasis; **1-2 spots per card**
+- **Teal section-marker pill**: section labels (teal/orange solid pills, white caps) — one "chapter name" per ratio
+- **Ring number badge**: white-base badge with 3px ink ring, Cossette digits — inside color caps; itinerary rows use solid colored round numbers
+- **Dashed dividers**: 3px dashed rgba(34,34,34,0.25) — chapter dividers inside itinerary cards
+- **Cream CTA block**: cream-base block with 3px ink outline and 24px radius, the picture-book "tonight's story" closing slot — quote / three actions + pill buttons
+- **White wcard**: white-base block with 3px ink outline, 16px radius — itinerary rows, stat blocks
+- **Stat strip**: white cards ×4 (big number + caps microlabel below)
+- **Italic wave footer**: `~ OPENROUTER · STATE OF AI 2026 ~` in teal, the closing signature line
+- **Centered section marker + centered title**: the composition axis of a picture-book chapter page (distinct from other styles' left-aligned axis)
 
-## 禁区
+## Forbidden
 
-- 与 hand-doodle 混淆：**禁**格纸底、手写字体（Long Cang/Delius）、马克笔斜刷高亮、批注箭头、胶带、图钉、不对称圆角、元素微斜——本风格是"印刷绘本"，一切规整
-- 轮廓 <3px 或无轮廓卡（绘本卡必有 ink 粗轮廓）
-- 一屏色帽 > 3 种糖果色（teal/orange/pink 为主，purple 仅点缀）
-- chip 高亮 > 每卡 2 处；chips 用于关键词，不用于整句
-- 仿 UI 假按钮（按钮必须承载真信息：动作名、数据，或干脆不放）
-- 空白无界（同全局单帧死区红线）：色帽卡、CTA 块、行程条目就是填充件，禁造数
+- Confusing with hand-doodle: **no** grid-paper base, handwriting fonts (Long Cang/Delius), marker diagonal-sweep highlights, annotation arrows, tape, push pins, asymmetric radii, tilted elements — this style is "a printed picture book", everything is orderly
+- Outlines < 3px or outline-less cards (picture-book cards always carry the chunky ink outline)
+- More than 3 candy cap colors per screen (teal/orange/pink primary, purple accent only)
+- More than 2 highlight chips per card; chips carry keywords, never whole sentences
+- Fake UI buttons (a button must carry real information: an action name, data — or just leave it out)
+- Unbounded whitespace (same global single-frame dead-zone red line): color-cap cards, CTA blocks, itinerary rows are the fill elements; never fabricate data
 
-## 字体栈
+## Font stack
 
-| 角色 | 字体 |
+| Role | Fonts |
 | --- | --- |
-| display 中文标题 | ZCOOL KuaiLe 400（圆润绘本体，只上标题层级） |
-| display 西文/数字 | Cossette Texte 400 |
+| display CJK titles | ZCOOL KuaiLe 400 (rounded picture-book face, title level only) |
+| display Latin/numbers | Cossette Texte 400 |
 | body | Noto Sans SC 400/500/700 |
-| mono | JetBrains Mono 400/700（caps 标签、行程编号、页脚） |
-| 卡内默认链 | `"Cossette Texte", "Noto Sans SC", sans-serif`；中文标题显式 ZCOOL KuaiLe |
+| mono | JetBrains Mono 400/700 (caps labels, itinerary numbers, footer) |
+| In-card default chain | `"Cossette Texte", "Noto Sans SC", sans-serif`; Chinese titles explicitly declare ZCOOL KuaiLe |
 
-## 字号参照（画布级）
+## Type-size reference (canvas level)
 
-| 元素 | 区间 |
+| Element | Range |
 | --- | --- |
-| 巨型数字 | 160-240px（Cossette） |
-| 大标题 | 56-96px（ZCOOL KuaiLe） |
-| 块数字 | 72-110px |
-| 行主句 | 26-32px（Noto 700） |
-| 说明 | 20-24px |
-| caps 标签 | 16-20px（JetBrains Mono） |
-| CTA 句 | 26-32px（ZCOOL KuaiLe） |
+| Giant number | 160-240px (Cossette) |
+| Large title | 56-96px (ZCOOL KuaiLe) |
+| Block number | 72-110px |
+| Row main line | 26-32px (Noto 700) |
+| Note | 20-24px |
+| Caps label | 16-20px (JetBrains Mono) |
+| CTA line | 26-32px (ZCOOL KuaiLe) |
 
-## 版式语言（按比例）
+## Layout language (per ratio)
 
-- 超宽 2.35:1（**封面横幅页**）：左：teal 节标 + 大标题（黑 chip 高亮）+ 引导句 + 三动作胶囊行；右：两张色帽卡纵叠（teal 79% / pink -84%，白圈序号）→ 斜体波浪页脚
-- 横 16:9（**三格故事页**）：居中节标 + 居中标题（chip）+ 副句 → 三张色帽卡横排（teal/pink/orange，圆序号徽）→ 奶油 CTA 块（今晚的故事 = quote + 总量）
-- 方 1:1（**收藏页**）：居中节标 + 标题 + 副句 → 色帽卡 2×2（79 / 3.13Q / -84% / 82% 四色）→ 奶油 CTA 块
-- 竖 3:4（**行程页**）：居中节标 + 标题 → 大行程白卡（`STORY #001` 头 + 虚线分章 + 4 条彩色圆号行程）→ 统计块横排 ×4 → 奶油 CTA
-- 竖 9:16（**睡前故事页**）：居中节标 + 标题 → 色帽巨数卡（teal 帽 hero，1fr）→ 三条白卡行程（彩色圆号）→ 奶油 CTA（三动作）→ 波浪页脚
+- Ultra-wide 2.35:1 (**cover banner page**): left: teal section marker + large title (black chip highlight) + lead line + three-action pill row; right: two color-cap cards stacked (teal 79% / pink -84%, white-ring numbers) → italic wave footer
+- Landscape 16:9 (**three-panel story page**): centered section marker + centered title (chip) + subline → three color-cap cards in a row (teal/pink/orange, ring number badges) → cream CTA block (tonight's story = quote + total)
+- Square 1:1 (**collection page**): centered section marker + title + subline → color-cap cards 2×2 (79 / 3.13Q / -84% / 82%, four colors) → cream CTA block
+- Portrait 3:4 (**itinerary page**): centered section marker + title → large itinerary white card (`STORY #001` head + dashed chapters + 4 colored-round-number entries) → stat strip ×4 → cream CTA
+- Portrait 9:16 (**bedtime story page**): centered section marker + title → color-cap giant-number card (teal cap hero, 1fr) → three white-card itinerary rows (colored round numbers) → cream CTA (three actions) → wave footer
 
-## 密度档位
+## Density tier
 
-- 全语系：**中**——色帽卡/行程条/统计块/CTA 块都是信息件；参考绘本的"分格"节奏组织内容，格数不够就用真数据补格，禁造数
+- All registers: **mid** — color-cap cards, itinerary rows, stat strips, CTA blocks are all information elements; organize content in the picture-book's "grid panel" rhythm; when panels run short, fill with real data — never fabricate

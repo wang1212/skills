@@ -1,69 +1,69 @@
 # mono-geek
 
-默认风格包：等宽极客。浅暖灰纸面上做终端拟物——荧光绿高亮衬底、深色终端窗、青色节标、数据行。气质来自"开发者的命令行文档"，不是暗色仪表盘。
+Default style pack: monospace geek. Terminal skeuomorphism on a warm-gray paper base — highlighter-green underlays, dark terminal windows, cyan section markers, data rows. The temperament comes from "a developer's command-line documentation", not from a dark dashboard.
 
-## 色板
+## Palette
 
-| Token | 值 | 用途 |
+| Token | Value | Use |
 | --- | --- | --- |
-| surface | #E7E5E4 | 画布底色（暖灰纸面） |
-| ink | #1C1917 | 标题、边框、终端窗底、band 文字 |
-| body | #78716B | 说明文字（暖灰） |
-| green | #37F712 | 荧光绿：高亮衬底、CTA 带、终端命令行、深底大数字衬块 |
-| cyan | #00A6F4 | 青色节标 `// SECTION`、终端输出行 |
-| panel | #FFFFFF | 白色信息块 / 数字格 / 面板 |
-| status | #00A63D / #FE9900 / #FF2157 | 语义点缀（成功/警告/危险），占比 ≤5% |
+| surface | #E7E5E4 | Canvas base (warm-gray paper) |
+| ink | #1C1917 | Titles, borders, terminal-window base, band text |
+| body | #78716B | Explanatory text (warm gray) |
+| green | #37F712 | Highlighter green: keyword/number underlays, CTA band, terminal command lines, dark-base giant-number backing blocks |
+| cyan | #00A6F4 | Cyan section markers `// SECTION`, terminal output lines |
+| panel | #FFFFFF | White info blocks / number cells / panels |
+| status | #00A63D / #FE9900 / #FF2157 | Semantic accents (success/warning/danger), ≤5% share |
 
-## 组件语言
+## Component language
 
-- **绿高亮衬底**（本风格第一签名）：`#37F712` 色块垫关键词或巨型数字（`box-decoration-break: clone` 支持多行），深字压绿——像荧光笔划过的选中态。**大号 Space Mono 衬底行 `line-height ≥ 1.4`**：Space Mono 的 ascent+descent ≈ 1.4em，显式行框小于绘制区时衬底与字形垂直溢出、压住相邻行；容器被内容撑高（auto）时必现，被 stretch 拉高时被余量掩盖——一律按 1.4 写，不赌容器条件（`line-height: normal` 亦可，normal 即字体度量）
-- **终端窗**（第二签名）：深色 `#1C1917` 圆角 10 + 顶栏三圆点 + 窗口标题 + `$` 绿命令行 / `✓` 青输出行 / 灰注释行 / 白粗数值；**一卡最多一个**
-- **青节标**：JetBrains Mono 700，`// 主题词`，青色，字距 0.14em；裸排不加框
-- **数据行**：key（深粗）+ 点线引导 + value（粗/绿衬），行间 2px 边框线；是本风格的信息列表形态
-- **白底文档块**：白底 2px 边框 + 轻投影（`5px 5px 0 rgba(28,25,23,0.15)`，比 neo-brutalism 轻一档）——纸面文档里的 diffstat 等局部容器；**不做整卡等分格阵**
-- **绿 CTA 带**：整幅 `#37F712` 横条 + 深色粗字收底缘
-- **边框体系**：1-2px `ink`，浅灰纸面上深色细边；不使用 4px 粗边框（那是 neo-brutalism 的语言）
+- **Green highlight underlay** (first signature of this style): a `#37F712` block behind keywords or giant numbers (`box-decoration-break: clone` for multi-line), dark text on green — like a highlighter's selected state. **Large Space Mono underlay lines require `line-height ≥ 1.4`**: Space Mono's ascent+descent ≈ 1.4em; an explicit line box smaller than the drawn area makes the underlay overflow vertically and press onto adjacent lines — guaranteed when the container is content-sized (auto), masked by slack when stretch-sized; always write 1.4, never gamble on container conditions (`line-height: normal` also works — normal IS the font's metrics)
+- **Terminal window** (second signature): dark `#1C1917`, radius 10, three top dots + window title + `$` green command line / `✓` cyan output lines / gray comment lines / white bold values; **at most one per card**
+- **Cyan section marker**: JetBrains Mono 700, `// TOPIC`, cyan, 0.14em letter-spacing; bare text, no box
+- **Data row**: key (dark bold) + dotted leader + value (bold / green underlay), 2px border lines between rows; this style's information-list form
+- **White document block**: white base, 2px border + light shadow (`5px 5px 0 rgba(28,25,23,0.15)`, one notch lighter than neo-brutalism) — local containers like a diffstat inside the paper document; **never a full-card equal grid array**
+- **Green CTA band**: a full-width `#37F712` bar + dark bold text closing the bottom edge
+- **Border system**: 1-2px `ink`; dark thin borders on light-gray paper; never 4px thick borders (that is neo-brutalism's language)
 
-## 禁区
+## Forbidden
 
-- 浅底上的绿字（对比不足）——绿只做衬底块或深底上的文字
-- 非等宽西文（西文与数字一律 Space Mono / JetBrains Mono；中文用 Noto Sans SC——CJK 无等宽是事实边界）
-- 渐变、glow、噪点纹理、衬线体
-- 圆角 > 10px
-- 彩色撞色——绿是唯一主强调；青只做节标级；status 三色只做状态点缀
-- 终端窗 > 1 / 卡
-- 行式布局余量无界堆放——1fr 空档或行尾留白不许超过一个行高组；空档用已有叙述素材转终端语法（`#` 注释行 / `>` echo 行 / 键入命令）填掉，禁止造数凑行
+- Green text on light bases (insufficient contrast) — green only as underlay blocks or as text on dark bases
+- Non-mono Latin type (Latin and numerals always Space Mono / JetBrains Mono; Chinese uses Noto Sans SC — CJK has no true monospace, a factual boundary)
+- Gradients, glow, noise textures, serif faces
+- Radius > 10px
+- Multi-color clashes — green is the only primary accent; cyan only at section-marker level; the three status colors only as semantic accents
+- More than one terminal window per card
+- Unbounded stacking in row-based layouts — a 1fr gap or a row-end gap may not exceed one line-height group; fill gaps by converting existing narrative material into terminal syntax (`#` comment lines / `>` echo lines / typed commands); never fabricate rows
 
-## 字体栈
+## Font stack
 
-| 角色 | 字体 |
+| Role | Fonts |
 | --- | --- |
-| display | Space Mono 700（西文标题/数字）+ Noto Sans SC 900（中文标题） |
-| body | Noto Sans SC 400/500/700（中文正文） |
-| mono | JetBrains Mono 400/700（小标签、meta、节标） |
-| 卡内默认字体链 | `"Space Mono", "Noto Sans SC", monospace`——西文数字自动等宽，中文落到 Noto Sans SC |
+| display | Space Mono 700 (Latin titles/numbers) + Noto Sans SC 900 (Chinese titles) |
+| body | Noto Sans SC 400/500/700 (Chinese body) |
+| mono | JetBrains Mono 400/700 (small labels, meta, section markers) |
+| In-card default chain | `"Space Mono", "Noto Sans SC", monospace` — Latin/numbers auto-mono, Chinese falls to Noto Sans SC |
 
-## 字号参照（画布级）
+## Type-size reference (canvas level)
 
-| 元素 | 区间 |
+| Element | Range |
 | --- | --- |
-| 巨型数字 | 220-280px |
-| 大标题 | 54-110px |
-| 格内数字 | 88-120px |
-| 数据行 key/value | 26-34px |
-| 说明 | 24-30px |
-| mono 标签/节标 | 20-26px |
-| 终端窗行 | 18-24px |
+| Giant number | 220-280px |
+| Large title | 54-110px |
+| In-cell number | 88-120px |
+| Data row key/value | 26-34px |
+| Note | 24-30px |
+| Mono label / section marker | 20-26px |
+| Terminal line | 18-24px |
 
-## 版式语言（按比例）
+## Layout language (per ratio)
 
-- 超宽 2.35:1（**全卡终端**）：整卡即终端窗——标题栏（圆点 + 路径标题）→ `$ cat` 命令行 → MOTD 大标题（绿高亮衬关键词）→ 4 条 `✓` 虚线输出行（key 青色 / 值白色巨字）→ 底绿状态栏（三动作 + 总量）
-- 横 16:9（**tmux 仪表盘**）：整卡即 tmux 窗口——顶窗名条 → 左主窗格（MOTD 标题 + 底部 2 条迷你输出行）/ 右三窗格纵叠（巨数，主格绿色）→ 底绿状态栏（会话列表 + 三动作）
-- 方 1:1（**man page**）：纸面文档——页眉三段线 → NAME（定义行 + 绿高亮）→ SYNOPSIS（巨数绿衬 + `#` 注释行）→ OPTIONS（3 条虚线选项行，1fr 均分撑满）→ SEE ALSO（三个动作映射为 `xxx(1)` 绿衬引用）→ 页脚线
-- 竖 3:4（**changelog**）：纸面文档——`# CHANGELOG` 头 → `## v2026` + 标题 → 4 条 release 条目（`+` 添加 / `~` 变更，space-evenly）→ diffstat 块（绿/红增删条 + 双统计）→ 页脚注
-- 竖 9:16（**交互会话**）：整卡即终端——命令行 + ✓ 摘要 → 边框 hero 窗格（荧光绿巨字 + caption）→ **5 组 `$ query --metric` 问答**（1fr space-evenly 撑满，剩余指标全部入列，不许只列 2-3 条）→ 键入三动作 + done + `$ ▊` 光标 → 底绿状态栏
-- 亮暗二分：终端形态（2.35 / 16:9 / 9:16）整卡吃深色底，文档形态（1:1 / 3:4）吃纸面色底——同一套组件原语（tbar / cmdline / ✓ 虚线行 / 绿状态栏）在两种底色上复用
+- Ultra-wide 2.35:1 (**full-card terminal**): the card IS a terminal window — title bar (dots + path title) → `$ cat` command line → MOTD large title (green underlay on keywords) → 4 `✓` dashed output lines (cyan keys / white giant values) → bottom green status bar (three actions + total)
+- Landscape 16:9 (**tmux dashboard**): the card IS a tmux window — top window-name bar → left main pane (MOTD title + 2 mini output lines at bottom) / right three panes stacked (giant numbers, primary pane green) → bottom green status bar (session list + three actions)
+- Square 1:1 (**man page**): paper document — three-segment header line → NAME (definition line + green underlay) → SYNOPSIS (giant number green underlay + `#` comment line) → OPTIONS (3 dashed option rows, 1fr split) → SEE ALSO (three actions mapped to `xxx(1)` green-underlay references) → footer line
+- Portrait 3:4 (**changelog**): paper document — `# CHANGELOG` head → `## v2026` + title → 4 release entries (`+` added / `~` changed, space-evenly) → diffstat block (green/red add/del bars + two totals) → footer note
+- Portrait 9:16 (**interactive session**): the card IS a terminal — command line + ✓ summary → bordered hero pane (highlighter-green giant word + caption) → **5 groups of `$ query --metric` Q&A** (1fr space-evenly, every remaining metric listed — never just 2-3) → typed three actions + done + `$ ▊` cursor → bottom green status bar
+- Light/dark split: terminal forms (2.35 / 16:9 / 9:16) take the dark base for the whole card; document forms (1:1 / 3:4) take the paper base — the same component primitives (tbar / cmdline / ✓ dashed rows / green status bar) reuse across both bases
 
-## 密度档位
+## Density tier
 
-- 信息语系：**高**——虚线输出行、man page 小节、changelog 条目、tmux 窗格都是致密载体；终端行也是信息载体（每行都要有内容，不许空行凑高度）
+- Information register: **high** — dashed output lines, man-page sections, changelog entries, tmux panes are all dense carriers; terminal lines are information carriers too (every line must carry content; no blank lines faking height)

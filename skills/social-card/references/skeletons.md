@@ -1,46 +1,46 @@
-# 信息架构与表现手法
+# Information architecture & techniques
 
-本文件只含两个全局层：**比例族的功能位清单**（与风格无关的内容落位架构）和**表现手法的 CSS 词汇表**。版式画法由各风格包定义（见 `references/styles/`）——同一功能位在不同风格下的构图与画法不同，这正是风格识别度的来源。
+This file contains only two global layers: the **ratio-family slot list** (a style-agnostic content placement architecture) and a **CSS vocabulary of techniques**. Concrete layouts are defined by the style packs (see `references/styles/`) — the same slot composes differently under different styles, and that is exactly where style identity comes from.
 
-## 一、比例族 × 功能位
+## 1. Ratio families × slots
 
-| 比例族 | 功能位 | 约束 |
+| Ratio family | Slots | Constraints |
 | --- | --- | --- |
-| 超宽（2.35:1） | 标题位 · 副题位 · 主数字位(0-1) · 标签行 · 底栏位 | 块少而大；副标题禁孤行（尾行 ≥3 字） |
-| 横（16:9） | 标题位 · 副题位 · 数字位组(2-3) · 底栏位 | — |
-| 方（1:1） | 标题位 · 数字位组(≤3) · 列表位(主句+副注双层) · 底栏位 | 忌四等分均质 |
-| 竖（3:4） | 标题位 · 副题位 · 数字位组 · 列表位 · 底栏位 | 下半区双栏可用 |
-| 竖（9:16） | 标题位 · 巨型主数字位 · 要点位组(0-3) | 海报密度可砍至 标题位 + 主数字位 |
+| Ultra-wide (2.35:1) | Title slot · subtitle slot · hero-number slot (0-1) · tag row · footer slot | Few large blocks; no orphan line in the subtitle (last line ≥ 3 characters) |
+| Landscape (16:9) | Title slot · subtitle slot · number-slot group (2-3) · footer slot | — |
+| Square (1:1) | Title slot · number-slot group (≤3) · list slot (main line + subnote) · footer slot | Avoid four equal homogeneous quarters |
+| Portrait (3:4) | Title slot · subtitle slot · number-slot group · list slot · footer slot | Two columns allowed in the lower half |
+| Portrait (9:16) | Title slot · giant hero-number slot · point-slot group (0-3) | Poster density may cut down to title slot + hero-number slot |
 
-- 内容量与画布面积不匹配：补内容层（主句+副注）或删内容层（受风格包密度档位约束），禁止拉伸容器、禁止对齐技巧凑
-- 拉伸容器必须以内容撑满为前提，空容器即事故
+- Content volume mismatching canvas area: add content layers (main line + subnote) or cut content layers (bounded by the style pack's density tier); never stretch containers, never fake it with alignment tricks
+- Stretching a container requires that the content fills it; an empty stretched container is an incident
 
-## 二、语系（图的目的）
+## 2. Registers (the graphic's purpose)
 
-| 语系 | 目的 | 密度 |
+| Register | Purpose | Density |
 | --- | --- | --- |
-| 信息语系 | 数据卡、知识卡、清单、解读 | 高 |
-| 表现语系 | 封面、海报、宣言式、情绪图 | 低，冲击优先 |
+| Information register | Data cards, knowledge cards, checklists, explainers | High |
+| Expressive register | Covers, posters, manifestos, mood graphics | Low, impact first |
 
-同一风格可跨语系；每个风格包在自己 md 里声明各语系的版式与密度档位。信息密度高 → 信息语系；目的是吸引点击、传达情绪 → 表现语系。
+One style may span both registers; each style pack declares the layouts and density tiers per register in its own md. High information density → information register; the goal is attracting clicks or conveying emotion → expressive register.
 
-## 三、表现手法 → CSS 对照
+## 3. Technique → CSS mapping
 
-| 手法 | CSS | 注意 |
+| Technique | CSS | Notes |
 | --- | --- | --- |
-| 标题斜排 | `transform: rotate(-8deg)` | 斜角 ≤12°，超过读不了 |
-| 中文竖排 | `writing-mode: vertical-rl; letter-spacing: 0.3em` | 只用于短语（≤12 字），长句竖排读不动 |
-| 超大出血字 | 字号 > 画布高 50% + `overflow: hidden` | 出血方向必须指向视觉重心 |
-| 空心描边字 | `-webkit-text-stroke: 2px <color>; color: transparent` | 只做背景纹理层，不做信息载体 |
-| 叠压 | absolute 分层 + `mix-blend-mode: screen/difference` | 深底用 screen，浅底用 multiply |
-| 斜切色带 | `transform: skewX(-10deg)` 的色块垫在关键词后 | 色带上文字用底色的反色 |
-| 错位基线 | 相邻行 `margin-left` 阶梯递进 | 每级 ≥0.5em 才读得出刻意 |
+| Tilted title | `transform: rotate(-8deg)` | Tilt ≤ 12°, beyond that it cannot be read |
+| CJK vertical text | `writing-mode: vertical-rl; letter-spacing: 0.3em` | Short phrases only (≤ 12 characters); long sentences cannot be read vertically |
+| Oversized bleed type | Font size > 50% of canvas height + `overflow: hidden` | The bleed direction must point at the visual anchor |
+| Hollow outlined type | `-webkit-text-stroke: 2px <color>; color: transparent` | Texture layer only, never an information carrier (style packs may refine this rule — see bold-impact for the Latin-only refinement) |
+| Overlap | absolute layering + `mix-blend-mode: screen/difference` | `screen` on dark bases, `multiply` on light bases |
+| Slashed color band | A `transform: skewX(-10deg)` color block behind the keyword | Text on the band uses the base color's inverse |
+| Staggered baselines | Adjacent lines with stepped `margin-left` | Each step ≥ 0.5em to read as deliberate |
 
-## 四、通用构图规则
+## 4. General composition rules
 
-- 画布内 `margin` 全局归零后再逐元素显式赋值（UA 默认 `1em` 随字号放大，巨字号下会顶飞布局）
-- 四缘收边：版式必须定义到画布四缘（顶/底/左/右都有元素收边），任何比例下出现大面裸底色区域即版式不合格
-- 留白二分，动机决定动作：**无界死白必须修**（四缘裸底、信息块空腔——内容没接住画布）；**有界留白必须保**（主角场、块内 padding、列表节奏）——主角场是巨型元素冲击力的来源，信息块的大空腔是未完成模块，两者用"这块空有没有构图职能"区分；禁止为了"看起来满"往有界留白里塞元素
-- 一图一主角：唯一的视觉锚（巨型数字 / 大标题 / 主视觉块），其余元素字号 ≤ 主角的 40%
-- 信息带间距 ≥ 带内行距 × 2
-- 背景纹理层透明度 ≤ 0.35，不得干扰前景可读性
+- Reset all `margin` to zero inside the canvas, then assign explicitly per element (UA default `1em` scales with font size and blows layouts apart at giant sizes)
+- Edge closure on all four sides: the layout must reach all four canvas edges (something closes top / bottom / left / right); large bare base-color areas at any ratio mean a failing layout
+- Whitespace splits in two, motive decides the action: **unbounded dead white must be fixed** (bare edges, hollow info blocks — content failing to catch the canvas); **bounded whitespace must be kept** (hero field, block padding, list rhythm) — the hero field is what makes a giant element impactful, while a large cavity in an info block is an unfinished module; distinguish by "does this emptiness have a compositional role"; never stuff elements into bounded whitespace to "look full"
+- One hero per card: the single visual anchor (giant number / large title / hero block); every other element's font size ≤ 40% of the hero's
+- Band spacing ≥ 2 × intra-band line spacing
+- Background texture layers: opacity ≤ 0.35, must not interfere with foreground readability

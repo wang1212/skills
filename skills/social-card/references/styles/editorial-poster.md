@@ -1,67 +1,67 @@
-# 风格包：海报编辑（editorial-poster）
+# Style pack: editorial-poster
 
-平面编辑部海报美学：像一本独立海报杂志的官网——暖奶油纸底、焦橙大色块与琥珀强调词、黑块反白词、mono 编辑部排版（kicker 节标 + 侧注 + mono 正文）、白/橙/黑三联同构卡。
+Graphic editorial-poster aesthetics: like the website of an independent poster magazine — warm cream paper base, burnt-orange slabs + amber accent words, black-box reversed keywords, mono editorial typography (kicker markers + side notes + mono body), white/orange/black isomorphic triptych cards.
 
-## 定位
+## Positioning
 
-- 关键词：editorial poster / print magazine / warm cream / burnt orange / mono editorial
-- 与其他风格包的边界一句话：暖奶油 + 双橙（焦橙块、琥珀词）+ 黑块反白词 + mono 编辑排版——不是冷调印刷（dither，蓝色 + 半调点阵，禁入），不是绘本（storybook，粗轮廓圆角糖果色，禁入），也不是终端（mono-geek，全卡终端窗语法，禁入）。
+- Keywords: editorial poster / print magazine / warm cream / burnt orange / mono editorial
+- One-line boundary against other packs: warm cream + double orange (burnt slabs, amber words) + black-box reversed words + mono editorial typography — not cold printing (dither: blue + halftone dots, forbidden), not a picture book (storybook: chunky outlines, rounded candy colors, forbidden), not a terminal (mono-geek: full-card terminal grammar, forbidden).
 
-## 色板
+## Palette
 
-- `--paper: #EFE9DC`（暖奶油纸底，页面与卡底；覆盖设计 surface 白——白只做三联卡中的一联与步骤卡底）
-- `--ink: #1C1714`（暖黑，文字/黑块/黑卡/引语带/CTA 大块）
-- `--burnt: #C55221`（焦橙，唯一"整块底"色：大色块、反白卡、实心按钮、反白卡面）
-- `--amber: #CC8800`（琥珀，唯一"强调"色：标题强调词、大数字、stat 值、编号）
-- 语义色（success/warning/danger）不进海报语法，需要状态语义时用焦橙/琥珀替代表达。
-- 蓝紫绿系一律禁用（冷色签名属于 dither）。
+- `--paper: #EFE9DC` (warm cream paper base, page and card bases; overrides the design surface white — white only as one triptych member and the step-card base)
+- `--ink: #1C1714` (warm black: text / black blocks / black cards / quote bands / CTA slab)
+- `--burnt: #C55221` (burnt orange, the only "full-block base" color: large slabs, reversed cards, solid buttons, reversed card faces)
+- `--amber: #CC8800` (amber, the only "accent" color: title accent words, big numbers, stat values, numbering)
+- Semantic colors (success/warning/danger) do not enter the poster grammar; express state semantics through burnt/amber instead.
+- Blue/purple/green cool colors are forbidden (cold signatures belong to dither).
 
-## 组件语言
+## Component language
 
-1. **黑块反白词**（第一签名）：标题内关键词压黑色块、白字（`background:var(--ink); color:var(--paper); padding:0 .2em`）；每标题 ≤2 个。
-2. **琥珀强调词**：标题内另一关键词直接琥珀色；与黑块词共用一个标题形成"双色强调"节奏。
-3. **kicker 节标**：`– CAPS 小标 –`（mono，两端短横）起节，大标题（含橙词/黑块词）跟进，行右端 mono 侧注（如 `FEATURED · 03`、`24 STEPS`）。
-4. **三联同构卡**（第二签名）：同构三卡三种底——白卡（细框）/ 焦橙卡反白 / 黑卡反白；卡头 mono 编号（`POSTER 01`），卡名大字，正文 mono 小字；禁全白卡组。
-5. **stat 条**：一行 4 格，细黑框分隔（左邻右边框），每格 mono 灰 label + 大值（琥珀或暖黑）。
-6. **步骤卡**：01–04 琥珀大编号（Chakra）+ 暖黑标题 + mono 正文，白底细框。
-7. **黑白引语带**：全宽黑底反白引语，引语内关键词焦橙，底部 mono attribution（`— XXX · YYYY`）。
-8. **定价三联**：三列，白卡 / 焦橙卡反白（中间凸出，高度略高）/ 黑卡反白；卡头 mono 档名 + mono 单价说明，大价签（琥珀或反白），☑ 清单，黑/橙实心按钮。
-9. **FAQ**：mono 编号 `Q/01`（琥珀）+ 暖黑粗体问句 + mono 灰答句，行间细分隔线。
-10. **黑 CTA 大块**：黑底反白大标题（琥珀词）+ mono sub + 焦橙实心按钮（mono 文案）。
-11. **实心按钮**：直角，焦橙或暖黑底、反白 mono 文案；ghost 不用（海报语法没有描边按钮）。
-12. **页脚 mono**：`© 2026 XXX · YYY` 左，`WARM CREAM · BURNT ORANGE` 右。
+1. **Black-box reversed word** (first signature): a title keyword pressed onto a black block, white text (`background:var(--ink); color:var(--paper); padding:0 .2em`); ≤2 per title.
+2. **Amber accent word**: another keyword in the title set directly in amber; sharing a title with the black-box word creates the "two-color accent" rhythm.
+3. **Kicker marker**: `– CAPS LABEL –` (mono, dashes on both ends) opens a section, followed by the large title (with orange word / black-box word), with a mono side note at the line's right end (e.g. `FEATURED · 03`, `24 STEPS`).
+4. **Isomorphic triptych cards** (second signature): three isomorphic cards, three bases — white card (thin frame) / burnt-orange card reversed / black card reversed; mono numbering in the card head (`POSTER 01`), large card name, mono small body; all-white card groups are forbidden.
+5. **Stat strip**: one row of 4 cells, separated by thin black frames (adjacent-cell borders), each cell a gray mono label + large value (amber or warm black).
+6. **Step card**: 01-04 large amber numbers (Chakra) + warm-black title + mono body, white base with thin frame.
+7. **Black-white quote band**: full-width black-base reversed quote, quote keywords in burnt orange, mono attribution at the bottom (`— XXX · YYYY`).
+8. **Pricing triptych**: three columns — white card / burnt-orange card reversed (middle protrudes, slightly taller) / black card reversed; mono tier name + mono unit note in the card head, large price tag (amber or reversed), ☑ checklist, black/orange solid buttons.
+9. **FAQ**: mono numbering `Q/01` (amber) + warm-black bold question + gray mono answer, thin dividers between rows.
+10. **Black CTA slab**: black-base reversed large title (amber word) + mono sub + burnt-orange solid button (mono copy).
+11. **Solid buttons**: square, burnt-orange or warm-black base, reversed mono copy; no ghost buttons (poster grammar has no outlined buttons).
+12. **Mono footer**: `© 2026 XXX · YYY` left, `WARM CREAM · BURNT ORANGE` right.
 
-## 禁区
+## Forbidden
 
-- 蓝紫绿冷色禁入（dither 签名）；点阵/半调纹理禁入（dither 签名）。
-- 3px 以上粗轮廓禁入（storybook 签名）；圆角 >4px 禁入（海报是印刷直角）。
-- 琥珀不做整块底（整块底只有焦橙与暖黑）；焦橙不做小字强调色（小字强调用琥珀）。
-- 三联卡必须同构三色，禁把三联做成全白或全黑。
-- 黑块反白词每标题 ≤2 个，禁把整个标题压进黑块。
-- 空白无界禁区：任何 1fr 高的大块（色块、卡、引语带）内容必须铺满块内（space-evenly / 内容分级铺排），剩余素材全部入列，禁留白凑构图。
+- Blue/purple/green cool colors (dither signature); halftone/dot textures (dither signature).
+- Outlines ≥3px (storybook signature); radius > 4px (posters are print square).
+- Amber never fills a whole block (full-block bases are burnt orange and warm black only); burnt orange is never a small-text accent color (small-text accents use amber).
+- Triptych cards must be isomorphic with three colors; making the triptych all-white or all-black is forbidden.
+- ≤2 black-box reversed words per title; pressing the entire title into a black block is forbidden.
+- Unbounded whitespace: any 1fr-tall large block (slabs, cards, quote bands) must fill its interior (space-evenly / tiered content spread); all remaining material gets listed — faking composition with whitespace is forbidden.
 
-## 字体栈
+## Font stack
 
-- display（大标题/卡名/大数）：`Chakra Petch, "Noto Sans SC", sans-serif`（700/900）——几何感编辑体
-- body（正文叙述）：`"JetBrains Mono", "Noto Sans SC", monospace`（mono 为主，参考原样）+ 中文叙述可用 Noto 400
-- mono（kicker/label/编号/按钮/页脚）：`"JetBrains Mono", "Noto Sans SC", monospace`（400/500/700，caps + letter-spacing）
+- display (large titles / card names / big numbers): `Chakra Petch, "Noto Sans SC", sans-serif` (700/900) — geometric editorial face
+- body (narrative): `"JetBrains Mono", "Noto Sans SC", monospace` (mono-led, as in the reference) + Noto 400 for Chinese narrative
+- mono (kicker/label/numbering/buttons/footer): `"JetBrains Mono", "Noto Sans SC", monospace` (400/500/700, caps + letter-spacing)
 
-## 字号参照
+## Type-size reference
 
-- 巨字/巨数（色块内反白核心数）：180–280
-- 大标题：60–96（2.35）；52–64（1:1/3:4）；44–52（9:16）
-- 卡名/步骤题：36–46
-- mono 正文：18–21；kicker/label：16–19
-- stat 值/价签：44–64
+- Giant word/number (reversed core number inside a color block): 180-280
+- Large title: 60-96 (2.35); 52-64 (1:1/3:4); 44-52 (9:16)
+- Card name / step title: 36-46
+- Mono body: 18-21; kicker/label: 16-19
+- Stat value / price tag: 44-64
 
-## 版式语言（五比例各一种编辑部组织）
+## Layout language (one editorial organization per ratio)
 
-- **2.35 封面横幅**：顶部 mono meta 带（`– STUDIO – EST. 20XX –` 左、刊名右）→ 左标题组（黑块词 + 琥珀词双色强调 + mono sub + 双实心按钮）/ 右焦橙大色块（**反白核心巨数** + 底部 mono 说明条——色块内容必须承载信息量，禁无含义装饰字母）→ 4 格 stat 条。
-- **16:9 三联精选**：kicker（– SELECTION – + 侧注 `FEATURED · 03`）+ 大标题 → 三联同构卡（三条判断，白/橙/黑）→ 黑白引语带。
-- **1:1 步骤页**：kicker（– PROCESS – + 侧注）+ 大标题 → 01–04 步骤卡 ×4（1fr，剩余判断全部入列）→ stat 条 → 黑白引语带。
-- **3:4 定价三联**：kicker（– PRICING –）+ 大标题 → 定价三联（白/橙/黑，中间橙凸，1fr）→ FAQ ×3（真实问答）→ 页脚 mono。
-- **9:16 收尾 CTA**：kicker + 大标题 → 黑 CTA 大块（1fr：反白大标题琥珀词 + mono sub + 橙按钮 + mono 数据行）→ 三联竖排迷你卡（白/橙/黑同构收束）→ 页脚 mono。
+- **2.35 cover banner**: top mono meta band (`– STUDIO – EST. 20XX –` left, masthead right) → left title cluster (black-box word + amber word two-color accent + mono sub + two solid buttons) / right burnt-orange slab (**reversed core giant number** + bottom mono strip — slab content must carry information; meaningless decorative letters are forbidden) → 4-cell stat strip.
+- **16:9 triptych selection**: kicker (`– SELECTION –` + side note `FEATURED · 03`) + large title → isomorphic triptych (three judgments, white/orange/black) → black-white quote band.
+- **1:1 steps page**: kicker (`– PROCESS –` + side note) + large title → 01-04 step cards ×4 (1fr, every remaining judgment listed) → stat strip → black-white quote band.
+- **3:4 pricing triptych**: kicker (`– PRICING –`) + large title → pricing triptych (white/orange/black, middle orange protrudes, 1fr) → FAQ ×3 (real Q&A) → mono footer.
+- **9:16 closing CTA**: kicker + large title → black CTA slab (1fr: reversed large title with amber word + mono sub + orange button + mono data row) → triptych mini-cards stacked (white/orange/black isomorphic closing) → mono footer.
 
-## 密度
+## Density
 
-中高。参考基调是"杂志官网"：信息排布密而有序，mono 小字铺底、大字块强调；示例集必须把素材的数字层与叙述层全部排进版式，不留无界空白。
+Mid-high. The reference's keynote is a "magazine website": dense but orderly information, mono small text as substrate, large type blocks as emphasis; example sets must place the material's full number layer and narrative layer into the layout, leaving no unbounded whitespace.

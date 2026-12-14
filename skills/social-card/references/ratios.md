@@ -1,33 +1,42 @@
-# 比例
+# Ratios
 
-## 画布推导规则
+## Canvas derivation
 
-画布 = 平台官方规格 × 2（retina 清晰度余量）。下表是常用平台的**缓存**，不是能力上限；新平台接入时查其官方推荐规格，按推导规则换算后加一行。
+Canvas = platform official spec × 2 (retina clarity headroom). The table below is a **cache** of common platforms, not a capability ceiling: when adopting a new platform, look up its official recommended pixels, convert via the derivation rule, and add a row.
 
-## 预设缓存表
+## Preset cache
 
-| 比例 | 画布 (CSS px) | 平台 / 用途 | 安全区注记 |
+| Ratio | Canvas (CSS px) | Platform / purpose | Safe-area notes |
 | --- | --- | --- | --- |
-| 2.35:1 | 2350×1000 | 公众号头条封面（平台推荐 900×383） | 四周 60px 内不放关键文字，公众号裁切预览会切边缘 |
-| 1:1 | 1800×1800 | 公众号次条封面 / 万能兜底 | 全平台不裁切；中心 80% 内保证信息完整 |
-| 16:9 | 1920×1080 | 文内配图 / 通用横图 | 无裁切风险 |
-| 3:4 | 1500×2000 | 信息卡 / 小红书图文卡 | 小红书 feed 按此比例展示；多图连排时首图承担封面职责 |
-| 9:16 | 1080×1920 | 海报 / 朋友圈长图 | 上下各 120px 为朋友圈预览裁切风险区 |
+| 2.35:1 | 2350×1000 | WeChat article headline cover (platform recommends 900×383) | Keep critical text 60px away from all edges; the WeChat crop preview trims edges |
+| 1.91:1 | 2400×1260 | OG image / social preview card (official 1200×630) | Link-preview cards crop top/bottom slightly on some platforms; keep copy centered |
+| 2:1 | 2400×1200 | X/Twitter large summary card (official 1200×600) | — |
+| 1:1 | 1800×1800 | WeChat secondary cover / universal fallback | Cropped nowhere; keep information complete within the central 80% |
+| 16:9 | 1920×1080 | In-article image / generic landscape; YouTube thumbnail scales from 2560×1440 | No crop risk |
+| 4:5 | 2160×2700 | Instagram portrait post (official 1080×1350) | Feed crops to 1:1 at the center on some surfaces |
+| 3:4 | 1500×2000 | Info card / Xiaohongshu photo-text card | Xiaohongshu feed shows this ratio; in multi-image sets the first image acts as the cover |
+| 9:16 | 1080×1920 | Poster / Moments long image; Instagram story / Reels scales from 2160×3840 | Top and bottom 120px are Moments preview crop-risk zones |
+| 2:3 | 2000×3000 | Pinterest pin (official 1000×1500) | — |
 
-## 比例族
+## Ratio families
 
-骨架按族组织，不按具体比例——同族共享构图逻辑，画布尺寸只影响字号缩放：
+Skeletons are organized by family, not by specific ratio — a family shares its composition logic; canvas size only scales font sizes:
 
-| 族 | 成员 | 构图逻辑 |
+| Family | Members | Composition logic |
 | --- | --- | --- |
-| 超宽 | 2.35:1 | 横向两条以上信息带，块少而大，纵向留白要刻意 |
-| 横 | 16:9 | 左右双栏 |
-| 方 | 1:1 | 中心对称或四象限，忌四等分均质 |
-| 竖 | 3:4、9:16 | 纵向阅读路径分层，忌单列等高堆叠 |
+| Ultra-wide | 2.35:1, 2:1, 1.91:1 | Two or more horizontal information bands; few large blocks; vertical whitespace must be deliberate |
+| Landscape | 16:9 | Left-right two columns |
+| Square | 1:1 | Center-symmetric or four-quadrant; avoid four equal homogeneous quarters |
+| Portrait | 3:4, 4:5, 9:16, 2:3 | Layered vertical reading path; avoid single-column equal-height stacking |
 
-## 平台规格速查
+## Platform spec quick reference
 
-- 公众号：头条 2.35:1，次条 1:1
-- 小红书：3:4（1080×1440），多图 3-10 张连排
-- 朋友圈：单图预览近似 1:1，长图/海报用 9:16
-- 未收录平台：先查官方文档拿推荐像素，再 ×2
+- WeChat: headline 2.35:1, secondary 1:1
+- Xiaohongshu: 3:4 (1080×1440), multi-image sets of 3-10
+- WeChat Moments: single-image preview ≈ 1:1; long image / poster uses 9:16
+- OG image / link preview: 1.91:1 (1200×630)
+- X/Twitter: large summary 2:1
+- Instagram: square 1:1, portrait 4:5, story/Reels 9:16
+- YouTube: thumbnail 16:9 (1280×720)
+- Pinterest: pin 2:3 (1000×1500)
+- Uncached platform: look up the official doc for recommended pixels first, then ×2

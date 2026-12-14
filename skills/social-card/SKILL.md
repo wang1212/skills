@@ -1,97 +1,101 @@
 ---
 name: social-card
 description: >-
-  用 HTML 定版式生成社交传播图卡，浏览器内预览并一键导出 PNG。覆盖公众号封面、
-  次条封面、文内配图、信息卡、朋友圈海报、小红书图文卡等一切"生图模型做不好"的
-  运营图场景——文字零错字、数字精确、排版可控、风格统一。当图的内容以文字/数字
-  为主、需要品牌一致性、或要求比例像素级精确时，用本技能而不是生图模型。
+  Generate social media graphics (covers, posters, info cards, photo-text
+  cards) as pixel-precise HTML: zero typos, exact numbers, brand-consistent
+  styles — preview in any browser and export PNG with one click via SnapDOM.
+  Use this skill instead of image-generation models whenever the graphic is
+  text/number-dominant, needs brand consistency, or requires exact platform
+  ratios (WeChat article covers, OG images, X/Twitter cards, LinkedIn,
+  Instagram, Xiaohongshu, Moments, and similar).
   Triggers: 运营图、封面图、图文卡、信息卡、海报、社交图、social card,
-  HTML to image, og image, cover image.
+  HTML to image, og image, cover image, poster.
 metadata:
   version: 0.1.0
 ---
 
 # social-card
 
-## 何时使用 / 不使用
+## When to use / not to use
 
-使用：图的内容以文字、数字、结构化信息为主（封面、信息卡、海报、图文卡）。
-不使用：照片级写实图像、需要笔触质感的插画（这是生图模型的领地）。两者可组合：HTML 排版 + 用户提供的照片素材位。
+Use: the graphic's content is dominated by text, numbers, or structured information (covers, info cards, posters, photo-text cards).
+Do not use: photorealistic imagery or illustrations that need brush-stroke texture — that is image-generation model territory. The two can combine: HTML layout + user-provided photo slots.
 
-## 交付机制
+## Delivery mechanism
 
-生成物 = 一个输出目录，含两个文件：
+The deliverable = one output directory with two files:
 
 ```
 output/
-├── set.html       # 无限画布工作台：一次需求的全套物料（单物料即单画板），逐卡下载
-└── snapdom.js     # 从本技能 assets/ 复制，与页面同目录
+├── set.html       # infinite-canvas workbench: the full asset set for one request (one artboard per asset), per-card download
+└── snapdom.js     # copied from this skill's assets/, same directory as the page
 ```
 
-- 画布固定尺寸（CSS 像素 = 目标比例的导出尺寸），`overflow: hidden`
-- 工作台用 `assets/template-set.html`：**无限画布交互**（Figma 式）——物料作为画板摆在浅色中性桌面上，拖拽平移、滚轮平移、Ctrl/⌘+滚轮与按钮缩放（含 1:1 与"适配"）、逐卡画板标签 + 独立下载按钮。平移/缩放变换只施加在画布世界容器（卡片元素的祖先），**不得施加在卡片元素自身**——snapdom 会捕获元素自身的 transform，导出会跟着缩小
-- **壳用中性浅色**（参照设计工具惯例：中性桌面衬托任何风格的物料）；壳的颜色与风格包解耦——壳是工作环境，不是作品的一部分
-- **品牌位默认不出现**：画布内不主动加账号名/logo/水印，用户明确要求时作为显式组件加入
-- **set 只收纳同一次需求的物料**：同一内容源、同一风格包、同一次生成；不是历史卡片的收藏夹
-- 逐卡独立执行 `references/qa-checklist.md`，一张不合格整页退回，不许"整体看起来还行"蒙混
-- 卡与卡需要同构（如头条封面 + 次条封面共用标题字体层级）时，直接复用已确认的卡片实现改内容与画布尺寸，不从零重写
-- 下载按钮在卡片元素之外，天然不入图。调用方式：
+- Canvas is fixed-size (CSS px = the export size for the target ratio), `overflow: hidden`
+- The workbench is built from `assets/template-set.html`: **infinite-canvas interaction** (Figma-style) — assets sit as artboards on a light neutral desktop; drag to pan, wheel to pan, Ctrl/⌘+wheel and buttons to zoom (including 1:1 and "fit"), per-card artboard labels + individual download buttons. Pan/zoom transforms apply only to the canvas world container (an ancestor of card elements), **never to card elements themselves** — snapdom captures element-level transforms, and the export shrinks with them
+- **The shell uses a neutral light color** (design-tool convention: a neutral desktop flatters any style); the shell's palette is decoupled from style packs — the shell is the work environment, not part of the work
+- **Brand slots are absent by default**: no account name / logo / watermark inside canvases; add them only as explicit components when the user asks
+- **A set holds only assets from one request**: same content source, same style pack, same generation run; it is not a favorites folder of past cards
+- Run `references/qa-checklist.md` per card independently; one failing card sends the whole page back — never pass on "looks fine overall"
+- When cards must be isomorphic (e.g. a headline cover + a sub-article cover sharing the title type hierarchy), reuse the confirmed card implementation and change only content + canvas size; never rewrite from scratch
+- Download buttons live outside the card element, so they never enter the image. Call:
 
 ```js
 const result = await snapdom(cardEl, { scale: 2 });
 await result.download({ format: 'png', filename: 'social-card-{ratio}-{slug}' });
 ```
 
-- 出图 = 用户在浏览器里逐卡确认后点对应按钮。Agent 侧自检用浏览器工具打开页面截图查看，不依赖命令行截图
-- 字体走 Google Fonts（`display=swap` + 强制 fallback 链）；离线打开时降级到系统字体，布局需保证 fallback 下不崩
-- 模板起点：`assets/template-set.html`，含画布外壳、画板标签、逐卡下载按钮与自适应预览（单物料即单画板）
+- Export = the user confirms each card in the browser and clicks its button. Agent-side self-check: open the page in a browser tool and inspect screenshots; never rely on CLI screenshots
+- Fonts load from Google Fonts (`display=swap` + forced fallback chains); when opened offline they degrade to system fonts — the layout must survive fallback
+- Template starting point: `assets/template-set.html`, with the canvas shell, artboard labels, per-card download buttons, and adaptive preview
+- Example sets under `examples/` use Chinese demo content; the layout grammar is language-agnostic — always generate card copy in the user's language
 
-## 工作流
+## Workflow
 
-**阶段一 · 方案先行（确认门，默认必经）**
+**Phase 1 · Plan first (confirmation gate, always required)**
 
-1. **判意图、出方案**：收到需求先给方案、再动手。方案包含——
-   - 比例清单：从用途推（公众号头条→2.35:1、次条→1:1、朋友圈→9:16、信息卡→3:4）；未收录平台查官方规格，画布 = 官方推荐像素 × 2。见 `references/ratios.md`
-   - 风格推荐：按内容气质与库内风格包的定位给 1-2 个候选 + 理由（引用各包 `references/styles/<风格>.md` 的定位一句话）；**不静默默认**——用户没指定就问，不让 Agent 替用户拍板
-   - 物料划分：每个比例放什么内容、用该风格包的哪条版式语言、密度档位
-   - 素材盘点：数字层 + 叙述层清单，标出缺口（缺口 = 向用户索要的清单）
-2. **确认后动手**：用户已明确指定（比例、风格、素材齐全）时，同样先复述意图与关键判断——发现的问题、更优替代、风险点——给出反馈，确认后再生成。**确认前只读不写，不产任何文件**
+1. **Read intent, propose a plan**: on receiving a request, present a plan before doing anything. The plan includes —
+   - Ratio list: derived from purpose (WeChat headline → 2.35:1, WeChat secondary → 1:1, Moments poster → 9:16, info card → 3:4, OG image → 1.91:1, IG square → 1:1, IG story → 9:16); for uncached platforms, look up the official spec and scale ×2. See `references/ratios.md`
+   - Style recommendation: 1-2 candidates + reasons, based on content temperament and each pack's positioning in the library (cite the one-line positioning in `references/styles/<pack>.md`); **never default silently** — ask when the user has not specified; do not decide on the user's behalf
+   - Asset allocation: what content goes on each ratio, which layout-language entry of the chosen pack, the density tier
+   - Material inventory: number layer + narrative layer, with gaps marked (gaps = the list to request from the user)
+2. **Generate only after confirmation**: when the user has already specified everything (ratios, style, complete material), still restate intent and key judgments first — problems found, better alternatives, risks — give feedback, and generate only after confirmation. **Before confirmation: read-only, produce no files**
 
-**阶段二 · 生成执行**
+**Phase 2 · Generation**
 
-3. **内容盘点**：列出标题、要点、数字。数字必须全部来自用户内容，一个都不许编
-4. **选风格包**：风格包 = 完整设计系统（色板 + 字体栈 + **版式语言** + 密度档位 + 禁区），换风格 = 换整套视觉与版式。风格来自用户参考（DESIGN.md、风格目录、截图）时，必须先取得参考视觉并对照——签名元素（撞色、材质、密度）不得凭推断减配
-5. **取版式**：从风格包的版式语言里取该比例的构图与密度档位；`references/skeletons.md` 只提供全局的两样东西——比例族的功能位清单（信息架构）与表现手法 CSS 词汇，不含任何具体画法
-6. **写字体栈**：按风格包的字体栈引入 Google Fonts，纪律见 `references/fonts.md`
-7. **写 HTML**：从 `assets/template-set.html` 起步，复制画板填内容；正文永远用工作马字体，个性字体只上标题
-8. **视觉自查**：浏览器打开 → 对照 `references/qa-checklist.md` 逐项过 → 不过关改骨架 → 再查 → 交付给用户确认下载
+3. **Material inventory**: list titles, points, numbers. Every number must come from user content — zero fabrication
+4. **Pick the style pack**: a style pack = a complete design system (palette + font stack + **layout language** + density tier + forbidden rules); switching style = switching the whole visual and layout. When style comes from a user reference (DESIGN.md, a style directory, screenshots), fetch the reference visuals first and match against them — signature elements (clash colors, texture, density) must not be watered down by inference
+5. **Take the layout**: take the composition and density tier for the target ratio from the pack's layout language; `references/skeletons.md` provides only two global things — the ratio-family slot list (information architecture) and a CSS vocabulary of techniques — never concrete recipes
+6. **Write the font stack**: load Google Fonts per the pack's stack; discipline in `references/fonts.md`
+7. **Write HTML**: start from `assets/template-set.html`, duplicate artboards and fill content; body text always uses workhorse fonts, personality fonts only at title level
+8. **Visual QA**: open in a browser → run through `references/qa-checklist.md` item by item → failing items are fixed at the skeleton level first → re-check → hand to the user for confirmation and download
 
-## 硬规则
+## Hard rules
 
-- **内容量匹配画布**：内容不足就补内容层（主句+副注、加信号条目），禁止拉伸容器、禁止用对齐技巧凑。均不可行则向用户要料
-- **密度权限**：每个风格包显式声明密度档位（高/中/低）。内容超档时删减内容层，禁止硬塞——同一素材在不同风格下信息量差数倍，这是权限，不是偏好
-- **一图一主角**：每张图有且只有一个视觉锚（大数字或大标题），其余元素全部降级
-- **骨架优先序**：修复视觉问题按 改骨架 → 改字号 → 动间距 的顺序，逆序即违规
-- **数字零编造**：图上每个数字、每个事实断言必须来自用户内容
-- **素材不是留白借口**：素材 = 数字层 + 叙述层（引语、判断、动作、注解、出处），两者同为合法内容；完卡标准是用满素材的信息层——单卡显得空是构图失败，不是"素材不够"；示例集必须是完美态，不允许任何"受素材限制"的半成品
-- **正文工作马**：Noto Sans SC 一类工作马字体承担正文与可读性；ZCOOL KuaiLe 等个性字体只允许出现在标题层级
+- **Content must match the canvas**: insufficient content → add content layers (main line + subnote, more signal items); never stretch containers, never fake fullness with alignment tricks. If neither works, ask the user for material
+- **Density permission**: every style pack declares its density tier (high/mid/low). When content exceeds the tier, cut content layers — never cram; the same material carries very different information volume across styles — this is a permission, not a preference
+- **One hero per card**: exactly one visual anchor (giant number or large title); every other element is demoted
+- **Fix order**: visual fixes go skeleton → font size → spacing, in that order; reversing it is a violation
+- **Zero fabricated numbers**: every number and factual claim on the card must come from user content
+- **Material is not an excuse for dead space**: material = number layer + narrative layer (quotes, judgments, actions, notes, sources); both are legitimate content. A finished card uses the full information layers of the material — a card that looks empty is a composition failure, never "not enough material"; example sets must be in a perfect state, no "limited by material" half-finishes
+- **Workhorse body**: workhorse fonts like Noto Sans SC carry body text and readability; personality fonts (e.g. ZCOOL KuaiLe) appear only at title level
 
-## 参考文件
+## Reference files
 
-| 文件 | 内容 |
+| File | Content |
 | --- | --- |
-| `references/ratios.md` | 比例预设缓存表、画布推导规则、比例族分组（全局轴） |
-| `references/skeletons.md` | 比例族的功能位清单（信息架构）与表现手法 CSS 词汇（全局层，不含画法）；版式由各风格包定义 |
-| `references/qa-checklist.md` | 通用 + 分语系的视觉自查清单 |
-| `references/fonts.md` | Google Fonts 中文字体清单、三层栈组装规则、加载纪律 |
-| `references/styles/mono-geek.md` | 默认风格包：等宽极客——荧光绿高亮衬底、终端窗拟物、青节标、数据行 |
-| `references/styles/neo-brutalism.md` | 新粗野主义风格包：粗边框、硬投影、黄紫撞色、块体满铺（密度高） |
-| `references/styles/minimal-air.md` | 极简留白风格包：轻黑对比标题、micro-caps、hairline、留白即签名（唯一低密度风格） |
-| `references/styles/hand-doodle.md` | 手绘涂鸦风格包：马克笔高亮划重点、手写批注箭头、便签白卡（不对称圆角 + 微斜）、蓝格纸底（中密度） |
-| `references/styles/storybook.md` | 故事绘本风格包：奶油底、色帽卡（色帽 + 白圈序号 + 白区大数字）、3px ink 粗轮廓、黑 chip 高亮、居中节标、糖果四色（中密度） |
-| `references/styles/dither.md` | 点阵抖动风格包：半调点阵纹理、全局硬直角（radius 0）、米白纸底 + 1-2px 细黑印刷框、蓝色唯一强调、黑 marquee 通栏条、工单卡 + spec 表（中高密度） |
-| `references/styles/editorial-poster.md` | 海报编辑风格包：暖奶油纸底、焦橙大色块 + 琥珀强调词、黑块反白词、mono 编辑部排版（kicker + 侧注）、白/橙/黑三联同构卡、黑白引语带、黑 CTA（中高密度） |
-| `references/styles/bold-impact.md` | 重磅冲击风格包：Archivo Black 字重即图像、词句换色三连（蓝/空心/黑）、黑/蓝大色块、绿色大数字与绿勾、绿 chip kicker、manifesto 网格、黑底工作行列表、蓝 CTA（中高密度；骨架组件与 editorial-poster 互斥，独占清单见规范） |
-| `examples/` | **每个风格包一份全套示例**：`examples/<风格>/<内容>/set.html`，覆盖全部五比例，同时演示该风格的字体栈。现有：`mono-geek/openrouter`（等宽极客——终端原生：全卡终端 / tmux / man page / changelog / 会话）、`neo-brutalism/openrouter`（新粗野主义——拼贴海报：叠贴 / 主块 / 对角 / 变宽块阵 / 阶梯色带）、`minimal-air/openrouter`（极简留白——排版原生：巨型字 / 双栏认领 / 竖排 rail）、`hand-doodle/openrouter`（手绘涂鸦——笔记本批注：笔记页横幅 / 索引卡墙 / 笔记本页 / 复习卡组 / 手账页）、`storybook/openrouter`（故事绘本——绘本分格：封面横幅 / 三格故事 / 收藏页 / 行程页 / 睡前故事页）、`dither/openrouter`（点阵抖动——印刷工坊：半调横幅 / 工单页 / spec 表页 / 对印双卡页 / 收尾工单页）、`editorial-poster/openrouter`（海报编辑——编辑部海报：封面横幅 / 三联精选 / 步骤页 / 定价三联 / 收尾 CTA）、`bold-impact/openrouter`（重磅冲击——字重即图像：大字宣言 / 对置双块 / manifesto 网格 / 工作行列表 / 收尾 CTA） |
-| `assets/snapdom.js` | SnapDOM v3.10.1（MIT © Zumerlab），导出库 |
-| `assets/template-set.html` | 无限画布工作台模板（单物料即单画板） |
+| `references/ratios.md` | Ratio preset cache, canvas derivation, ratio families (global axis) |
+| `references/skeletons.md` | Ratio-family slot list (information architecture) + technique-to-CSS vocabulary (global layer, no recipes); layouts are defined by style packs |
+| `references/qa-checklist.md` | Visual QA checklist: general + per register |
+| `references/fonts.md` | Google Fonts list (incl. CJK families), three-layer stack rules, loading discipline |
+| `references/styles/mono-geek.md` | Default style pack: mono-geek — highlighter-green underlays, dark terminal windows, cyan section markers, data rows |
+| `references/styles/neo-brutalism.md` | Style pack: neo-brutalism — thick borders, hard offset shadows, yellow/purple clash colors, block-fill density (high) |
+| `references/styles/minimal-air.md` | Style pack: minimal air — light-black contrast titles, micro-caps, hairlines, whitespace as signature (the only low-density style) |
+| `references/styles/hand-doodle.md` | Style pack: hand-doodle — marker-yellow highlights, handwritten annotation arrows, sticky notes (asymmetric radii + slight tilt), grid-paper base (mid density) |
+| `references/styles/storybook.md` | Style pack: storybook — cream base, color-cap cards (color cap + ring number + white zone big number), 3px ink outlines, black highlight chips, centered section markers, candy palette (mid density) |
+| `references/styles/dither.md` | Style pack: dither — halftone dot texture, hard right angles (radius 0), warm-white paper + 1-2px ink frames, blue as the only accent, black marquee bars, ticket cards + spec tables (mid-high density) |
+| `references/styles/editorial-poster.md` | Style pack: editorial poster — warm cream base, burnt-orange blocks + amber accent words, black-box reversed keywords, mono editorial typography (kicker + side notes), white/orange/black triptych cards, black quote bands, black CTA (mid-high density) |
+| `references/styles/bold-impact.md` | Style pack: bold impact — Archivo Black type-as-image, color-cycling mega lines (blue/hollow/black), black/blue slabs, green giant numbers and checks, green chip kickers, manifesto grid, black work-row lists, blue CTA (mid-high density; skeleton components are mutually exclusive with editorial-poster — exclusivity list in the spec) |
+| `examples/` | **One full example set per style pack**: `examples/<style>/<content>/set.html`, covering all five ratios and demonstrating the pack's font stack. Existing: `mono-geek/openrouter` (terminal-native: full-card terminal / tmux / man page / changelog / session), `neo-brutalism/openrouter` (collage poster: stacking / hero slab / diagonal / variable-width blocks / stepped bands), `minimal-air/openrouter` (typography-native: giant type / two-column claim / vertical rail), `hand-doodle/openrouter` (notebook annotations: note-page banner / index-card wall / notebook page / review deck / journal page), `storybook/openrouter` (picture-book grid: cover banner / three-panel story / collection page / itinerary page / bedtime page), `dither/openrouter` (print workshop: halftone banner / ticket page / spec-sheet page / proofing duo page / closing ticket page), `editorial-poster/openrouter` (editorial poster: cover banner / triptych selection / steps page / pricing triptych / closing CTA), `bold-impact/openrouter` (type-as-image: mega manifesto / opposed slabs / manifesto grid / work-row list / closing CTA). Example copy is Chinese demo content — grammar is language-agnostic |
+| `assets/snapdom.js` | SnapDOM v3.10.1 (MIT © Zumerlab), export library |
+| `assets/template-set.html` | Infinite-canvas workbench template (one artboard per asset) |

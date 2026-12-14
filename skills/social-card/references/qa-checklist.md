@@ -1,38 +1,38 @@
-# 视觉自查清单
+# Visual QA checklist
 
-Agent 在浏览器打开 set.html 后逐项检查；不过关时按 改骨架 → 改字号 → 动间距 的顺序修复，禁止从样式微调开始。修复后重新检查，交付前全部通过。
+The Agent opens set.html in a browser and checks item by item; failing items are fixed in the order skeleton → font size → spacing — never start from style micro-tuning. Re-check after fixes; all items pass before delivery.
 
-## 通用（两语系都查）
+## General (both registers)
 
-- [ ] 画布内所有元素 `margin` 归零后再显式赋值（UA 默认 `1em` 随字号放大，巨字下会把元素顶进相邻层）
-- [ ] 画布内无品牌元素，除非用户明确要求的品牌位（账号名/logo）
-- [ ] 图上每个数字、事实断言都能在用户内容里找到出处
-- [ ] 无文字被裁切（逐块检查边缘）
-- [ ] 前景文字与所在背景的对比度足够（深底浅字/浅底深字，禁止中灰压中灰）
-- [ ] 最底部内容压到画布下缘附近；刻意留白构图需显式说明
-- [ ] 视觉锚只有一个：不存在两个抢眼元素
-- [ ] 风格签名在场：对照所用风格包的组件语言逐项核对，签名元素（撞色风格的四色撞色、海报风格的单一强调色等）缺失或减配即不合格
-- [ ] 带背景衬底的行（高亮块、色块字）行框 ≥ 字体绘制区：展示字体的 ascent+descent 可达 1.4em，显式 line-height 偏小时衬底溢出压住相邻行——容器被内容撑高（auto）时必现，被 stretch 拉高时被余量掩盖，逐个实例核对而非抽查
-- [ ] fallback 字体下（禁用网络模拟）布局不崩、无溢出
+- [ ] All elements inside the canvas: `margin` reset to zero then assigned explicitly (UA default `1em` scales with font size and pushes elements into adjacent layers at giant sizes)
+- [ ] No brand elements inside the canvas, unless it is a user-requested brand slot (account name / logo)
+- [ ] Every number and factual claim on the card has a source in the user's content
+- [ ] No text is clipped (check every block's edges)
+- [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
+- [ ] The bottom-most content reaches near the canvas's lower edge; deliberate whitespace compositions state so explicitly
+- [ ] Exactly one visual anchor: no two competing focal elements
+- [ ] Style signatures present: check against the chosen style pack's component language item by item; missing or watered-down signature elements (e.g. the clash palette of clash styles, the single accent of poster styles) fail the card
+- [ ] Lines with background underlays (highlight blocks, color-backed words): the line box ≥ the font's drawn area — display fonts' ascent+descent can reach 1.4em; an explicit line-height smaller than the drawn area makes the underlay overflow and press onto adjacent lines — guaranteed when the container is content-sized (auto), masked by slack when stretch-sized; verify every instance, never sample
+- [ ] Under fallback fonts (simulate offline) the layout does not break and nothing overflows
 
-## 信息语系
+## Information register
 
-- [ ] 无内容区域 ≤ 画布 20%
-- [ ] 面板内部无空腔：面板高度与内容量匹配，空面板即 unfinished module
-- [ ] 列表尾行 ≥ 3 字（孤行不合格）
-- [ ] 拉伸容器必须以内容撑满为前提；禁止空面板拉伸占位
-- [ ] 内容量与画布面积不匹配时：补内容层（主句+副注）或加信号条目，禁止只调样式
+- [ ] No content area ≤ 20% of the canvas
+- [ ] No cavities inside panels: panel height matches content volume; an empty panel is an unfinished module
+- [ ] List last lines ≥ 3 characters (orphans fail)
+- [ ] Stretched containers must be filled by content; never stretch an empty panel for placeholder
+- [ ] When content volume mismatches canvas area: add content layers (main line + subnote) or add signal items; never fix it with styling alone
 
-## 表现语系
+## Expressive register
 
-- [ ] 主角元素（巨型数字/大标题）占据画布视觉重心，冲击力成立（缩小到 25% 尺寸预览仍能认出主角）
-- [ ] 所有出血/裁切都是刻意的：出血方向指向视觉重心，无意外裁字
-- [ ] 斜排角度 ≤12°；竖排短语 ≤12 字
-- [ ] 背景纹理层透明度 ≤0.35 且不压前景可读性
-- [ ] 层次 ≤3（背景纹理/中景/前景强调），禁止无限叠
-- [ ] 深底用 `mix-blend-mode: screen`，浅底用 `multiply`；混合后文字仍可读
+- [ ] The hero element (giant number / large title) owns the visual anchor; the impact holds (still recognizable at 25% preview size)
+- [ ] All bleeds/crops are deliberate: bleed direction points at the visual anchor; no accidental text cropping
+- [ ] Tilt angles ≤ 12°; vertical phrases ≤ 12 characters
+- [ ] Background texture layers at opacity ≤ 0.35 and not pressing on foreground readability
+- [ ] Layers ≤ 3 (background texture / midground / foreground accent); no infinite stacking
+- [ ] `mix-blend-mode: screen` on dark bases, `multiply` on light bases; text stays readable after blending
 
-## 交付
+## Delivery
 
-- [ ] 浏览器点"下载 PNG"，确认导出尺寸 = 画布 × scale
-- [ ] 导出 PNG 无缺字（个性字体未加载时 snapdom 会用 fallback，出图后放大抽查 3 处文字）
+- [ ] Click "Download PNG" in the browser; confirm the export size = canvas × scale
+- [ ] Exported PNG has no missing glyphs (snapdom falls back when personality fonts have not loaded; after export, zoom in and spot-check 3 text locations)

@@ -1,50 +1,50 @@
-# 字体
+# Fonts
 
-## 三层栈
+## Three-layer stack
 
-每张图三个字体角色，缺一不可：
+Every card has three font roles, none optional:
 
-| 角色 | 职责 | 默认选择 |
+| Role | Duty | Default choice |
 | --- | --- | --- |
-| display | 大标题、大数字 | Noto Sans SC Black 900 |
-| body | 说明文字、列表 | Noto Sans SC 400/500 |
-| mono | 标签、数字、代码感元素 | JetBrains Mono 400/700 |
+| display | Large titles, giant numbers | Noto Sans SC Black 900 |
+| body | Explanatory text, lists | Noto Sans SC 400/500 |
+| mono | Labels, numbers, code-flavored elements | JetBrains Mono 400/700 |
 
-组装纪律：每个风格包 ≤3 family、≤6 weight；所有 `font-family` 声明带完整 fallback 链。
+Assembly discipline: each style pack uses ≤3 families and ≤6 weights; every `font-family` declaration carries a complete fallback chain.
 
-## Google Fonts 简中清单（九族）
+## Google Fonts Simplified-Chinese list (nine families)
 
-简中可用字体数量少，但个性谱系完整，按族取用：
+Available Simplified-Chinese fonts are few but the personality spectrum is complete; take them by family:
 
-| 族 | 字体 | 个性 / 用途 |
+| Family | Fonts | Temperament / use |
 | --- | --- | --- |
-| 工作马 | Noto Sans SC（100-900，9 weight） | 正文与可读性底座；Black 900 是大标题/大数字默认 |
-| 工作马·衬线 | Noto Serif SC（200-900） | 编辑/杂志风标题、引文 |
-| 圆润·亲子 | ZCOOL KuaiLe | 儿童友好场景的标题首选 |
-| 圆润·海报 | ZCOOL QingKe HuangYou | 圆胖厚标题，大字报气质 |
-| 文艺衬线 | ZCOOL XiaoWei | 宋体气质的文艺标题 |
-| 书法·楷 | Ma Shan Zheng | 手写点缀首选（四件书法里最稳） |
-| 书法·行 | Long Cang | 行书点缀 |
-| 书法·草 | Zhi Mang Xing / Liu Jian Mao Cao | 草书，仅限情绪强烈的单句 |
+| Workhorse | Noto Sans SC (100-900, 9 weights) | The body & readability base; Black 900 is the default for large titles / giant numbers |
+| Workhorse serif | Noto Serif SC (200-900) | Editorial / magazine-style titles, quotes |
+| Rounded · kids | ZCOOL KuaiLe | First choice for child-friendly title scenarios |
+| Rounded · poster | ZCOOL QingKe HuangYou | Round chunky title, big-character-poster temperament |
+| Literary serif | ZCOOL XiaoWei | Songti-flavored literary titles |
+| Calligraphy · kai | Ma Shan Zheng | First choice for handwritten accents (the steadiest of the four calligraphy faces) |
+| Calligraphy · xing | Long Cang | Semi-cursive accents |
+| Calligraphy · cao | Zhi Mang Xing / Liu Jian Mao Cao | Cursive; only for single high-emotion sentences |
 
-## 西文 display 池（配中文使用）
+## Latin display pool (paired with CJK)
 
-风格差异化的自由度主要在西文与数字上：
+Style differentiation freedom lives mostly in Latin and numerals:
 
-| 字体 | 气质 |
+| Font | Temperament |
 | --- | --- |
-| JetBrains Mono | 极客、终端、代码感（mono 默认） |
-| Space Mono | 等宽极客，复古终端气质（可作西文正文级 display） |
-| Space Grotesk | 现代几何，科技感 |
-| Archivo Black / Anton | 极粗海报字，宣言式 |
-| Bebas Neue | 窄身高冷大写，数字醒目 |
-| Inter | 中性无衬线，editorial 数字 |
-| Fredoka / Baloo 2 | 圆体，亲子/儿童场景配 ZCOOL KuaiLe |
+| JetBrains Mono | Geek, terminal, code-flavored (mono default) |
+| Space Mono | Monospace geek, retro terminal (can serve Latin body-level display) |
+| Space Grotesk | Modern geometric, techy |
+| Archivo Black / Anton | Ultra-black poster type, manifesto |
+| Bebas Neue | Narrow tall cold caps, striking numerals |
+| Inter | Neutral sans, editorial numerals |
+| Fredoka / Baloo 2 | Rounded; pairs with ZCOOL KuaiLe for kids scenarios |
 
-## 纪律
+## Discipline
 
-- 个性字体（书法/圆润/海报族）只允许出现在标题层级；正文、说明、列表永远用工作马
-- 加载：`<link rel="preconnect">` + `display=swap`；CJK 按 unicode-range 切片按需加载，不要引入全量字重
-- fallback 链强制，例：`"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`
-- 离线打开时降级到系统字体是正常行为，布局按 fallback 也可用为准（QA 有对应检查项）
-- snapdom `embedFonts: 'auto'` 会在导出时内嵌页面用到的 webfont，PNG 不受打开时网络状态影响
+- Personality fonts (calligraphy / rounded / poster families) appear only at title level; body, notes, lists always use the workhorse
+- Loading: `<link rel="preconnect">` + `display=swap`; CJK loads as unicode-range slices on demand — never pull the full weight set
+- Fallback chains are mandatory, e.g. `"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`
+- Offline degradation to system fonts is normal behavior; judge the layout by "usable under fallback" (QA has a matching check item)
+- snapdom `embedFonts: 'auto'` embeds the webfonts used by the page at export time; PNG output is unaffected by the network state at open time

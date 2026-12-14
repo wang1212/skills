@@ -1,77 +1,77 @@
 # hand-doodle
 
-手绘涂鸦：蓝格纸面上的"笔记本批注"。签名是**划重点**——马克笔黄高亮、手写批注箭头、便签卡。气质来自"认真做学习笔记的人"，不是儿童涂鸦：正文与数据说明仍走工作马正体，手写体只出现在标题与批注层。
+Hand-doodle: "notebook annotations" on grid paper. The signature is **highlighting** — marker-yellow highlights, handwritten annotation arrows, sticky notes. The temperament comes from "a person who takes study notes seriously", not children's doodling: body text and data notes still use the workhorse upright face; handwriting appears only at the title and annotation layers.
 
-## 色板
+## Palette
 
-| Token | 值 | 用途 |
+| Token | Value | Use |
 | --- | --- | --- |
-| surface | #FFFFFF | 纸面底色（下垫蓝格线） |
-| ink | #263D5B | 深藏青：标题、边框、数字、深色胶囊——唯一"硬"色 |
-| blue | #49B6E5 | 主强调：节标胶囊、彩圆号、手绘圈、实心胶囊 |
-| marker | #FFE066 | 马克笔黄高亮（**第一签名**，每卡 1-3 处） |
-| note | #FFF6BF | 便签底色 |
-| paste | rgba(255,224,102,0.75) | 胶带色（便签/白卡顶部斜条） |
-| red | #DC2626 | 手写批注、图钉（danger 复用） |
-| green | #16A34A | 复选框 ✓、圆号（success 复用） |
-| pastel | #FFF6BF / #DCFCE7 / #DBEAFE / #FFE4E6 | 淡彩数据块四色（黄/绿/蓝/粉） |
-| grid | rgba(73,182,229,0.13) | 蓝格线（≤0.14，喧宾夺主即废） |
-| shadow | rgba(38,61,91,0.12) | 浅投影（比 neo-brutalism 轻得多，是"纸浮在桌面上"不是"块撞在墙上"） |
+| surface | #FFFFFF | Paper base (with blue grid lines underneath) |
+| ink | #263D5B | Deep navy: titles, borders, numbers, dark pills — the only "hard" color |
+| blue | #49B6E5 | Primary accent: section-marker pills, colored round numbers, hand-drawn circles, solid pills |
+| marker | #FFE066 | Marker-yellow highlight (**first signature**, 1-3 spots per card) |
+| note | #FFF6BF | Sticky-note base |
+| paste | rgba(255,224,102,0.75) | Tape color (diagonal tape strips on notes/white cards) |
+| red | #DC2626 | Handwritten annotations, push pins (danger reused) |
+| green | #16A34A | Checkbox ✓, round numbers (success reused) |
+| pastel | #FFF6BF / #DCFCE7 / #DBEAFE / #FFE4E6 | Four pastel data-block colors (yellow/green/blue/pink) |
+| grid | rgba(73,182,229,0.13) | Blue grid lines (≤0.14; overpowering the page ruins it) |
+| shadow | rgba(38,61,91,0.12) | Light shadow (far lighter than neo-brutalism — "paper floating on a desk", not "blocks hitting a wall") |
 
-## 组件语言
+## Component language
 
-- **马克笔高亮**（第一签名）：`#FFE066` 斜向渐变垫关键词（`linear-gradient(104deg, transparent 3%, #FFE066 7%, #FFE066 93%, transparent 97%)`，`box-decoration-break: clone`），**每卡 1-3 处**——高亮即信息主层级
-- **手写批注**（第二签名）：Long Cang 红色/蓝色小字 + 手绘 SVG 箭头/圈，只做导览、点评、补充判断——**不承载独立数据**
-- **便签卡**：`#FFF6BF` 圆角块 + 顶部胶带斜条 + 红图钉圆点，承载 quote 或大数字；可微斜
-- **白卡**：白底 2px `#263D5B` **不对称圆角**（`14px 10px 16px 8px / 10px 16px 8px 14px`）+ 浅投影——数据块、索引卡、复习卡
-- **角标签胶囊**：叠在白卡角上的小胶囊（黄底/白底）
-- **复选框行**：手绘方框 + 绿 ✓——三动作的标准形态
-- **虚线分隔**：2px dashed rgba(38,61,91,0.35)——笔记行之间的分隔
-- **彩圆号**：实心彩圆（蓝/红/绿）白字数字——复习卡/步骤序号
-- **淡彩数据块**：pastel 四色圆角块 + 大数字 + 小注——统计条
-- **胶囊**：实心蓝或深色 ink 反白胶囊，一卡 ≤1 组，只做行动指向
-- **蓝格纸底**：全卡垫底，卡片即一页笔记
+- **Marker highlight** (first signature): a `#FFE066` diagonal-gradient underlay behind keywords (`linear-gradient(104deg, transparent 3%, #FFE066 7%, #FFE066 93%, transparent 97%)`, `box-decoration-break: clone`), **1-3 spots per card** — a highlight IS the primary information level
+- **Handwritten annotation** (second signature): Long Cang small text in red/blue + hand-drawn SVG arrows/circles, only for wayfinding, commentary, supplementary judgments — **never carries standalone data**
+- **Sticky note**: a `#FFF6BF` rounded block + top tape strip + red push-pin dot, carrying a quote or a giant number; may tilt slightly
+- **White card**: white base, 2px `#263D5B`, **asymmetric radii** (`14px 10px 16px 8px / 10px 16px 8px 14px`) + light shadow — data blocks, index cards, review cards
+- **Corner tag pill**: a small pill overlapping a white card's corner (yellow base / white base)
+- **Checkbox row**: hand-drawn box + green ✓ — the standard form for the three actions
+- **Dashed dividers**: 2px dashed rgba(38,61,91,0.35) — dividers between note rows
+- **Colored round number**: solid colored circle (blue/red/green) with white number — review-card / step numbering
+- **Pastel data block**: four-color rounded block + big number + small note — stat strips
+- **Pill**: solid blue or dark ink reversed pill, ≤1 group per card, action-pointing only
+- **Grid-paper base**: underlays the whole card — the card IS a notebook page
 
-## 禁区
+## Forbidden
 
-- 个性手写字（Delius Swash Caps / Long Cang）上正文与数据说明——正文与 subnote 一律 Noto Sans SC；手写体只上标题、批注、quote
-- 完美几何骨架：直角矩形 + 均分等距网格阵——不对称圆角、±2° 微斜（只给便签/白卡/批注/索引卡，标题区保持正置保读性）、手绘 SVG 代替几何线条
-- 高亮 > 每卡 3 处、手绘箭头 > 每卡 2 处（多则失去"划重点"的层级感）
-- 格线透明度 > 0.14；网格纸换成别的底纹
-- 手绘风降级为"随便画画"：批注必须是真判断、便签必须载真信息——**装饰件全是信息件**
-- 空白无界（同全局单帧死区红线）：空档优先补批注、便签、真数据行；禁止造数凑行
+- Personality handwriting fonts (Delius Swash Caps / Long Cang) on body text and data notes — body and subnote are always Noto Sans SC; handwriting goes only on titles, annotations, quotes
+- Perfect geometric skeletons: right-angle rectangles + evenly-spaced grid arrays — asymmetric radii, ±2° tilts (only for sticky notes / white cards / annotations / index cards; title zones stay upright for readability), hand-drawn SVG instead of geometric lines
+- More than 3 highlights per card, more than 2 hand-drawn arrows per card (beyond that the "highlighting" hierarchy collapses)
+- Grid opacity > 0.14; never swap the grid paper for another texture
+- Downgrading hand-drawn into "random doodling": annotations must be real judgments, sticky notes must carry real information — **every decorative element is an information element**
+- Unbounded whitespace (same global single-frame dead-zone red line): fill gaps first with annotations, sticky notes, real data rows; never fabricate rows
 
-## 字体栈
+## Font stack
 
-| 角色 | 字体 |
+| Role | Fonts |
 | --- | --- |
-| display | Delius Swash Caps 400（西文标题/大数字）+ Long Cang 400（中文标题/quote） |
-| annotate | Long Cang（中文手写批注） |
-| body | Noto Sans SC 400/500/700（正文与说明） |
-| mono | JetBrains Mono 400/700（key 标签、日期行、caps） |
-| 卡内默认链 | `"Delius Swash Caps", "Long Cang", cursive`——西文与数字自动手写化，中文落到 Long Cang；正文显式声明 Noto Sans SC |
+| display | Delius Swash Caps 400 (Latin titles/giant numbers) + Long Cang 400 (Chinese titles/quotes) |
+| annotate | Long Cang (Chinese handwritten annotations) |
+| body | Noto Sans SC 400/500/700 (body and notes) |
+| mono | JetBrains Mono 400/700 (key labels, date lines, caps) |
+| In-card default chain | `"Delius Swash Caps", "Long Cang", cursive` — Latin and numbers auto-handwritten, Chinese falls to Long Cang; body explicitly declares Noto Sans SC |
 
-## 字号参照（画布级）
+## Type-size reference (canvas level)
 
-| 元素 | 区间 |
+| Element | Range |
 | --- | --- |
-| 巨型数字 | 180-260px（Delius，深藏青或蓝） |
-| 大标题 | 72-110px（Long Cang） |
-| 块数字 | 80-140px |
-| quote | 40-52px（Long Cang） |
-| 行主句 | 28-34px（Noto 700） |
-| 说明 | 22-26px |
-| 批注 | 24-32px（Long Cang） |
-| key caps | 16-22px（JetBrains Mono） |
+| Giant number | 180-260px (Delius, deep navy or blue) |
+| Large title | 72-110px (Long Cang) |
+| Block number | 80-140px |
+| Quote | 40-52px (Long Cang) |
+| Row main line | 28-34px (Noto 700) |
+| Note | 22-26px |
+| Annotation | 24-32px (Long Cang) |
+| Key caps | 16-22px (JetBrains Mono) |
 
-## 版式语言（按比例）
+## Layout language (per ratio)
 
-- 超宽 2.35:1（**笔记页横幅**）：左列：胶囊 tag → Long Cang 大标题（重点词高亮）+ 手写批注（箭头指向标题）→ 3 条高亮数据行（key mono + 值高亮 + 注）；右列：便签卡（tape + 图钉 + 巨数）叠白卡（微斜）→ 底深色胶囊带（三动作 + 总量）
-- 横 16:9（**索引卡墙**）：头部左标题簇（tag + 标题高亮 + 手写批注箭头）→ 三张索引卡横排（白卡 + tape + 彩圆号 + 大数字 + 注，交替微斜）→ 底部黄便签条（`#` 标题 + 三动作 ☑×3 横排 + 总量）
-- 方 1:1（**笔记本页**）：左缘虚线装订 rail（竖排 caps + 手写小字）贯穿全高 → 主列：日期行 → 标题高亮 → 3 条笔记行（key + 大值 + 注，虚线分，1fr 均分）→ 大便签（quote + tape + 图钉，批注箭头随行）→ 胶囊行动条
-- 竖 3:4（**复习卡组**）：头（tag + 标题高亮 + 手写批注）→ 3 张复习卡纵排（白卡 tape + 彩圆号 + main + sub，space-evenly，交替微斜）→ 高亮 quote 行 → 胶囊带
-- 竖 9:16（**手账页**）：日期行（右侧胶囊）→ 标题高亮 + 批注 → 手绘双线大圈圈住巨数（hero，1fr）→ 3 条白卡数据行（交替微斜）→ 便签 quote → 胶囊三动作 → 手写页脚行
+- Ultra-wide 2.35:1 (**note-page banner**): left column: tag pill → Long Cang large title (highlighted keyword) + handwritten annotation (arrow pointing at the title) → 3 highlighted data rows (mono key + highlighted value + note); right column: sticky note (tape + pin + giant number) overlapping a white card (slightly tilted) → bottom dark pill band (three actions + total)
+- Landscape 16:9 (**index-card wall**): header left title cluster (tag + highlighted title + handwritten arrow) → three index cards in a row (white card + tape + colored round number + big number + note, alternating slight tilts) → bottom yellow sticky strip (`#` title + three actions ☑×3 in a row + total)
+- Square 1:1 (**notebook page**): left-edge dashed binding rail (vertical caps + small handwriting) runs the full height → main column: date row → highlighted title → 3 note rows (key + big value + note, dashed dividers, 1fr splits) → large sticky note (quote + tape + pin, annotation arrow alongside) → pill action band
+- Portrait 3:4 (**review deck**): head (tag + highlighted title + handwritten annotation) → 3 review cards stacked (white card + tape + colored round number + main + sub, space-evenly, alternating tilts) → highlighted quote row → pill band
+- Portrait 9:16 (**journal page**): date row (pill right) → highlighted title + annotation → hand-drawn double-line big circle around the giant number (hero, 1fr) → 3 white-card data rows (alternating tilts) → sticky-note quote → pill three actions → handwritten footer line
 
-## 密度档位
+## Density tier
 
-- 全语系：**中**——便签、白卡、批注既是装饰件也是信息件；行式区域不留 1fr 空档，空档用批注与真数据补（参考"剩余指标全部入列"纪律）
+- All registers: **mid** — sticky notes, white cards, annotations are both decorative and informational; row-based zones keep no 1fr gaps; fill gaps with annotations and real data (see the "every remaining metric listed" discipline)

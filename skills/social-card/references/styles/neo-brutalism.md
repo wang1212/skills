@@ -1,64 +1,64 @@
 # neo-brutalism
 
-新粗野主义：粗边框、鲜艳撞色、无模糊硬投影。密度来自块体——边框自带边界，块体 stretch 撑满分区，画布四缘全部有元素收边，留白只存在于块内 padding。空旷的裸底色区域在本风格里即违规。
+Neo-brutalism: thick borders, vivid clash colors, hard offset shadows with zero blur. Density comes from blocks — borders carry boundaries, blocks stretch to fill their zone, all four canvas edges are closed by elements; whitespace exists only inside block padding. Bare base-color voids are a violation in this style.
 
-## 色板
+## Palette
 
-| Token | 值 | 用途 |
+| Token | Value | Use |
 | --- | --- | --- |
-| bg | #FBFBF9 | 画布底色（暖白） |
-| ink | #1C293C | 边框、主文字、硬投影、底部横条 |
-| primary | #FDC800 | 黄：chip、标题衬底、数据块底（配 ink 字） |
-| secondary | #432DD7 | 紫：数据块底（配白字）、关键词高亮 |
-| surface | #FFFFFF | 中性信息块（块面在暖白底上提亮一档） |
-| teal | #2DD4BF | 青：撞色三号——次级数据块底（ink 字）、新信号 |
-| pink | #F43F5E | 粉：撞色四号——下滑/警示语义块底（白字） |
+| bg | #FBFBF9 | Canvas base (warm white) |
+| ink | #1C293C | Borders, primary text, hard shadows, bottom bars |
+| primary | #FDC800 | Yellow: chips, title underlays, data-block bases (with ink text) |
+| secondary | #432DD7 | Purple: data-block bases (white text), keyword highlights |
+| surface | #FFFFFF | Neutral info block (one notch brighter than the warm-white base) |
+| teal | #2DD4BF | Teal: clash color no.3 — secondary data blocks (ink text), new signals |
+| pink | #F43F5E | Pink: clash color no.4 — decline/warning semantic blocks (white text) |
 
-## 组件语言
+## Component language
 
-- **粗边框块**：3-4px solid `ink` 边框 + 4-8px 圆角 + **无模糊硬投影**（`box-shadow: Npx Npx 0 ink`，N = 边框宽 ×2.5 左右，画布越大越粗）；所有内容装进块里
-- **撞色系统**：黄/紫/青/粉四色撞色是本风格的签名——块底四色轮换，相邻块不同色，每卡至少出现三色；语义映射：黄 = 主强调与标题衬底，紫 = 主数据块底（白字），青 = 次级数据/新信号（ink 字），粉 = 下滑警示（白字）；白块为中性信息块。撞色块并排是本风格的标志性密度单元
-- **mono 标签**：JetBrains Mono 大写 + 0.14em 字距，做块内 label 或黄底 chip（chip 可 rotate ±1-2deg）
-- **关键词高亮**：标题内 `em` 紫底白字 inline（padding 0 0.2em，radius 6）
-- **满铺横条**：顶/底通栏条（黄底 mono 或 ink 底白字）压住上下两缘
-- **贴纸**：chip、小型标签块可轻微 rotate（±1-3deg）；大块禁止旋转
+- **Thick-border blocks**: 3-4px solid `ink` border + 4-8px radius + **hard shadow with zero blur** (`box-shadow: Npx Npx 0 ink`, N ≈ border width × 2.5, thicker on bigger canvases); all content lives inside blocks
+- **Clash-color system**: the yellow/purple/teal/pink four-color clash is this style's signature — block bases rotate through four colors, adjacent blocks differ, at least three colors per card; semantic mapping: yellow = primary accent + title underlay, purple = primary data block (white text), teal = secondary data / new signals (ink text), pink = decline/warning (white text); white blocks are neutral info blocks. Adjacent clash blocks are this style's signature density unit
+- **Mono labels**: JetBrains Mono caps + 0.14em letter-spacing, as in-block labels or yellow chips (chips may rotate ±1-2deg)
+- **Keyword highlight**: `em` inline purple-base white text inside titles (padding 0 0.2em, radius 6)
+- **Full-bleed bars**: top/bottom full-width bars (yellow-base mono or ink-base white text) close both edges
+- **Stickers**: chips and small label blocks may rotate slightly (±1-3deg); large blocks never rotate
 
-## 禁区
+## Forbidden
 
-- 模糊阴影（box-shadow 第三值非 0）、渐变、发光、噪点
-- 圆角 > 8px、hairline 细线（<2px）分隔——本风格只用边框
-- 中灰字压暖白底（正文一律 ink；块内注释可用 rgba(28,41,60,0.72)）
-- 大块旋转 > 3deg
-- 全卡只出现两种撞色——撞色是签名，两色等于没做
-- 裸文本区域超过一个块的面积（必须装块）
+- Blurred shadows (non-zero third box-shadow value), gradients, glow, noise
+- Radius > 8px, hairline dividers (<2px) — this style uses borders only
+- Mid-gray text on warm-white base (body is always ink; in-block notes may use rgba(28,41,60,0.72))
+- Large-block rotation > 3deg
+- Only two clash colors on a card — the clash is the signature; two colors means it wasn't done
+- Bare text areas larger than one block's area (everything must be in blocks)
 
-## 字体栈
+## Font stack
 
-| 角色 | 字体 |
+| Role | Fonts |
 | --- | --- |
-| display 中文 | Noto Sans SC 900（标题）/ 700（说明） |
-| display 西文/数字 | Inter 800/900（数字、英文强调） |
-| mono | JetBrains Mono 400/700（标签、meta、footbar） |
+| display CJK | Noto Sans SC 900 (titles) / 700 (notes) |
+| display Latin/numbers | Inter 800/900 (numbers, English accents) |
+| mono | JetBrains Mono 400/700 (labels, meta, footbar) |
 
-## 字号参照（画布级）
+## Type-size reference (canvas level)
 
-| 元素 | 区间 |
+| Element | Range |
 | --- | --- |
-| 巨型数字 | 170-260px |
-| 大标题 | 56-120px（随画布宽） |
-| 块内数字 | 72-160px |
-| 说明 | 24-30px |
-| mono 标签 | 22-26px |
+| Giant number | 170-260px |
+| Large title | 56-120px (scales with canvas width) |
+| In-block number | 72-160px |
+| Note | 24-30px |
+| Mono label | 22-26px |
 
-## 版式语言（按比例）
+## Layout language (per ratio)
 
-- 超宽 2.35:1（**拼贴宣言**）：顶黄底 marquee 条 + 左标题簇（chip + 紫高亮标题 + 白 chip 散排、各自微斜）/ 右叠贴块组：紫块斜 -1.5° + 黄贴纸斜 2° 搭接 + 粉块（缩进 + 斜 1.2°）负 margin 叠边 → 底 ink 横条
-- 横 16:9（**非对称主块**）：左巨幅黄块满高（主数字 235px，微斜 -1°）/ 右列 space-between：标题簇 + 紫块（右缩进斜 1.2°）+ 黄贴纸搭接 + 白块（斜 -0.8°）→ 底 ink 横条；拒绝等分横排
-- 方 1:1（**对角撞色**）：头区（chip + 标题 / 右黄贴纸）→ 对角块组：紫巨块（宽 78% 斜 -1.2°，内搭贴纸）→ 粉块（宽 74%，负 margin 叠上块右下，斜 -1.6°）→ 三白 chip 右对齐散排 → 底 ink 横条
-- 竖 3:4（**变宽块阵**）：头区 → 全宽黄块 → 双块不等宽（紫 1.08fr / 粉 0.92fr）→ 全宽 ink 行动清单块（1fr，黄编号 + 白条目，行间线，space-evenly）→ 底 ink 横条（条目已上块，横条只留护城河句）
-- 竖 9:16（**阶梯色带**）：头区 → 紫巨数块（内搭贴纸负 margin 叠底）→ 三条右移阶梯条（粉 100% / 青 -56px 斜 0.8° / 白 -116px）→ 底 ink 横条
-- 拼贴纪律：块体组织方式每比例必须不同（叠贴/主块/对角/变宽/阶梯），等分网格禁用为整卡骨架；微斜只给贴纸与个别块（±2° 内），标题区保持正置保读性
+- Ultra-wide 2.35:1 (**collage manifesto**): top yellow marquee bar + left title cluster (chip + purple-highlighted title + scattered white chips, each slightly tilted) / right stacked block group: purple block at -1.5° + yellow sticker overlapping at 2° + pink block (indented + 1.2°) with negative-margin overlap → bottom ink bar
+- Landscape 16:9 (**asymmetric hero slab**): left full-height giant yellow block (hero number 235px, tilted -1°) / right column space-between: title cluster + purple block (right-indented, 1.2°) + overlapping yellow sticker + white block (-0.8°) → bottom ink bar; reject equal horizontal rows
+- Square 1:1 (**diagonal clash**): head zone (chip + title / yellow sticker right) → diagonal block group: giant purple block (78% wide, -1.2°, sticker inside) → pink block (74% wide, negative margin overlapping the purple block's lower right, -1.6°) → three white chips right-aligned scattered → bottom ink bar
+- Portrait 3:4 (**variable-width block array**): head zone → full-width yellow block → two unequal-width blocks (purple 1.08fr / pink 0.92fr) → full-width ink action-list block (1fr, yellow numbers + white items, row rules, space-evenly) → bottom ink bar (items already live on blocks; the bar keeps only the moat line)
+- Portrait 9:16 (**stepped color bands**): head zone → giant purple number block (sticker with negative-margin overlap at its base) → three right-stepped bars (pink 100% / teal -56px at 0.8° / white -116px) → bottom ink bar
+- Collage discipline: the block organization must differ per ratio (stacking / hero slab / diagonal / variable-width / stepped); equal grids are banned as the whole-card skeleton; slight tilt goes only to stickers and a few blocks (within ±2°), title zones stay upright for readability
 
-## 密度档位
+## Density tier
 
-- 全语系：**高**——边框块吸收密度，信息量大的素材（报告解读、清单、对比）是本风格主场。块内内容不足时加 mono 注释行，不允许留空块
+- All registers: **high** — bordered blocks absorb density; information-heavy material (report explainers, lists, comparisons) is this style's home field. When in-block content is thin, add mono note lines; empty blocks are not allowed

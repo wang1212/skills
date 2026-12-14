@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>social-card · examples · dither · openrouter</title>
-    <!-- Ten-ratio full set: OpenRouter State of AI 2026 material × dither style pack
+    <!-- Ten-ratio workbench: OpenRouter State of AI 2026 material × dither style pack
          halftone print-workshop grammar (not a terminal, not a picture book): global hard right angles (radius 0), warm-white paper base + 1-2px thin black print frames,
          halftone dot-texture blocks (dark white dots / full-width marquee), blue as the only accent, dark dotted ticket card + blue value pills,
          two-column spec table, centered blue-square section marker.
@@ -55,8 +55,8 @@
         background-size: 24px 24px;
       }
 
-      .board { position: absolute; }
-      .board-label {
+      .card-slot { position: absolute; }
+      .slot-label {
         display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px;
         font: 700 14px "IBM Plex Mono", monospace;
         color: #111827; letter-spacing: 0.08em;
@@ -302,8 +302,8 @@
       <div id="world">
         <div class="world-bg"></div>
 
-        <section class="board" style="left: 0px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 0px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-2.35-openrouter</span>
             <span class="chip-sh">2.35:1 · 2350×1000 · halftone banner</span>
             <span class="status"></span>
@@ -338,8 +338,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 7510px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 7510px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-16-9-openrouter</span>
             <span class="chip-sh">16:9 · 1920×1080 · ticket page</span>
             <span class="status"></span>
@@ -399,8 +399,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 1560px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 1560px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-1-1-openrouter</span>
             <span class="chip-sh">1:1 · 1800×1800 · spec-sheet page</span>
             <span class="status"></span>
@@ -434,8 +434,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 3480px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 3480px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-3-4-openrouter</span>
             <span class="chip-sh">3:4 · 1500×2000 · proofing duo page</span>
             <span class="status"></span>
@@ -482,8 +482,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 5100px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 5100px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-9-16-openrouter</span>
             <span class="chip-sh">9:16 · 1080×1920 · closing ticket page</span>
             <span class="status"></span>
@@ -516,8 +516,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 2470px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 2470px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-1-91-openrouter</span>
             <span class="chip-sh">1.91:1 · 2400×1260 · halftone banner</span>
             <span class="status"></span>
@@ -552,8 +552,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 4990px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 4990px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-2-1-openrouter</span>
             <span class="chip-sh">2:1 · 2400×1200 · ticket page</span>
             <span class="status"></span>
@@ -613,8 +613,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 0px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 0px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-5-6-openrouter</span>
             <span class="chip-sh">5:6 · 1440×1728 · proofing duo</span>
             <span class="status"></span>
@@ -655,8 +655,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 6300px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 6300px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-4-5-openrouter</span>
             <span class="chip-sh">4:5 · 2160×2700 · spec-sheet page</span>
             <span class="status"></span>
@@ -707,8 +707,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 8580px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 8580px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-2-3-openrouter</span>
             <span class="chip-sh">2:3 · 2000×3000 · closing ticket</span>
             <span class="status"></span>
@@ -771,7 +771,7 @@
         }
         function fitAll() {
           var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-          document.querySelectorAll('.board').forEach(function (b) {
+          document.querySelectorAll('.card-slot').forEach(function (b) {
             minX = Math.min(minX, b.offsetLeft); minY = Math.min(minY, b.offsetTop);
             maxX = Math.max(maxX, b.offsetLeft + b.offsetWidth);
             maxY = Math.max(maxY, b.offsetTop + b.offsetHeight);
@@ -826,7 +826,7 @@
 
       document.querySelectorAll('.dl').forEach(function (btn) {
         btn.addEventListener('click', async function () {
-          var status = btn.closest('.board-label').querySelector('.status');
+          var status = btn.closest('.card-slot-label').querySelector('.status');
           status.textContent = 'exporting...';
           try {
             var result = await snapdom(document.getElementById(btn.dataset.target), { scale: 2 });

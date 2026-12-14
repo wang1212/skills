@@ -72,4 +72,4 @@ Type-as-image impact posters: Archivo Black ultra-black giant type as the protag
 
 ## Density
 
-Mid-high. The reference's keynote is "an editorial desk that shouts": giant type owns the page, block faces alternate, dense mono small text as substrate; example sets must place the material's full number and narrative layers into the layout, leaving no unbounded whitespace inside blocks.
+Mid-high. The reference's keynote is "an editorial desk that shouts": giant type owns the page, block faces alternate, dense mono small text as substrate; example workbenches must place the material's full number and narrative layers into the layout, leaving no unbounded whitespace inside blocks.

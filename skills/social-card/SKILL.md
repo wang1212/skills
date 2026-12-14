@@ -23,21 +23,28 @@ Do not use: photorealistic imagery or illustrations that need brush-stroke textu
 
 ## Delivery mechanism
 
-The deliverable = one output directory with two files:
+The deliverable = one output directory with two files; the page name is the request slug:
 
 ```
 output/
-├── set.html       # infinite-canvas workbench: the full asset set for one request (one artboard per asset), per-card download
+├── <slug>.html    # the workbench page: an infinite canvas holding every card of one request (one card slot per card), per-card download
 └── snapdom.js     # copied from this skill's assets/, same directory as the page
 ```
 
-- Canvas is fixed-size (CSS px = the export size for the target ratio), `overflow: hidden`
-- The workbench is built from `assets/template-set.html`: **infinite-canvas interaction** (Figma-style) — assets sit as artboards on a light neutral desktop; drag to pan, wheel to pan, Ctrl/⌘+wheel and buttons to zoom (including 1:1 and "fit"), per-card artboard labels + individual download buttons. Pan/zoom transforms apply only to the canvas world container (an ancestor of card elements), **never to card elements themselves** — snapdom captures element-level transforms, and the export shrinks with them
+Vocabulary, one term one meaning (top-down: one request → one workbench → one infinite canvas → N card slots → N cards):
+
+- **Workbench**: the deliverable page for one request; file name = `<request-slug>.html` (e.g. `hn-antigravity.html`)
+- **Canvas**: only the infinite pan/zoom surface (Figma semantics) — never used for a card's export area
+- **Card**: the only exportable unit (one finished graphic at one ratio); its geometry is the export size, not a "canvas"
+- **Card slot**: the wrapper on the canvas that hosts one card (slot label + download button + card)
+
+- Cards are fixed-size (CSS px = the export size for the target ratio), `overflow: hidden`
+- The workbench is built from `assets/template-workbench.html`: **infinite-canvas interaction** (Figma-style) — cards sit in card slots on a light neutral desktop; drag to pan, wheel to pan, Ctrl/⌘+wheel and buttons to zoom (including 1:1 and "fit"), per-slot labels + individual download buttons. Pan/zoom transforms apply only to the canvas world container (an ancestor of card elements), **never to card elements themselves** — snapdom captures element-level transforms, and the export shrinks with them
 - **The shell uses a neutral light color** (design-tool convention: a neutral desktop flatters any style); the shell's palette is decoupled from style packs — the shell is the work environment, not part of the work
-- **Brand slots are absent by default**: no account name / logo / watermark inside canvases; add them only as explicit components when the user asks
-- **A set holds only assets from one request**: same content source, same style pack, same generation run; it is not a favorites folder of past cards
+- **Brand slots are absent by default**: no account name / logo / watermark inside cards; add them only as explicit components when the user asks
+- **One workbench holds only cards from one request**: same content source, same style pack, same generation run; it is not a favorites folder of past cards
 - Run `references/qa-checklist.md` per card independently; one failing card sends the whole page back — never pass on "looks fine overall"
-- When cards must be isomorphic (e.g. a headline cover + a sub-article cover sharing the title type hierarchy), reuse the confirmed card implementation and change only content + canvas size; never rewrite from scratch
+- When cards must be isomorphic (e.g. a headline cover + a sub-article cover sharing the title type hierarchy), reuse the confirmed card implementation and change only content + export size; never rewrite from scratch
 - Download buttons live outside the card element, so they never enter the image. Call:
 
 ```js
@@ -47,8 +54,8 @@ await result.download({ format: 'png', filename: 'social-card-{ratio}-{slug}' })
 
 - Export = the user confirms each card in the browser and clicks its button. Agent-side self-check: open the page in a browser tool and inspect screenshots; never rely on CLI screenshots
 - Fonts load from Google Fonts (`display=swap` + forced fallback chains); when opened offline they degrade to system fonts — the layout must survive fallback
-- Template starting point: `assets/template-set.html`, with the canvas shell, artboard labels, per-card download buttons, and adaptive preview
-- Example sets under `examples/` demo the material with the OpenRouter "State of AI 2026" annual report; the layout grammar is language-agnostic — always generate card copy in the user's language
+- Template starting point: `assets/template-workbench.html`, with the canvas shell, slot labels, per-card download buttons, and adaptive preview
+- Example workbenches under `examples/` demo the material with the OpenRouter "State of AI 2026" annual report; the layout grammar is language-agnostic — always generate card copy in the user's language
 
 ## Workflow
 
@@ -67,24 +74,24 @@ await result.download({ format: 'png', filename: 'social-card-{ratio}-{slug}' })
 4. **Pick the style pack**: a style pack = a complete design system (palette + font stack + **layout language** + density tier + forbidden rules); switching style = switching the whole visual and layout. When style comes from a user reference (DESIGN.md, a style directory, screenshots), fetch the reference visuals first and match against them — signature elements (clash colors, texture, density) must not be watered down by inference
 5. **Take the layout**: take the composition and density tier for the target ratio from the pack's layout language; `references/skeletons.md` provides only two global things — the ratio-family slot list (information architecture) and a CSS vocabulary of techniques — never concrete recipes
 6. **Write the font stack**: load Google Fonts per the pack's stack; discipline in `references/fonts.md`
-7. **Write HTML**: start from `assets/template-set.html`, duplicate artboards and fill content; body text always uses workhorse fonts, personality fonts only at title level
+7. **Write HTML**: start from `assets/template-workbench.html`, name the page after the request slug, duplicate card slots and fill content; body text always uses workhorse fonts, personality fonts only at title level
 8. **Visual QA**: open in a browser → run through `references/qa-checklist.md` item by item → failing items are fixed at the skeleton level first → re-check → hand to the user for confirmation and download
 
 ## Hard rules
 
-- **Content must match the canvas**: insufficient content → add content layers (main line + subnote, more signal items); never stretch containers, never fake fullness with alignment tricks. If neither works, ask the user for material
+- **Content must match the fixed card size**: insufficient content → add content layers (main line + subnote, more signal items); never stretch containers, never fake fullness with alignment tricks. If neither works, ask the user for material
 - **Density permission**: every style pack declares its density tier (high/mid/low). When content exceeds the tier, cut content layers — never cram; the same material carries very different information volume across styles — this is a permission, not a preference
 - **One hero per card**: exactly one visual anchor (giant number or large title); every other element is demoted
 - **Fix order**: visual fixes go skeleton → font size → spacing, in that order; reversing it is a violation
 - **Zero fabricated numbers**: every number and factual claim on the card must come from user content
-- **Material is not an excuse for dead space**: material = number layer + narrative layer (quotes, judgments, actions, notes, sources); both are legitimate content. A finished card uses the full information layers of the material — a card that looks empty is a composition failure, never "not enough material"; example sets must be in a perfect state, no "limited by material" half-finishes
+- **Material is not an excuse for dead space**: material = number layer + narrative layer (quotes, judgments, actions, notes, sources); both are legitimate content. A finished card uses the full information layers of the material — a card that looks empty is a composition failure, never "not enough material"; example workbenches must be in a perfect state, no "limited by material" half-finishes
 - **Workhorse body**: workhorse fonts like Noto Sans SC carry body text and readability; personality fonts (e.g. ZCOOL KuaiLe) appear only at title level
 
 ## Reference files
 
 | File | Content |
 | --- | --- |
-| `references/ratios.md` | Ratio preset cache, canvas derivation, ratio families (global axis) |
+| `references/ratios.md` | Ratio preset cache, size derivation, ratio families (global axis) |
 | `references/skeletons.md` | Ratio-family slot list (information architecture) + technique-to-CSS vocabulary (global layer, no recipes); layouts are defined by style packs |
 | `references/qa-checklist.md` | Visual QA checklist: general + per register |
 | `references/fonts.md` | Google Fonts list (incl. CJK families), three-layer stack rules, loading discipline |
@@ -96,6 +103,6 @@ await result.download({ format: 'png', filename: 'social-card-{ratio}-{slug}' })
 | `references/styles/dither.md` | Style pack: dither — halftone dot texture, hard right angles (radius 0), warm-white paper + 1-2px ink frames, blue as the only accent, black marquee bars, ticket cards + spec tables (mid-high density) |
 | `references/styles/editorial-poster.md` | Style pack: editorial poster — warm cream base, burnt-orange blocks + amber accent words, black-box reversed keywords, mono editorial typography (kicker + side notes), white/orange/black triptych cards, black quote bands, black CTA (mid-high density) |
 | `references/styles/bold-impact.md` | Style pack: bold impact — Archivo Black type-as-image, color-cycling mega lines (blue/hollow/black), black/blue slabs, green giant numbers and checks, green chip kickers, manifesto grid, black work-row lists, blue CTA (mid-high density; skeleton components are mutually exclusive with editorial-poster — exclusivity list in the spec) |
-| `examples/` | **One full example set per style pack**: `examples/<style>/<content>/set.html`, covering all ten preset ratios (2.35 / 1.91 / 2:1 / 5:6 / 1:1 / 16:9 / 4:5 / 3:4 / 9:16 / 2:3) and demonstrating the pack's font stack. Existing: `mono-geek/openrouter` (terminal-native: full-card terminal / tmux / man page / changelog / session), `neo-brutalism/openrouter` (collage poster: stacking / hero slab / diagonal / variable-width blocks / stepped bands), `minimal-air/openrouter` (typography-native: giant type / two-column claim / vertical rail), `hand-doodle/openrouter` (notebook annotations: note-page banner / index-card wall / notebook page / review deck / journal page), `storybook/openrouter` (picture-book grid: cover banner / three-panel story / collection page / itinerary page / bedtime page), `dither/openrouter` (print workshop: halftone banner / ticket page / spec-sheet page / proofing duo page / closing ticket page), `editorial-poster/openrouter` (editorial poster: cover banner / triptych selection / steps page / pricing triptych / closing CTA), `bold-impact/openrouter` (type-as-image: mega manifesto / opposed slabs / manifesto grid / work-row list / closing CTA). Example copy uses the OpenRouter "State of AI 2026" report as demo material |
+| `examples/` | **One example workbench per style pack**: `examples/<style>/<content-slug>/<slug>.html`, covering all ten preset ratios (2.35 / 1.91 / 2:1 / 5:6 / 1:1 / 16:9 / 4:5 / 3:4 / 9:16 / 2:3) and demonstrating the pack's font stack. Existing: `mono-geek/openrouter` (terminal-native: full-card terminal / tmux / man page / changelog / session), `neo-brutalism/openrouter` (collage poster: stacking / hero slab / diagonal / variable-width blocks / stepped bands), `minimal-air/openrouter` (typography-native: giant type / two-column claim / vertical rail), `hand-doodle/openrouter` (notebook annotations: note-page banner / index-card wall / notebook page / review deck / journal page), `storybook/openrouter` (picture-book grid: cover banner / three-panel story / collection page / itinerary page / bedtime page), `dither/openrouter` (print workshop: halftone banner / ticket page / spec-sheet page / proofing duo page / closing ticket page), `editorial-poster/openrouter` (editorial poster: cover banner / triptych selection / steps page / pricing triptych / closing CTA), `bold-impact/openrouter` (type-as-image: mega manifesto / opposed slabs / manifesto grid / work-row list / closing CTA). Example copy uses the OpenRouter "State of AI 2026" report as demo material |
 | `assets/snapdom.js` | SnapDOM v3.10.1 (MIT © Zumerlab), export library |
-| `assets/template-set.html` | Infinite-canvas workbench template (one artboard per asset) |
+| `assets/template-workbench.html` | Infinite-canvas workbench template (one card slot per card) |

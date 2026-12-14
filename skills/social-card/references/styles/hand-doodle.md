@@ -51,7 +51,7 @@ Hand-doodle: "notebook annotations" on grid paper. The signature is **highlighti
 | mono | JetBrains Mono 400/700 (key labels, date lines, caps) |
 | In-card default chain | `"Delius Swash Caps", "Long Cang", cursive` — Latin and numbers auto-handwritten, Chinese falls to Long Cang; body explicitly declares Noto Sans SC |
 
-## Type-size reference (canvas level)
+## Type-size reference (card level)
 
 | Element | Range |
 | --- | --- |

@@ -1,15 +1,15 @@
 # Visual QA checklist
 
-The Agent opens set.html in a browser and checks item by item; failing items are fixed in the order skeleton → font size → spacing — never start from style micro-tuning. Re-check after fixes; all items pass before delivery.
+The Agent opens the workbench page (`<slug>.html`) in a browser and checks item by item; failing items are fixed in the order skeleton → font size → spacing — never start from style micro-tuning. Re-check after fixes; all items pass before delivery.
 
 ## General (both registers)
 
-- [ ] All elements inside the canvas: `margin` reset to zero then assigned explicitly (UA default `1em` scales with font size and pushes elements into adjacent layers at giant sizes)
-- [ ] No brand elements inside the canvas, unless it is a user-requested brand slot (account name / logo)
+- [ ] All elements inside the card: `margin` reset to zero then assigned explicitly (UA default `1em` scales with font size and pushes elements into adjacent layers at giant sizes)
+- [ ] No brand elements inside the card, unless it is a user-requested brand slot (account name / logo)
 - [ ] Every number and factual claim on the card has a source in the user's content
 - [ ] No text is clipped (check every block's edges)
 - [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
-- [ ] The bottom-most content reaches near the canvas's lower edge; deliberate whitespace compositions state so explicitly
+- [ ] The bottom-most content reaches near the card's lower edge; deliberate whitespace compositions state so explicitly
 - [ ] Exactly one visual anchor: no two competing focal elements
 - [ ] Style signatures present: check against the chosen style pack's component language item by item; missing or watered-down signature elements (e.g. the clash palette of clash styles, the single accent of poster styles) fail the card
 - [ ] Lines with background underlays (highlight blocks, color-backed words): the line box ≥ the font's drawn area — display fonts' ascent+descent can reach 1.4em; an explicit line-height smaller than the drawn area makes the underlay overflow and press onto adjacent lines — guaranteed when the container is content-sized (auto), masked by slack when stretch-sized; verify every instance, never sample
@@ -17,11 +17,11 @@ The Agent opens set.html in a browser and checks item by item; failing items are
 
 ## Information register
 
-- [ ] No content area ≤ 20% of the canvas
+- [ ] No content area ≤ 20% of the card
 - [ ] No cavities inside panels: panel height matches content volume; an empty panel is an unfinished module
 - [ ] List last lines ≥ 3 characters (orphans fail)
 - [ ] Stretched containers must be filled by content; never stretch an empty panel for placeholder
-- [ ] When content volume mismatches canvas area: add content layers (main line + subnote) or add signal items; never fix it with styling alone
+- [ ] When content volume mismatches card area: add content layers (main line + subnote) or add signal items; never fix it with styling alone
 
 ## Expressive register
 
@@ -34,5 +34,5 @@ The Agent opens set.html in a browser and checks item by item; failing items are
 
 ## Delivery
 
-- [ ] Click "Download PNG" in the browser; confirm the export size = canvas × scale
+- [ ] Click "Download PNG" in the browser; confirm the export size = card size × scale
 - [ ] Exported PNG has no missing glyphs (snapdom falls back when personality fonts have not loaded; after export, zoom in and spot-check 3 text locations)

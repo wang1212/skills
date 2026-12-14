@@ -21,7 +21,7 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 - **Hard right angles** (second signature): global `border-radius: 0` (small pills may use 2px) — every card, button, and block is square
 - **Thin printing frame**: white cards with 1-2px `#111827` square borders, no shadow or extremely faint (flat printing)
 - **Blue accent**: blue keyword in titles, blue big numbers (on white cards), blue solid square buttons, blue status pills
-- **Black marquee bar**: black base, white mono caps (`DOT BY DOT · PIXEL BY PIXEL · SHADE BY SHADE` style) — the rhythm divider for wide and tall canvases
+- **Black marquee bar**: black base, white mono caps (`DOT BY DOT · PIXEL BY PIXEL · SHADE BY SHADE` style) — the rhythm divider for wide and tall cards
 - **Dark halftone ticket card**: halftone-dark base + mono head (`REPORT #2026 · …`) + status pill + row list (mono white key + white main line + right-aligned blue value pill)
 - **Spec two-column table**: key (mono) ↔ value (right-aligned, Space Grotesk 700) rows inside a thin-framed white card, 1px row rules
 - **Stats white-card row**: white thin-frame cards ×N, blue big numbers + caps note below
@@ -46,7 +46,7 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 | mono | IBM Plex Mono 400/500/700 (caps, keys, statuses, marquee) |
 | In-card default chain | `"Space Grotesk", "Noto Sans SC", sans-serif`; body explicitly Open Sans / Noto Sans SC |
 
-## Type-size reference (canvas level)
+## Type-size reference (card level)
 
 | Element | Range |
 | --- | --- |

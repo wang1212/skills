@@ -6,7 +6,7 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature â
 
 | Token | Value | Use |
 | --- | --- | --- |
-| surface | #F4F4F1 | Canvas base (warm white) |
+| surface | #F4F4F1 | Card base (warm white) |
 | ink | #0C0C09 | Titles, numbers, hairlines, black pills |
 | body | #6F6C64 | Explanatory text (warm gray) |
 | indigo | #312C85 | The only accent: individual words, source lines, micro-marks â€” **1-3 spots per card, small area; zero occurrences = missing signature** |
@@ -31,7 +31,7 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature â
 - Large color blocks, thick borders (>1px), glow, noise, stickers, corner badges
 - Multi-color clashes â€” indigo is the only accent
 - Dense list stacking: **â‰¤3 information groups per card** (meta / footer excluded); material must be cut until it can "breathe"; if it cannot be cut further, switch styles
-- **Single-frame dead zone**: a card is a single frame, not a webpage â€” web whitespace is scroll rhythm, card whitespace must serve the single frame's information; continuous empty space beyond half the canvas's short side, or an L-shaped dead zone (the no-man's-land boxed by title + bottom bar) means an unfinished composition. Fill priority: **giant-ize the typography (type as composition)** > add one real information component (quote / number row)
+- **Single-frame dead zone**: a card is a single frame, not a webpage â€” web whitespace is scroll rhythm, card whitespace must serve the single frame's information; continuous empty space beyond half the card's short side, or an L-shaped dead zone (the no-man's-land boxed by title + bottom bar) means an unfinished composition. Fill priority: **giant-ize the typography (type as composition)** > add one real information component (quote / number row)
 - Two 900-heavy accent words on one card (the accent must be unique to exist)
 
 ## Font stack
@@ -43,7 +43,7 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature â
 | num | Inter 900 |
 | micro | Inconsolata 400/700 caps |
 
-## Type-size reference (canvas level)
+## Type-size reference (card level)
 
 | Element | Range |
 | --- | --- |

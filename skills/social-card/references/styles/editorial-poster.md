@@ -69,4 +69,4 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 
 ## Density
 
-Mid-high. The reference's keynote is a "magazine website": dense but orderly information, mono small text as substrate, large type blocks as emphasis; example sets must place the material's full number layer and narrative layer into the layout, leaving no unbounded whitespace.
+Mid-high. The reference's keynote is a "magazine website": dense but orderly information, mono small text as substrate, large type blocks as emphasis; example workbenches must place the material's full number layer and narrative layer into the layout, leaving no unbounded whitespace.

@@ -60,9 +60,9 @@
         background-size: 24px 24px;
       }
 
-      /* Artboards: one .board per asset; the label row scales with the canvas */
-      .board { position: absolute; }
-      .board-label {
+      /* Artboards: one .card-slot per card; the label row scales with the canvas */
+      .card-slot { position: absolute; }
+      .slot-label {
         display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px;
         font: 700 14px "JetBrains Mono", monospace;
         color: #0D1117; letter-spacing: 0.08em;
@@ -104,7 +104,7 @@
         <span class="zoomval" id="zoomVal">100%</span>
         <button id="zoomIn" title="Zoom in">＋</button>
         <button id="zoom100" title="Actual size">1:1</button>
-        <button id="zoomFit" title="Fit all assets">Fit</button>
+        <button id="zoomFit" title="Fit all cards">Fit</button>
       </div>
       <div class="topbar-right">
         <span class="howto">Drag to pan · Ctrl+wheel to zoom · review, then download</span>
@@ -117,29 +117,29 @@
       <div id="world">
         <div class="world-bg"></div>
 
-        <!-- Asset 1: placeholder (2.35:1 headline cover). Replace .card content, board-label, chip and data-filename when generating -->
-        <section class="board" style="left: 0; top: 0;">
-          <div class="board-label">
+        <!-- Card 1: placeholder (2.35:1 headline cover). Replace .card content, card-slot-label, chip and data-filename when generating -->
+        <section class="card-slot" style="left: 0; top: 0;">
+          <div class="card-slot-label">
             <span>social-card-2.35-{slug}</span>
             <span class="chip">2.35:1 · 2350×1000</span>
             <span class="status"></span>
             <button class="dl" data-target="card-a" data-filename="social-card-2.35-{slug}">Download PNG (2x)</button>
           </div>
           <main id="card-a" class="card" style="width:2350px;height:1000px">
-            <p class="hint">// Canvas 1 — fill with an asset</p>
+            <p class="hint">// Card 1 — fill with content</p>
           </main>
         </section>
 
-        <!-- Asset 2: placeholder (1:1 secondary cover) -->
-        <section class="board" style="left: 2470px; top: 0;">
-          <div class="board-label">
+        <!-- Card 2: placeholder (1:1 secondary cover) -->
+        <section class="card-slot" style="left: 2470px; top: 0;">
+          <div class="card-slot-label">
             <span>social-card-1-1-{slug}</span>
             <span class="chip">1:1 · 1800×1800</span>
             <span class="status"></span>
             <button class="dl" data-target="card-b" data-filename="social-card-1-1-{slug}">Download PNG (2x)</button>
           </div>
           <main id="card-b" class="card" style="width:1800px;height:1800px">
-            <p class="hint">// Canvas 2 — fill with an asset</p>
+            <p class="hint">// Card 2 — fill with content</p>
           </main>
         </section>
 
@@ -168,7 +168,7 @@
         }
         function fitAll() {
           var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-          document.querySelectorAll('.board').forEach(function (b) {
+          document.querySelectorAll('.card-slot').forEach(function (b) {
             minX = Math.min(minX, b.offsetLeft); minY = Math.min(minY, b.offsetTop);
             maxX = Math.max(maxX, b.offsetLeft + b.offsetWidth);
             maxY = Math.max(maxY, b.offsetTop + b.offsetHeight);
@@ -224,7 +224,7 @@
       // Export: snapdom captures each card; the filename comes from the button's data-filename
       document.querySelectorAll('.dl').forEach(function (btn) {
         btn.addEventListener('click', async function () {
-          var status = btn.closest('.board-label').querySelector('.status');
+          var status = btn.closest('.card-slot-label').querySelector('.status');
           status.textContent = 'exporting...';
           try {
             var result = await snapdom(document.getElementById(btn.dataset.target), { scale: 2 });

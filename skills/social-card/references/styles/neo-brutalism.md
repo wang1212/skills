@@ -1,12 +1,12 @@
 # neo-brutalism
 
-Neo-brutalism: thick borders, vivid clash colors, hard offset shadows with zero blur. Density comes from blocks — borders carry boundaries, blocks stretch to fill their zone, all four canvas edges are closed by elements; whitespace exists only inside block padding. Bare base-color voids are a violation in this style.
+Neo-brutalism: thick borders, vivid clash colors, hard offset shadows with zero blur. Density comes from blocks — borders carry boundaries, blocks stretch to fill their zone, all four card edges are closed by elements; whitespace exists only inside block padding. Bare base-color voids are a violation in this style.
 
 ## Palette
 
 | Token | Value | Use |
 | --- | --- | --- |
-| bg | #FBFBF9 | Canvas base (warm white) |
+| bg | #FBFBF9 | Card base (warm white) |
 | ink | #1C293C | Borders, primary text, hard shadows, bottom bars |
 | primary | #FDC800 | Yellow: chips, title underlays, data-block bases (with ink text) |
 | secondary | #432DD7 | Purple: data-block bases (white text), keyword highlights |
@@ -16,7 +16,7 @@ Neo-brutalism: thick borders, vivid clash colors, hard offset shadows with zero 
 
 ## Component language
 
-- **Thick-border blocks**: 3-4px solid `ink` border + 4-8px radius + **hard shadow with zero blur** (`box-shadow: Npx Npx 0 ink`, N ≈ border width × 2.5, thicker on bigger canvases); all content lives inside blocks
+- **Thick-border blocks**: 3-4px solid `ink` border + 4-8px radius + **hard shadow with zero blur** (`box-shadow: Npx Npx 0 ink`, N ≈ border width × 2.5, thicker on bigger cards); all content lives inside blocks
 - **Clash-color system**: the yellow/purple/teal/pink four-color clash is this style's signature — block bases rotate through four colors, adjacent blocks differ, at least three colors per card; semantic mapping: yellow = primary accent + title underlay, purple = primary data block (white text), teal = secondary data / new signals (ink text), pink = decline/warning (white text); white blocks are neutral info blocks. Adjacent clash blocks are this style's signature density unit
 - **Mono labels**: JetBrains Mono caps + 0.14em letter-spacing, as in-block labels or yellow chips (chips may rotate ±1-2deg)
 - **Keyword highlight**: `em` inline purple-base white text inside titles (padding 0 0.2em, radius 6)
@@ -40,12 +40,12 @@ Neo-brutalism: thick borders, vivid clash colors, hard offset shadows with zero 
 | display Latin/numbers | Inter 800/900 (numbers, English accents) |
 | mono | JetBrains Mono 400/700 (labels, meta, footbar) |
 
-## Type-size reference (canvas level)
+## Type-size reference (card level)
 
 | Element | Range |
 | --- | --- |
 | Giant number | 170-260px |
-| Large title | 56-120px (scales with canvas width) |
+| Large title | 56-120px (scales with card width) |
 | In-block number | 72-160px |
 | Note | 24-30px |
 | Mono label | 22-26px |

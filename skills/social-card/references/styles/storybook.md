@@ -6,7 +6,7 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 
 | Token | Value | Use |
 | --- | --- | --- |
-| surface | #FFE9CE | Cream canvas base (DESIGN secondary) |
+| surface | #FFE9CE | Cream card base (DESIGN secondary) |
 | card | #FFFFFF | White card face |
 | ink | #222222 | Chunky outlines, titles, chips, numbers (DESIGN primary) |
 | teal | #2FA47C | Candy primary: color caps, section-marker pills, buttons |
@@ -48,7 +48,7 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 | mono | JetBrains Mono 400/700 (caps labels, itinerary numbers, footer) |
 | In-card default chain | `"Cossette Texte", "Noto Sans SC", sans-serif`; Chinese titles explicitly declare ZCOOL KuaiLe |
 
-## Type-size reference (canvas level)
+## Type-size reference (card level)
 
 | Element | Range |
 | --- | --- |

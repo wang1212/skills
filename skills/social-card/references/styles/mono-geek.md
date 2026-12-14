@@ -6,7 +6,7 @@ Default style pack: monospace geek. Terminal skeuomorphism on a warm-gray paper 
 
 | Token | Value | Use |
 | --- | --- | --- |
-| surface | #E7E5E4 | Canvas base (warm-gray paper) |
+| surface | #E7E5E4 | Card base (warm-gray paper) |
 | ink | #1C1917 | Titles, borders, terminal-window base, band text |
 | body | #78716B | Explanatory text (warm gray) |
 | green | #37F712 | Highlighter green: keyword/number underlays, CTA band, terminal command lines, dark-base giant-number backing blocks |
@@ -43,7 +43,7 @@ Default style pack: monospace geek. Terminal skeuomorphism on a warm-gray paper 
 | mono | JetBrains Mono 400/700 (small labels, meta, section markers) |
 | In-card default chain | `"Space Mono", "Noto Sans SC", monospace` — Latin/numbers auto-mono, Chinese falls to Noto Sans SC |
 
-## Type-size reference (canvas level)
+## Type-size reference (card level)
 
 | Element | Range |
 | --- | --- |

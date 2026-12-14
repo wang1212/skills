@@ -12,9 +12,9 @@ This file contains only two global layers: the **ratio-family slot list** (a sty
 | Portrait (3:4 / 4:5 / 5:6 / 2:3) | Title slot · subtitle slot · number-slot group · list slot · footer slot | Two columns allowed in the lower half |
 | Portrait (9:16) | Title slot · giant hero-number slot · point-slot group (0-3) | Poster density may cut down to title slot + hero-number slot |
 
-**Family scaling rule**: within a family, reuse the nearest demonstrated ratio's composition and scale it — font sizes scale roughly with the canvas's shorter edge; taller canvases (e.g. 2:3 vs 3:4) absorb the extra height by adding one band or stretching the 1fr section; squatter canvases (e.g. 5:6 vs 3:4) drop one band; other ultra-wide members (2:1 / 1.91:1 vs 2.35:1) keep the band structure and breathe +6-8% on type. The example sets demonstrate every preset ratio — treat them as the per-ratio baseline.
+**Family scaling rule**: within a family, reuse the nearest demonstrated ratio's composition and scale it — font sizes scale roughly with the card's shorter edge; taller cards (e.g. 2:3 vs 3:4) absorb the extra height by adding one band or stretching the 1fr section; squatter cards (e.g. 5:6 vs 3:4) drop one band; other ultra-wide members (2:1 / 1.91:1 vs 2.35:1) keep the band structure and breathe +6-8% on type. The example workbenches demonstrate every preset ratio — treat them as the per-ratio baseline.
 
-- Content volume mismatching canvas area: add content layers (main line + subnote) or cut content layers (bounded by the style pack's density tier); never stretch containers, never fake it with alignment tricks
+- Content volume mismatching card area: add content layers (main line + subnote) or cut content layers (bounded by the style pack's density tier); never stretch containers, never fake it with alignment tricks
 - Stretching a container requires that the content fills it; an empty stretched container is an incident
 
 ## 2. Registers (the graphic's purpose)
@@ -32,7 +32,7 @@ One style may span both registers; each style pack declares the layouts and dens
 | --- | --- | --- |
 | Tilted title | `transform: rotate(-8deg)` | Tilt ≤ 12°, beyond that it cannot be read |
 | CJK vertical text | `writing-mode: vertical-rl; letter-spacing: 0.3em` | Short phrases only (≤ 12 characters); long sentences cannot be read vertically |
-| Oversized bleed type | Font size > 50% of canvas height + `overflow: hidden` | The bleed direction must point at the visual anchor |
+| Oversized bleed type | Font size > 50% of card height + `overflow: hidden` | The bleed direction must point at the visual anchor |
 | Hollow outlined type | `-webkit-text-stroke: 2px <color>; color: transparent` | Texture layer only, never an information carrier (style packs may refine this rule — see bold-impact for the Latin-only refinement) |
 | Overlap | absolute layering + `mix-blend-mode: screen/difference` | `screen` on dark bases, `multiply` on light bases |
 | Slashed color band | A `transform: skewX(-10deg)` color block behind the keyword | Text on the band uses the base color's inverse |
@@ -40,9 +40,9 @@ One style may span both registers; each style pack declares the layouts and dens
 
 ## 4. General composition rules
 
-- Reset all `margin` to zero inside the canvas, then assign explicitly per element (UA default `1em` scales with font size and blows layouts apart at giant sizes)
-- Edge closure on all four sides: the layout must reach all four canvas edges (something closes top / bottom / left / right); large bare base-color areas at any ratio mean a failing layout
-- Whitespace splits in two, motive decides the action: **unbounded dead white must be fixed** (bare edges, hollow info blocks — content failing to catch the canvas); **bounded whitespace must be kept** (hero field, block padding, list rhythm) — the hero field is what makes a giant element impactful, while a large cavity in an info block is an unfinished module; distinguish by "does this emptiness have a compositional role"; never stuff elements into bounded whitespace to "look full"
+- Reset all `margin` to zero inside the card, then assign explicitly per element (UA default `1em` scales with font size and blows layouts apart at giant sizes)
+- Edge closure on all four sides: the layout must reach all four card edges (something closes top / bottom / left / right); large bare base-color areas at any ratio mean a failing layout
+- Whitespace splits in two, motive decides the action: **unbounded dead white must be fixed** (bare edges, hollow info blocks — content failing to catch the card); **bounded whitespace must be kept** (hero field, block padding, list rhythm) — the hero field is what makes a giant element impactful, while a large cavity in an info block is an unfinished module; distinguish by "does this emptiness have a compositional role"; never stuff elements into bounded whitespace to "look full"
 - One hero per card: the single visual anchor (giant number / large title / hero block); every other element's font size ≤ 40% of the hero's
 - Band spacing ≥ 2 × intra-band line spacing
 - Background texture layers: opacity ≤ 0.35, must not interfere with foreground readability

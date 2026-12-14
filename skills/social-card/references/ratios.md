@@ -1,12 +1,12 @@
 # Ratios
 
-## Canvas derivation
+## Size derivation
 
-Canvas = platform official spec × 2 (retina clarity headroom). The table below is a **cache** of common platforms, not a capability ceiling: when adopting a new platform, look up its official recommended pixels, convert via the derivation rule, and add a row.
+Size = platform official spec × 2 (retina clarity headroom). The table below is a **cache** of common platforms, not a capability ceiling: when adopting a new platform, look up its official recommended pixels, convert via the derivation rule, and add a row.
 
 ## Preset cache
 
-| Ratio | Canvas (CSS px) | Platform / purpose | Safe-area notes |
+| Ratio | Size (CSS px) | Platform / purpose | Safe-area notes |
 | --- | --- | --- | --- |
 | 2.35:1 | 2350×1000 | WeChat article headline cover (official 900×383) | Keep critical text 60px away from all edges; the WeChat crop preview trims edges |
 | 1.91:1 | 2400×1260 | OG image / link preview (Meta official: ≥1200×630, design ≈1.91:1); LinkedIn link cards (official 1200×627) | Link previews crop top/bottom slightly on some platforms; keep copy centered |
@@ -21,7 +21,7 @@ Canvas = platform official spec × 2 (retina clarity headroom). The table below 
 
 ## Ratio families
 
-Skeletons are organized by family, not by specific ratio — a family shares its composition logic; canvas size only scales font sizes:
+Skeletons are organized by family, not by specific ratio — a family shares its composition logic; card size only scales font sizes:
 
 | Family | Members | Composition logic |
 | --- | --- | --- |

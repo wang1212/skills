@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>social-card · examples · neo-brutalism · openrouter</title>
-    <!-- Ten-ratio full set: OpenRouter State of AI 2026 data x neo-brutalism style pack.
+    <!-- Ten-ratio workbench: OpenRouter State of AI 2026 data x neo-brutalism style pack.
          Collage-poster syntax (not an even block grid): tilted stickers + hard-shadow block
          clashes + asymmetric hero slab + variable-width block array + stepped color bands;
          one block organization per ratio, equal grids only at the smallest scale -->
@@ -54,8 +54,8 @@
         background-size: 24px 24px;
       }
 
-      .board { position: absolute; }
-      .board-label {
+      .card-slot { position: absolute; }
+      .slot-label {
         display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px;
         font: 700 14px "JetBrains Mono", monospace;
         color: #1C293C; letter-spacing: 0.08em;
@@ -403,8 +403,8 @@
       <div id="world">
         <div class="world-bg"></div>
 
-        <section class="board" style="left: 0px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 0px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-2.35-openrouter</span>
             <span class="chip-sh">2.35:1 · 2350×1000 · collage manifesto</span>
             <span class="status"></span>
@@ -444,8 +444,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 7510px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 7510px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-16-9-openrouter</span>
             <span class="chip-sh">16:9 · 1920×1080 · asymmetric hero slab</span>
             <span class="status"></span>
@@ -482,8 +482,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 1560px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 1560px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-1-1-openrouter</span>
             <span class="chip-sh">1:1 · 1800×1800 · diagonal clash</span>
             <span class="status"></span>
@@ -522,8 +522,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 3480px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 3480px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-3-4-openrouter</span>
             <span class="chip-sh">3:4 · 1500×2000 · variable-width blocks</span>
             <span class="status"></span>
@@ -576,8 +576,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 5100px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 5100px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-9-16-openrouter</span>
             <span class="chip-sh">9:16 · 1080×1920 · stepped color bands</span>
             <span class="status"></span>
@@ -615,8 +615,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 2470px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 2470px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-1-91-openrouter</span>
             <span class="chip-sh">1.91:1 · 2400×1260 · collage manifesto</span>
             <span class="status"></span>
@@ -656,8 +656,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 4990px; top: 0px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 4990px; top: 0px;">
+          <div class="card-slot-label">
             <span>social-card-2-1-openrouter</span>
             <span class="chip-sh">2:1 · 2400×1200 · asymmetric hero</span>
             <span class="status"></span>
@@ -695,8 +695,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 0px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 0px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-5-6-openrouter</span>
             <span class="chip-sh">5:6 · 1440×1728 · diagonal clash</span>
             <span class="status"></span>
@@ -735,8 +735,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 6300px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 6300px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-4-5-openrouter</span>
             <span class="chip-sh">4:5 · 2160×2700 · variable-width blocks</span>
             <span class="status"></span>
@@ -789,8 +789,8 @@
           </main>
         </section>
 
-        <section class="board" style="left: 8580px; top: 1400px;">
-          <div class="board-label">
+        <section class="card-slot" style="left: 8580px; top: 1400px;">
+          <div class="card-slot-label">
             <span>social-card-2-3-openrouter</span>
             <span class="chip-sh">2:3 · 2000×3000 · stepped color bands</span>
             <span class="status"></span>
@@ -853,7 +853,7 @@
         }
         function fitAll() {
           var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-          document.querySelectorAll('.board').forEach(function (b) {
+          document.querySelectorAll('.card-slot').forEach(function (b) {
             minX = Math.min(minX, b.offsetLeft); minY = Math.min(minY, b.offsetTop);
             maxX = Math.max(maxX, b.offsetLeft + b.offsetWidth);
             maxY = Math.max(maxY, b.offsetTop + b.offsetHeight);
@@ -908,7 +908,7 @@
 
       document.querySelectorAll('.dl').forEach(function (btn) {
         btn.addEventListener('click', async function () {
-          var status = btn.closest('.board-label').querySelector('.status');
+          var status = btn.closest('.card-slot-label').querySelector('.status');
           status.textContent = 'exporting...';
           try {
             var result = await snapdom(document.getElementById(btn.dataset.target), { scale: 2 });

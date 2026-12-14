@@ -1,0 +1,22 @@
+skills/social-card/references/ratios.md
+  s_968b7dab81bbe4::t_a8154199b80d67 11-20,31,35-37,40,43-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "7b0bccf36acb31d5e3f8cc147ac19e95ed14fc74da07436d1e9f98c2d616dffa",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a8154199b80d67": 178
+  }
+}

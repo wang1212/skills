@@ -1,0 +1,76 @@
+skills/social-card/examples/bold-impact/openrouter/set.html
+  s_968b7dab81bbe4::t_79d5eef189ff63 347,372-397,437-476,545,615,656-774
+  s_968b7dab81bbe4::t_aa4a896ad61bfa 6,128-140,163-185,210-233,257-280,306-324,775-831,932
+skills/social-card/examples/minimal-air/openrouter/set.html
+  s_968b7dab81bbe4::t_79d5eef189ff63 306,338,366,400,436,461-583
+  s_968b7dab81bbe4::t_1a81bf67d1ebc0 6,197-283,584-607,708
+skills/social-card/references/styles/hand-doodle.md
+  s_968b7dab81bbe4::t_6d3a52d314bbb8 74-78
+skills/social-card/references/styles/bold-impact.md
+  s_968b7dab81bbe4::t_1ac72c9b2a0057 67-71
+skills/social-card/examples/editorial-poster/openrouter/set.html
+  s_968b7dab81bbe4::t_79d5eef189ff63 315,351,396,447,518,555-756
+  s_968b7dab81bbe4::t_7377675ba90e9f 6,10-11,207-292,757-818,919
+skills/social-card/references/styles/mono-geek.md
+  s_968b7dab81bbe4::t_815dc91910bc5a 66-70
+skills/social-card/SKILL.md
+  s_968b7dab81bbe4::t_9c0821ffadbed7 99
+skills/social-card/references/styles/editorial-poster.md
+  s_968b7dab81bbe4::t_936d9f7c97513b 64-68
+skills/social-card/examples/dither/openrouter/set.html
+  s_968b7dab81bbe4::t_d7615ff3bc3730 269,274
+  s_968b7dab81bbe4::t_79d5eef189ff63 305,341,402,437,485,519-710
+  s_968b7dab81bbe4::t_05cb659564cacf 228-241,252,254,264,267-268,270
+  s_968b7dab81bbe4::t_cfb0cb6df0e044 6,10,53,194-227,242-251,253,255-263,265-266,271-273,275-282,291,711-748,849
+skills/social-card/examples/storybook/openrouter/set.html
+  s_968b7dab81bbe4::t_79d5eef189ff63 311,351,394,444,511,562-762
+  s_968b7dab81bbe4::t_817f249fcc4238 6,200-288,297,763-812,913
+skills/social-card/references/styles/storybook.md
+  s_968b7dab81bbe4::t_f736b78db6e31a 70-74
+skills/social-card/references/styles/neo-brutalism.md
+  s_968b7dab81bbe4::t_b2617b1a9dfffa 61-65
+skills/social-card/references/styles/minimal-air.md
+  s_968b7dab81bbe4::t_55e0c64907fbe3 65-69
+skills/social-card/references/styles/dither.md
+  s_968b7dab81bbe4::t_912b65c366a29f 67-71
+skills/social-card/examples/mono-geek/openrouter/set.html
+  s_968b7dab81bbe4::t_79d5eef189ff63 353,392,441,481,545,602-776
+  s_968b7dab81bbe4::t_4a65b11ad7f4ae 777-779
+skills/social-card/references/skeletons.md
+  s_968b7dab81bbe4::t_cffbd75eb1f0a2 9,12,15
+  s_968b7dab81bbe4::t_5ad8d1e662d239 16
+skills/social-card/examples/hand-doodle/openrouter/set.html
+  s_968b7dab81bbe4::t_79d5eef189ff63 389,431,481,522,575,617-802
+  s_968b7dab81bbe4::t_0a826071bdeeb5 236-366,803-843,944
+skills/social-card/examples/neo-brutalism/openrouter/set.html
+  s_968b7dab81bbe4::t_79d5eef189ff63 406,447,485,525,579,618-792
+  s_968b7dab81bbe4::t_2b612d743281b4 6,52,245-383,793-830,931
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8c6cb3807cce3da89aa19e64350711595fea37f21725d26e25d9ae9f04659d44",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1ac72c9b2a0057": 179,
+    "t_55e0c64907fbe3": 179,
+    "t_6d3a52d314bbb8": 179,
+    "t_815dc91910bc5a": 179,
+    "t_912b65c366a29f": 179,
+    "t_936d9f7c97513b": 179,
+    "t_9c0821ffadbed7": 179,
+    "t_b2617b1a9dfffa": 179,
+    "t_cffbd75eb1f0a2": 179,
+    "t_f736b78db6e31a": 179
+  }
+}

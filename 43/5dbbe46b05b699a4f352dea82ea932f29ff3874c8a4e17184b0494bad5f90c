@@ -1,0 +1,25 @@
+skills/public-data/references/provenance.md
+  s_968b7dab81bbe4::t_6e6e606d35caf2 62-73
+skills/public-data/SKILL.md
+  s_968b7dab81bbe4::t_a886626c8c3e0e 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "435dbbe46b05b699a4f352dea82ea932f29ff3874c8a4e17184b0494bad5f90c",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_6e6e606d35caf2": 210,
+    "t_a886626c8c3e0e": 210
+  }
+}

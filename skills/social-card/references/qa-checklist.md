@@ -46,3 +46,4 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 
 - [ ] Click "Download PNG" in the browser; confirm the export size = card size × scale
 - [ ] Exported PNG has no missing glyphs (snapdom falls back when personality fonts have not loaded; after export, zoom in and spot-check 3 text locations)
+- [ ] Cards containing image assets (brand logos, photos): verify the **exported** PNG actually contains them — a pixel-sample check on the export (colored pixels inside the asset's box) catches the `file://` silent drop; assets must be inlined as `data:` URIs, never referenced by path

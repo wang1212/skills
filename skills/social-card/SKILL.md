@@ -45,6 +45,7 @@ Vocabulary, one term one meaning (top-down: one request → one workbench → on
 - **One workbench holds only cards from one request**: same content source, same style pack, same generation run; it is not a favorites folder of past cards
 - Run `references/qa-checklist.md` per card independently; one failing card sends the whole page back — never pass on "looks fine overall"
 - When cards must be isomorphic (e.g. a headline cover + a sub-article cover sharing the title type hierarchy), reuse the confirmed card implementation and change only content + export size; never rewrite from scratch
+- **External image assets are inlined, never referenced**: brand logos, photos, and every other raster asset embed as `data:` URIs in the deliverable HTML. snapdom fetches images through the Fetch API, which fails under `file://` (double-clicked files) and **silently drops the image from the export** while the page still renders it — the defect only shows up in the exported PNG
 - Download buttons live outside the card element, so they never enter the image. Call:
 
 ```js

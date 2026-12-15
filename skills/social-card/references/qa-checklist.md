@@ -32,6 +32,14 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] Layers ≤ 3 (background texture / midground / foreground accent); no infinite stacking
 - [ ] `mix-blend-mode: screen` on dark bases, `multiply` on light bases; text stays readable after blending
 
+## Screenshot discipline (agent-side verification order)
+
+- **Selftest first** (`#selftest` hash): dimension check before any visual read — a failing selftest is a structural bug, not a styling issue
+- **One full-workbench screenshot at reduced scale** (device-scale ~0.5) catches most failures (overflow, overlap, dead zones, missing renders) in a single read — this is the primary pass
+- **Close-ups only for the 2-3 densest or darkest cards** (spec sheets, dark tickets, tall closing pages) — never a per-card sweep; a full-workbench pass plus targeted close-ups is a complete QA
+- **Close-ups use the built-in `#qa=<card-id>` URL mode**: the workbench renders that one card alone, statically (other slots hidden, no pan/zoom transform) — deterministic; never build temporary QA scripts per run
+- **Capture in parallel**: multiple headless runs launch in one command (backgrounded processes), a serial loop triples wall time
+
 ## Delivery
 
 - [ ] Click "Download PNG" in the browser; confirm the export size = card size × scale

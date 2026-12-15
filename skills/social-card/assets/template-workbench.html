@@ -154,6 +154,22 @@
         var zoomVal = document.getElementById('zoomVal');
         var tx = 0, ty = 0, z = 1;
 
+        // QA mode: `#qa=<card-id>` renders that one card alone, statically — other slots hidden,
+        // target slot pinned to (0,0), and NO pan/zoom transform is ever applied (skips fitAll and
+        // all interaction wiring below). Deterministic for agent-side close-up screenshots; the
+        // window size can equal the card size directly.
+        var qaId = (location.hash.match(/^#qa=([A-Za-z0-9_-]+)$/) || [])[1];
+        if (qaId) {
+          var qaTarget = document.getElementById(qaId);
+          var qaSlot = qaTarget && qaTarget.closest('.card-slot');
+          if (qaSlot) {
+            document.querySelectorAll('.card-slot').forEach(function (s) { if (s !== qaSlot) s.style.display = 'none'; });
+            qaSlot.style.left = '0px';
+            qaSlot.style.top = '0px';
+          }
+          return;
+        }
+
         function apply() {
           world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
           zoomVal.textContent = Math.round(z * 100) + '%';

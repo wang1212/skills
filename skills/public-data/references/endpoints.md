@@ -21,6 +21,9 @@ Environment note: five entries (huggingface, wikipedia, reddit, coingecko, coinb
 | 13 | Utility | Nager.Date (holidays) | none | undocumented; cache per year |
 | 14 | Macro | World Bank API | none | undocumented; cache per indicator |
 | 15 | Tech trends | crates.io | none | descriptive UA **mandatory** (official policy) |
+| 16 | Tech trends | HN Algolia Search | none | no documented hard limit; be polite |
+
+**Pending verification**: V2EX legacy API (`https://www.v2ex.com/api/topics/hot.json`, no auth, documented 120 req/h per IP) — confirmed reachable via an alternate network path (2026-12-15) but unreachable from restricted egresses and its response shape is not yet verified from a clean network; do not add to the table until the recipe passes.
 
 ## Endpoint details
 
@@ -104,6 +107,13 @@ Environment note: five entries (huggingface, wikipedia, reddit, coingecko, coinb
 - Single crate: `https://crates.io/api/v1/crates/{name}`
 - **Mandatory**: a descriptive `User-Agent` (official API policy — bare requests get 403)
 - Docs: https://doc.rust-lang.org/crates-io.html (API policy on that page)
+
+### 16. HN Algolia Search
+- Search: `https://hn.algolia.com/api/v1/search?query={q}&tags={story|ask_hn,story|front_page}&hitsPerPage=N` → `hits[]` with `objectID`, `title`, `points`, `num_comments`, `url`, `created_at`, plus `story_text` for text posts
+- Time filter: `&numericFilters=created_at_i>{unix_seconds}`; front page: `tags=front_page` (no query needed)
+- Verified 2026-12-15 in a real task (7 calls): front page + `ask_hn` + monthly ritual threads are the way to read "what's hot"; **keyword relevance slices are too narrow** (phrase queries like "indie hacker" returned 3 hits ≤3 pts over 36h) — prefer tag + time filters, rank client-side
+- Gotchas: hits carry a huge `_highlightResult` (full text echo) — project fields before printing; parse `hits`, not the wrapper
+- Docs: https://hn.algolia.com/api
 
 ## Tested and rejected (do not retry blindly)
 

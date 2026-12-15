@@ -35,11 +35,12 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 
 ## Screenshot discipline (agent-side verification order)
 
-- **Selftest first** (`#selftest` hash): dimension check before any visual read — a failing selftest is a structural bug, not a styling issue
+- **Selftest runs once per build, and again only after structural changes** (card slots added/removed, template change, export-size change). Content fixes and in-block CSS fixes never need a selftest re-run — the export size is inline-fixed and cannot move; screenshots verify those fixes. A redundant selftest is pure wall time
+- **First QA round is one parallel batch**: selftest + full-workbench screenshot + all targeted close-ups launch together in a single command; then read all images, fix everything found in one pass, and re-shoot only the cards that changed. Four serial Chrome rounds collapse into two
 - **One full-workbench screenshot at reduced scale** (device-scale ~0.5) catches most failures (overflow, overlap, dead zones, missing renders) in a single read — this is the primary pass
 - **Close-ups only for the 2-3 densest or darkest cards** (spec sheets, dark tickets, tall closing pages) — never a per-card sweep; a full-workbench pass plus targeted close-ups is a complete QA
 - **Close-ups use the built-in `#qa=<card-id>` URL mode**: the workbench renders that one card alone, statically (other slots hidden, no pan/zoom transform) — deterministic; never build temporary QA scripts per run
-- **Capture in parallel**: multiple headless runs launch in one command (backgrounded processes), a serial loop triples wall time
+- **Persistent Chrome profile for headless runs**: pass a fixed `--user-data-dir=<qa-cache-dir>` so Google Fonts are disk-cached across runs — each headless launch otherwise re-fetches fonts over the network, and the `virtual-time-budget` wait (15-20s per run) is mostly that font fetch
 
 ## Delivery
 

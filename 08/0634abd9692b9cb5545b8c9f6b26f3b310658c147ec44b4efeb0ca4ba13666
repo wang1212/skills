@@ -1,0 +1,25 @@
+skills/public-data/references/endpoints.md
+  s_968b7dab81bbe4::t_b17a13668adfc7 111-117
+  s_968b7dab81bbe4::t_7c52fae2718cd5 24-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "080634abd9692b9cb5545b8c9f6b26f3b310658c147ec44b4efeb0ca4ba13666",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2e4799af36ac27": 208,
+    "t_7c52fae2718cd5": 208,
+    "t_b17a13668adfc7": 208
+  }
+}

@@ -7,6 +7,7 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] All elements inside the card: `margin` reset to zero then assigned explicitly (UA default `1em` scales with font size and pushes elements into adjacent layers at giant sizes)
 - [ ] No brand elements inside the card, unless it is a user-requested brand slot (account name / logo)
 - [ ] Every number and factual claim on the card has a source in the user's content
+- [ ] Every number is understandable **without reading the source**: thesis numbers and labeled comparisons stand alone; worked-example numbers sit inside a block that names the case — no naked case arithmetic in hero or stat slots
 - [ ] No text is clipped (check every block's edges)
 - [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
 - [ ] The bottom-most content reaches near the card's lower edge; deliberate whitespace compositions state so explicitly

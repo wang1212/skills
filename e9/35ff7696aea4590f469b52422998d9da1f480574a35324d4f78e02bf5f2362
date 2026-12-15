@@ -1,0 +1,27 @@
+skills/social-card/SKILL.md
+  s_968b7dab81bbe4::t_ee3f3e582fa535 88
+  s_968b7dab81bbe4::t_3eeebaa9e44f65 68
+skills/social-card/references/qa-checklist.md
+  s_968b7dab81bbe4::t_ae122cf0b33e64 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e935ff7696aea4590f469b52422998d9da1f480574a35324d4f78e02bf5f2362",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3eeebaa9e44f65": 215,
+    "t_ae122cf0b33e64": 215,
+    "t_ee3f3e582fa535": 215
+  }
+}

@@ -30,7 +30,7 @@ Do not use:
 
 ## Output contract
 
-The deliverable is a **material list**: every fact = value + unit + endpoint + source URL + `fetched_at` (UTC). The full format and the failure reporting rules live in `references/provenance.md`. Two absolute rules:
+The deliverable is a **material list**: every fact = value + unit + endpoint + source URL + `fetched_at` (UTC). The full format and the failure reporting rules live in `references/provenance.md` — including the **result-digest shape** required when the consumer is a person (answer first, grouped ranked items, coverage statement, visible failures, freshness stamp). Two absolute rules:
 
 - **Zero fabrication** — a failed or unreachable fetch is reported as a failure with its reason; numbers are never estimated from stale memory or plausible guesses
 - **Provenance or nothing** — a number without a source URL and timestamp is not a fact, it is noise; drop it

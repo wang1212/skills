@@ -59,3 +59,15 @@ Arithmetic on fetched facts (a ratio, a per-hour rate, a sum) is allowed and mus
 ```
 
 Anything that cannot be computed from fetched facts does not exist. Estimated, remembered, or "surely around" numbers violate the zero-fabrication rule — leave them out.
+
+## Result digest (the human-facing shape)
+
+The material list feeds machines. When the consumer is a person, the answer is wrapped in a **digest** with this fixed shape:
+
+1. **Answer first**: one line stating the takeaway — the "so what" of the data. Never start with process narration
+2. **Grouped, ranked items**: group by sub-question; within a group sort by the strength metric (points / comments / score). Every item = title + one strength number + one sentence of why it matters + source URL
+3. **Coverage statement**: which sources succeeded and which failed, placed where the reader decides how much to trust the answer — near the items, not buried at the end
+4. **Failures visible**: every `UNAVAILABLE` source appears in the digest as one line, not only in the machine list
+5. **Freshness stamp**: `fetched_at` and the dominant freshness tier, once, top or bottom
+
+Hard rule: **the digest carries results only**. Fetch methods, retries, endpoint choices, and cache updates belong to the transcript and the cache — they never appear in the digest. A reader who wants methodology asks for it; a reader who asked a question gets the answer.

@@ -1,0 +1,24 @@
+skills/social-card/assets/template-workbench.html
+  s_968b7dab81bbe4::t_f6be1039e7c373 157-172
+skills/social-card/references/qa-checklist.md
+  s_968b7dab81bbe4::t_030669dad90bc9 35-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "992022cbc8dffed2422cc46afe247a605bdb35cf1192462e2e141c4397cf9265",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_030669dad90bc9": 214
+  }
+}

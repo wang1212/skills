@@ -1,0 +1,26 @@
+skills/social-card/references/qa-checklist.md
+  s_968b7dab81bbe4::t_e4908384eaf9aa 38-39,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "92daff77405ec5516391c0c96c9242214ca31ba73664931bd211af732755c612",
+  "prompts": {},
+  "sessions": {
+    "s_968b7dab81bbe4": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "32b05f81-d020-46bb-8484-4655c565e6c0",
+        "model": "codefuse_official_channel/GLM-5.3-Flash"
+      },
+      "human_author": "wang1212 <mrwang1212@126.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a5b5ee2c6dfda9": 215,
+    "t_bc8890f7685d18": 215,
+    "t_bf805503402ca4": 220,
+    "t_d58877c207db90": 215,
+    "t_f21c42568e18f0": 215
+  }
+}

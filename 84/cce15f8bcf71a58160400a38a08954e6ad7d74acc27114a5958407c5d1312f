@@ -1,0 +1,16 @@
+skills/wechat-article-formatting/SKILL.md
+  h_c4327e3509481f 109
+skills/wechat-article-formatting/references/template-personal.md
+  h_c4327e3509481f 94-100,106-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "84cce15f8bcf71a58160400a38a08954e6ad7d74acc27114a5958407c5d1312f",
+  "prompts": {},
+  "humans": {
+    "h_c4327e3509481f": {
+      "author": "wang1212 <mrwang1212@126.com>"
+    }
+  }
+}

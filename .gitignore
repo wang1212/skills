@@ -1,3 +1,4 @@
 .tmp/
 .agents/
 skills-lock.json
+.nfs*

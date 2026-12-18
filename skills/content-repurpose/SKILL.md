@@ -29,14 +29,14 @@ metadata:
 
 1. **确认输入**：成稿原文（Markdown / 链接 / 粘贴均可），确认目标平台（默认 X + 小红书 + 贴图，用户可增减）
 2. **提炼母题**：从原文提取 1 个核心观点 + 3-5 个可独立成立的论点/素材点，先列出来给用户确认，避免拆偏
-3. **风格选型**：按内容类型为本次全部配图选一套风格，用户点名则优先；记录选型理由 → [references/style-selection.md](references/style-selection.md)
+3. **风格选型**：按内容类型为本次全部配图选一套风格，用户点名则优先；记录选型理由 → [references/style-selection.md](references/style-selection.md)。
+   **前置检查**：social-card 未安装时，先提示用户补装（`npx skills add wang1212/skills --skill social-card`），装完再继续，不内联样式
 4. **按平台改写**：逐个读取对应平台适配器，按其规则产出成品
    - X 线程 → [references/platform-x.md](references/platform-x.md)
    - 小红书笔记（含评论区策略）→ [references/platform-xiaohongshu.md](references/platform-xiaohongshu.md)
    - 公众号贴图（图卡 + 短文案）→ [references/platform-tietu.md](references/platform-tietu.md)
 5. **交付**：每个平台一个独立文件，写入工作目录 `output/<slug>/`，附发布检查清单
-6. **配图衔接**：图卡按第 3 步选定的风格，调用 social-card 生成（HTML 卡片 + 浏览器导出 PNG），不在本技能内重复造图；
-   social-card 未安装时提示用户补装（`npx skills add wang1212/skills --skill social-card`），不内联样式
+6. **配图衔接**：图卡按第 3 步选定的风格，调用 social-card 生成（HTML 卡片 + 浏览器导出 PNG），不在本技能内重复造图
 
 ## 输出结构
 

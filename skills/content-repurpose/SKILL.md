@@ -4,7 +4,8 @@ description: >-
   将一篇成稿（公众号文章、博客、长文草稿）按平台语感改写为多平台分发内容：
   X 推文线程、小红书笔记（含评论区自答策略）、公众号贴图（图卡 + 短文案），
   后续可扩展知乎、即刻等。配图风格按内容类型选型（不写死），同一篇内容风格统一，
-  图卡生产调用 social-card。不是复制粘贴，而是按每个平台的阅读习惯重写，并输出
+  图卡生产调用 social-card（依赖技能：需与 social-card 一并安装，未安装时
+  提示用户补装，不在本技能内造样式）。不是复制粘贴，而是按每个平台的阅读习惯重写，并输出
   可直接粘贴的成品与发布前检查清单。当用户提到拆推文、发小红书、发贴图、
   一鱼多吃、内容分发、多平台改写、笔记改写时使用。
   EN: Repurpose a finished article into platform-native content — an X/Twitter
@@ -34,7 +35,8 @@ metadata:
    - 小红书笔记（含评论区策略）→ [references/platform-xiaohongshu.md](references/platform-xiaohongshu.md)
    - 公众号贴图（图卡 + 短文案）→ [references/platform-tietu.md](references/platform-tietu.md)
 5. **交付**：每个平台一个独立文件，写入工作目录 `output/<slug>/`，附发布检查清单
-6. **配图衔接**：图卡按第 3 步选定的风格，调用 social-card 生成（HTML 卡片 + 浏览器导出 PNG），不在本技能内重复造图
+6. **配图衔接**：图卡按第 3 步选定的风格，调用 social-card 生成（HTML 卡片 + 浏览器导出 PNG），不在本技能内重复造图；
+   social-card 未安装时提示用户补装（`npx skills add wang1212/skills --skill social-card`），不内联样式
 
 ## 输出结构
 

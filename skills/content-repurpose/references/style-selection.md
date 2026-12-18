@@ -3,6 +3,18 @@
 配图风格**不写死**：先判断内容，再从风格库选。本文件是决策步骤，不是风格定义——
 风格包本体在 social-card 技能的 `references/styles/` 下，本技能只引用不复制。
 
+## 依赖：social-card
+
+本技能不定义任何样式，风格包全部来自 social-card。若当前环境检测不到
+social-card 技能目录（单独安装了本技能时会发生），**不要内联造样式、
+不要复制风格定义**——直接提示用户先安装 social-card：
+
+```bash
+npx skills add wang1212/skills --skill social-card
+```
+
+安装完成后重试本步骤。
+
 ## 决策顺序
 
 1. **用户点名 > 一切**：用户指定了风格就直接用，跳过下面的判断

@@ -7,9 +7,13 @@
 
 面向全栈 Builder 与 AI 原生知识工作者的 Agent Skills。
 
-Agent skills for full-stack builders & AI-native knowledge work.
-
 这是我的个人 AI Agent 技能库，用来沉淀日常写代码和做内容运营时真正高频使用的工作流。比起每次重新写提示词，我更习惯把验证过的思路封装成独立的 `SKILL.md` 模块，在多个设备与 Agent 工具间直接复用。
+
+<p align="center">
+  <img src="assets/readme/social-card.png" width="340" alt="social-card 示例：neo-brutalism 风格信息卡" />
+</p>
+
+<p align="center"><code>social-card</code> 生成的信息卡。</p>
 
 ## 安装
 
@@ -30,13 +34,13 @@ CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、Ope
 
 ## 技能列表
 
-| 技能 | 说明 |
-| --- | --- |
-| [wechat-article-formatting](skills/wechat-article-formatting/) | 生成可直接粘贴到微信编辑器的公众号文章 HTML：固定顶部品牌模块 + 底部「互动引导 + 关于作者签名」，全内联样式、夜间模式安全 |
-| [social-card](skills/social-card/) | 用 HTML 生成社交传播图卡（封面、海报、信息卡）：文字精确、数字准确、风格统一，浏览器打开预览，内嵌 SnapDOM 一键导出 PNG |
-| [public-data](skills/public-data/) | 从免费无鉴权的公开 API 抓取实时数据（HN、GitHub、npm/PyPI、arXiv、汇率、天气…）：带实测验证的端点缓存与出处契约，每个数字都带来源 URL 和抓取时间戳 |
-| [content-repurpose](skills/content-repurpose/) | 把一篇成稿按平台语感改写为多平台内容：X 推文线程 + 小红书笔记（含评论区自答策略）+ 公众号贴图（图卡 + 短文案），配图风格按内容类型选型而非写死，逐平台重写而非复制粘贴，输出可直接发布的成品与发布前检查清单 |
-| [humanizer-voice](skills/humanizer-voice/) | 中文写作「去 AI 味 + 个人声线」层：清除套话、机械句式、过度升华与聊天残留，保护事实、引用与作者结论；作为 content-repurpose、wechat-article-formatting 的声线依赖 |
+- **[wechat-article-formatting](skills/wechat-article-formatting/)** — 生成可直接粘贴到微信编辑器的公众号文章 HTML（可选依赖 humanizer-voice）
+- **[social-card](skills/social-card/)** — 用 HTML 生成社交图卡（封面、海报、信息卡），支持公众号、小红书、X、Instagram 等平台比例，一键导出 PNG
+- **[public-data](skills/public-data/)** — 从免费公开 API 抓实时数据，每个数字带出处
+- **[content-repurpose](skills/content-repurpose/)** — 一篇成稿改写为 X、小红书和公众号贴图（依赖 social-card、humanizer-voice）
+- **[humanizer-voice](skills/humanizer-voice/)** — 中文去 AI 味与个人声线层
+
+每个技能的完整流程、规则与示例见其 `SKILL.md`。
 
 ## 本地更新已安装的技能
 
@@ -46,6 +50,6 @@ CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、Ope
 npx skills update
 ```
 
-## License
+## 许可证
 
 [MIT](./LICENSE)

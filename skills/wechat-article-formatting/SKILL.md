@@ -15,7 +15,7 @@ metadata:
 
 # 微信公众号文章排版
 
-生成可直接粘贴到微信公众号后台编辑器的文章 HTML。视觉风格：极客终端绿——mono 等宽字体做元信息与编号，亮绿做小面积点缀，代码块用 GitHub Dark，不用大面积色块与渐变。动手前通读本文件；需要完整骨架、组件 HTML 片段与色板时读 [references/template-personal.md](references/template-personal.md)；结构与样式拿不准时，以 [examples/example-article.html](examples/example-article.html) 为对照基准。
+生成可直接粘贴到微信公众号后台编辑器的文章 HTML。视觉风格：极客终端绿——mono 等宽字体做元信息与编号，亮绿做小面积点缀，代码块用 GitHub Dark，不用大面积色块与渐变。动手前通读本文件；需要完整骨架、组件 HTML 片段与色板时读 [references/template-personal.md](references/template-personal.md)；结构与样式拿不准时，以 [examples/example-article.html](examples/example-article.html) 为对照基准，预览图见 [examples/preview.png](examples/preview.png)。
 
 ## 工作流
 

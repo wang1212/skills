@@ -1,19 +1,14 @@
 ---
 name: humanizer-voice
 description: >-
-  中文写作的「去 AI 味 + 个人声线」层：把成稿改得像本人写的，清除套话、机械句式、
-  工整排比、过度升华、翻译腔与聊天残留，同时保护事实、数字、引用、限定和作者结论。
-  可作为独立改写技能使用，也作为 content-repurpose、wechat-article-formatting 的
-  声线依赖被引用。当用户提到去 AI 味、humanize、改得像人话、按我的口吻改写、
-  润色中文文案、审稿去套话时使用。
-  EN: Chinese de-AI rewriting and personal voice layer — removes AI writing tells
-  (stock phrases, forced triads, inflated significance, translationese, chatbot
-  residue) while protecting facts, quotes, numbers, hedging and the author's
-  conclusions. Use standalone or as the shared voice layer referenced by
-  content-repurpose and wechat-article-formatting. Triggers: humanize, de-AI,
-  rewrite in my voice, polish Chinese copy.
-  不适用于：从零创作新文章、纯排版（用 wechat-article-formatting）、
-  图卡样式定义（用 social-card）。
+  中文写作的「去 AI 味 + 个人声线」层：把成稿改得像本人写的，清除套话、机械句式、工整排比、
+  过度升华、翻译腔与聊天残留，同时保护事实、数字、引用、限定和作者结论；
+  可独立使用，也作为 content-repurpose、wechat-article-formatting 的声线依赖被引用。
+  触发词：去 AI 味、humanize、改得像人话、按我的口吻改写、润色中文文案、审稿去套话。
+  EN: Chinese de-AI rewriting and personal voice layer — removes AI writing tells while
+  protecting facts, quotes and the author's conclusions.
+  Triggers: humanize, de-AI, rewrite in my voice, polish Chinese copy.
+  不适用于：从零创作新文章、纯排版（用 wechat-article-formatting）、图卡样式定义（用 social-card）。
 metadata:
   version: 0.1.0
 ---

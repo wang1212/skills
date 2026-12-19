@@ -1,18 +1,15 @@
 ---
 name: public-data
 description: >-
-  Fetch live data from free, no-auth public APIs and hand back a provenance-
-  backed material list (every number carries value, unit, source URL, and
-  fetch timestamp). Use whenever a task needs real live facts — trending
-  stories, repo and package stats, paper metadata, exchange rates, crypto
-  prices, holidays, weather, country indicators — for cards, posts,
-  reports, or any zero-fabrication output. Covers endpoint choice, parallel
-  fetching, rate-limit discipline, and provenance reporting. Do not use for
-  data behind logins or API keys, for scraping protected sites, or for
-  static file downloads.
-  Triggers: fetch data, public api, live data, hacker news, github stats,
-  download counts, trending, exchange rate, crypto price, holidays,
-  weather, world bank, package stats.
+  Fetch live data from free, no-auth public APIs and hand back a provenance-backed
+  material list (every number carries value, unit, source URL, and fetch timestamp).
+  Use whenever a task needs real live facts — trending stories, repo/package stats,
+  paper metadata, exchange rates, crypto prices, holidays, weather, country indicators —
+  for cards, posts, reports, or any zero-fabrication output.
+  Triggers: fetch data, public api, live data, hacker news, github stats, download counts,
+  trending, exchange rate, crypto price, holidays, weather, world bank, package stats,
+  抓取实时数据、公开数据、获取数据、取数、热点数据.
+  Not for: data behind logins or API keys, scraping protected sites, or static file downloads.
 metadata:
   version: 0.1.0
 ---

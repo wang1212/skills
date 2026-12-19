@@ -1,12 +1,13 @@
 ---
 name: wechat-article-formatting
 description: >-
-  为个人微信公众号（AI 全栈 / Vibe Coding / WeaveFox 小工具 / OPC 一人公司方向）
-  生成可直接粘贴到微信编辑器的文章 HTML：固定顶部品牌模块（报头 + TL;DR 导语框）、
-  固定底部「互动引导 + 关于作者签名」模块，正文提供章节标题、提示卡、代码块等组件；极客终端绿视觉（mono
-  元信息 + 亮绿点缀），全部样式内联、夜间模式安全。当用户提到公众号排版、公众号
-  文章、微信 HTML、发公众号、公众号草稿、WeChat MP article formatting 时使用。
+  为个人微信公众号生成可直接粘贴到微信编辑器的文章 HTML：固定品牌报头与 TL;DR 导语框、
+  固定底部互动引导与作者签名，正文含章节标题、提示卡、代码块等组件，全内联样式、夜间模式安全。
   文案口吻与去 AI 味遵循 humanizer-voice（依赖技能，未安装时提示补装，纯排版可跳过）。
+  触发词：公众号排版、公众号文章、微信 HTML、发公众号、公众号草稿。
+  EN: Generate ready-to-paste WeChat Official Account article HTML with fixed brand header,
+  TL;DR intro, inlined styles and dark-mode safety.
+  Triggers: wechat article formatting, WeChat MP HTML.
   不适用于：无排版需求的纯文字草稿、非微信平台文章、需要 API 自动发布的场景。
 metadata:
   version: 0.1.0

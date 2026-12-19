@@ -27,7 +27,7 @@ mime-skills/
 新增技能时严格遵守以下约定。SKILL.md 的通用格式（frontmatter、渐进披露）是 Agent Skills 标准的既有知识，Agent 无需额外模板；脚手架可用官方命令生成：`npx skills init <skill-name>`，再按下述约定调整。
 
 1. **目录与命名**：技能放在 `skills/<skill-name>/`，入口文件必须是 `SKILL.md`。frontmatter 的 `name` 必须与父目录名完全一致，仅允许小写字母、数字和连字符（`[a-z0-9-]`）。
-2. **description 是路由依据**：Agent 主要根据 `description` 决定是否激活技能。必须写成触发规则（做什么 + 何时使用），不要写成标题式描述；建议中英文关键词兼顾以提升召回。
+2. **description 是路由依据**：Agent 主要根据 `description` 决定是否激活技能。必须写成触发规则（做什么 + 何时用 + 触发词），不要写成标题式描述；主体语言写一段完整说明，另一语言只补触发关键词，不整段翻译；`不适用于` / `Not for` 放在主体语言段末尾。
 3. **渐进式披露**：`SKILL.md` 只保留工作流主干（何时使用、输入、步骤、验证、常见故障）；长材料移入 `references/`，静态文件放 `assets/`，脚本放 `scripts/`，由正文按需引用。
 4. **脚本路径**：脚本引用一律使用相对技能自身目录的路径（如 `bash scripts/foo.sh`）。Agent 从技能安装后的位置解析路径，不是本仓库布局。
 5. **安全红线**：SKILL.md 与脚本中不得包含密钥、token、内网地址等敏感信息。

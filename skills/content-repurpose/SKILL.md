@@ -1,24 +1,17 @@
 ---
 name: content-repurpose
 description: >-
-  将一篇成稿（公众号文章、博客、长文草稿）按平台语感改写为多平台分发内容：
-  X 推文线程、小红书笔记（含评论区自答策略）、公众号贴图（图卡 + 短文案），
-  后续可扩展知乎、即刻等。配图风格按内容气质选型（不写死、不默认 mono-geek），同一篇内容风格统一，
-  图卡生产调用 social-card（依赖技能：需与 social-card 一并安装，未安装时
-  提示用户补装，不在本技能内造样式）。文字改写遵循 humanizer-voice 的去 AI 味
-  与个人声线规则（依赖技能：需与 humanizer-voice 一并安装）。不是复制粘贴，
-  而是按每个平台的阅读习惯重写，并输出可直接粘贴的成品与发布前检查清单。当用户提到拆推文、发小红书、发贴图、
-  一鱼多吃、内容分发、多平台改写、笔记改写时使用。
-  EN: Repurpose a finished article into platform-native content — an X/Twitter
-  thread, a Xiaohongshu (RED) note with comment-section strategy, and WeChat
-  贴图 (image-card posts). Style is chosen per content type, never hardcoded;
-  card production delegates to social-card; rewriting follows humanizer-voice
-  de-AI and personal voice rules. Rewrites per-platform instead of
-  copy-paste, outputs ready-to-post drafts with a pre-publish checklist.
-  Triggers: repurpose, content distribution, thread, cross-post, multi-platform
-  rewrite, WeChat image post.
+  将一篇成稿（公众号文章、博客、长文草稿）按平台语感改写为多平台内容：
+  X 推文线程、小红书笔记（含评论区自答策略）、公众号贴图（图卡 + 短文案）。
+  配图风格按内容气质选型（不写死、不默认 mono-geek）；图卡生产调用 social-card，
+  文字改写遵循 humanizer-voice（依赖技能，未安装时提示补装）。
+  触发词：拆推文、发小红书、发贴图、一鱼多吃、内容分发、多平台改写、笔记改写。
+  EN: Repurpose a finished article into platform-native X thread, Xiaohongshu note and
+  WeChat 贴图 drafts, with per-content-type style selection and a pre-publish checklist.
+  Triggers: repurpose, content distribution, thread, cross-post, multi-platform rewrite,
+  WeChat image post.
   不适用于：从零创作新文章、公众号排版（用 wechat-article-formatting）、
-  图卡样式定义（用 social-card，本技能只做风格选型并调用其产出）。
+  图卡样式定义（用 social-card）。
 metadata:
   version: 0.1.0
 ---

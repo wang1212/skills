@@ -1,15 +1,14 @@
 ---
 name: social-card
 description: >-
-  Generate social media graphics (covers, posters, info cards, photo-text
-  cards) as pixel-precise HTML: zero typos, exact numbers, brand-consistent
-  styles — preview in any browser and export PNG with one click via SnapDOM.
-  Use this skill instead of image-generation models whenever the graphic is
-  text/number-dominant, needs brand consistency, or requires exact platform
-  ratios (WeChat article covers, OG images, X/Twitter cards, LinkedIn,
-  Instagram, Xiaohongshu, Moments, and similar).
-  Triggers: social card, cover image, info card, poster, social graphic,
-  HTML to image, og image.
+  Generate social media graphics (covers, posters, info cards, photo-text cards) as
+  pixel-precise HTML: zero typos, exact numbers, brand-consistent styles; preview in any
+  browser and export PNG with one click via SnapDOM. Use instead of image-generation
+  models when the graphic is text/number-dominant or needs exact platform ratios
+  (WeChat covers, OG images, X/Twitter cards, LinkedIn, Instagram, Xiaohongshu, Moments).
+  Triggers: social card, cover image, info card, poster, social graphic, HTML to image,
+  og image, 社交卡片、信息图卡片、封面图、海报、图文卡片、做张卡片.
+  Not for: photo-realistic imagery or freeform illustration.
 metadata:
   version: 0.1.0
 ---

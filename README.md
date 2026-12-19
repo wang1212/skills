@@ -34,6 +34,7 @@ The CLI detects your installed agents (Claude Code, Codex, Cursor, OpenCode, etc
 | [social-card](skills/social-card/) | Generate social media graphics (covers, posters, info cards) as HTML — precise text, exact numbers, brand-consistent styles — preview in any browser and export PNG with one click via embedded SnapDOM |
 | [public-data](skills/public-data/) | Fetch live data from free, no-auth public APIs (HN, GitHub, npm/PyPI, arXiv, fx, weather…) with a verified endpoint cache and a provenance contract — every number carries a source URL and fetch timestamp |
 | [content-repurpose](skills/content-repurpose/) | Repurpose a finished article into platform-native content — an X/Twitter thread, a Xiaohongshu note (with comment-section strategy), and WeChat 贴图 image-card posts — with per-content-type style selection (never hardcoded), ready-to-post drafts and a pre-publish checklist |
+| [humanizer-voice](skills/humanizer-voice/) | Chinese de-AI rewriting and personal voice layer — removes AI writing tells while protecting facts, quotes and the author's conclusions; shared voice dependency for content-repurpose and wechat-article-formatting |
 
 ## Updating Skills Locally
 

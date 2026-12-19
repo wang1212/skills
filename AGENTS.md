@@ -32,7 +32,7 @@ mime-skills/
 4. **脚本路径**：脚本引用一律使用相对技能自身目录的路径（如 `bash scripts/foo.sh`）。Agent 从技能安装后的位置解析路径，不是本仓库布局。
 5. **安全红线**：SKILL.md 与脚本中不得包含密钥、token、内网地址等敏感信息。
 6. **frontmatter 可选字段**：`license`（缺省继承仓库 MIT，可不写）、`metadata`（适合放语义化版本）、`compatibility`（仅在存在环境要求时写）。`allowed-tools` 为实验性字段，谨慎使用。
-7. **技能版本号**（`metadata.version`）：初始提交为 `0.1.0`；技能发布后（已被 `npx skills add` 安装使用），影响使用者的变更才升版——改规则/组件/固定文案升 minor，错别字等微调升 patch；**发布前的迭代打磨不升版**，变更历史由 git 记录。
+7. **技能版本号**（`metadata.version`）：所有技能统一保持 `0.1.0`，不升版——技能仍在迭代、尚未稳定，变更历史由 git 记录；稳定后再按变更类型升版（改规则/组件/固定文案升 minor，错别字等微调升 patch）。
 
 ## Local Verification
 

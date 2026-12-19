@@ -36,6 +36,7 @@ CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、Ope
 | [social-card](skills/social-card/) | 用 HTML 生成社交传播图卡（封面、海报、信息卡）：文字精确、数字准确、风格统一，浏览器打开预览，内嵌 SnapDOM 一键导出 PNG |
 | [public-data](skills/public-data/) | 从免费无鉴权的公开 API 抓取实时数据（HN、GitHub、npm/PyPI、arXiv、汇率、天气…）：带实测验证的端点缓存与出处契约，每个数字都带来源 URL 和抓取时间戳 |
 | [content-repurpose](skills/content-repurpose/) | 把一篇成稿按平台语感改写为多平台内容：X 推文线程 + 小红书笔记（含评论区自答策略）+ 公众号贴图（图卡 + 短文案），配图风格按内容类型选型而非写死，逐平台重写而非复制粘贴，输出可直接发布的成品与发布前检查清单 |
+| [humanizer-voice](skills/humanizer-voice/) | 中文写作「去 AI 味 + 个人声线」层：清除套话、机械句式、过度升华与聊天残留，保护事实、引用与作者结论；作为 content-repurpose、wechat-article-formatting 的声线依赖 |
 
 ## 本地更新已安装的技能
 

@@ -50,25 +50,22 @@ Type-as-image impact posters: Archivo Black ultra-black giant type as the protag
 - body (short body lines): `"JetBrains Mono", "Noto Sans SC", monospace` (mono-led, short lines, tightly set)
 - mono (meta/label/chip/buttons/footer): `"JetBrains Mono", "Noto Sans SC", monospace`
 
-## Type-size reference
+## Type scale
 
-- Mega giant type: 96-130 (2.35/9:16); CTA giant type: 72-96
-- Giant numbers (kblock/statband/mgrid): 64-170
-- Bold titles (in-block / in-row): 34-46; grid titles: 28-32
-- Mono body: 17-19; label/chip: 15-17
+Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
-## Layout language (one impact organization per ratio)
+- Mega type: 8–14% of card width (Archivo Black); CTA mega type: 7–10%
+- Giant numbers: 8–18%
+- Bold titles (in-block / in-row): 4–6%; grid titles: 4–5%
+- Mono body: ≥ 3.2%; label/chip: ≥ 2.6%
 
-- **2.35 mega manifesto banner**: top bar (● masthead + blue button) → mega triptych (blue / hollow / black, 1fr) → mono metaline (3 columns).
-- **16:9 opposed slabs page**: kicker chip + large title → black/blue opposed slab pair (kblock: green giant number + title + body + buttons; bblock: white title + green-check checklist + attribution, 1fr) → statband.
-- **1:1 manifesto grid page**: kicker chip + large title → manifesto grid (2×4; each cell: label + giant number + title + body + data line, 1fr) → large-quote-mark quote cards ×2.
-- **3:4 work-row list page**: kicker chip + large title → black-base work-row list (1fr, every remaining judgment listed; per row: row number + title + sub + data line + chip) → statband.
-- **9:16 closing CTA page**: kicker chip + mega doublet (hollow + blue) → kblock (1fr: green giant number + title + body + green-check checklist + button row + mono quote line) → statband → blue CTA block.
-- **1.91:1 mega manifesto** (2400×1260, **2.35 variant**): top bar (● masthead + blue button) → mega triptych (blue / hollow / black, 1fr, type +6-8%) → mono metaline (3 columns).
-- **2:1 opposed slabs** (2400×1200, **16:9 variant**): kicker chip + large title → black/blue slab pair (1fr) → statband.
-- **5:6 manifesto grid** (1440×1728, **squat**): kicker chip + large title → manifesto grid 2×2 (4 cells) → two quote cards.
-- **4:5 manifesto grid** (2160×2700, **1:1 variant**): kicker chip + large title → manifesto grid 2×4 (8 cells, taller cells) → two quote cards.
-- **2:3 work-row list** (2000×3000, **3:4 variant**): kicker chip + large title → black-base work-row list (1fr, 7 rows) → statband.
+## Composition grammar
+
+- **Type-as-image, grid-aligned only** (no tilt, no stacking): mega lines cycle blue → hollow → black; 2px full-width dividers structure the card
+- **Large solid slabs (black / blue) carry the encoded relation**: proportion = filled bar/field, comparison = opposed pair, sequence = work-row list or numbered grid cells
+- **Green giant numbers + green chips** are the data layer; blue fills blocks only, green never fills a block
+- **One dominant carrier per card** — mega-type banner, opposed slabs, manifesto grid, work-row list or CTA slab — not a mix of all
+- **Variation axes**: carrier (mega lines / slab pair / grid / work rows), focal element (mega type / giant number / quote), divider rhythm, line color order
 
 ## Density
 

@@ -21,14 +21,14 @@ Size = platform official spec × 2 (retina clarity headroom). The table below is
 
 ## Ratio families
 
-Skeletons are organized by family, not by specific ratio — a family shares its composition logic; card size only scales font sizes:
+Families only group ratios by display and crop behavior — **composition is never chosen by ratio family**: it comes from the content's relation plus the style pack's composition grammar (`references/skeletons.md`), and the readability floor is a percentage of card width, so the same type scale holds at every ratio.
 
-| Family | Members | Composition logic |
+| Family | Members | Display note |
 | --- | --- | --- |
-| Ultra-wide | 2.35:1, 2:1, 1.91:1 | Two or more horizontal information bands; few large blocks; vertical whitespace must be deliberate |
-| Landscape | 16:9 | Left-right two columns |
-| Square | 1:1 | Center-symmetric or four-quadrant; avoid four equal homogeneous quarters |
-| Portrait | 3:4, 4:5, 5:6, 9:16, 2:3 | Layered vertical reading path; avoid single-column equal-height stacking |
+| Ultra-wide | 2.35:1, 2:1, 1.91:1 | Feed / header banners; check the safe-area notes above |
+| Landscape | 16:9 | In-article / thumbnail; no crop risk |
+| Square | 1:1 | Thumbnail / fallback; keep information inside the central 80% |
+| Portrait | 3:4, 4:5, 5:6, 9:16, 2:3 | Feed cards / stories / pins; check per-ratio crop zones |
 
 ## Platform spec quick reference
 

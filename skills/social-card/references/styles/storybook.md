@@ -20,7 +20,7 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 
 - **Color-cap card** (first signature): white card, 3px ink outline + 18px radius + light solid offset shadow; upper half is a solid color cap (teal/orange/pink/purple, containing a white-ring number badge + caps label), lower half is a white zone (big number + note)
 - **Black-base white-text chip** (second signature): title keywords as black-base white-text rounded chips (`border-radius: 12px`) — picture-book book-title emphasis; **1-2 spots per card**
-- **Teal section-marker pill**: section labels (teal/orange solid pills, white caps) — one "chapter name" per ratio
+- **Teal section-marker pill**: section labels (teal/orange solid pills, white caps) — one "chapter name" per card
 - **Ring number badge**: white-base badge with 3px ink ring, Cossette digits — inside color caps; itinerary rows use solid colored round numbers
 - **Dashed dividers**: 3px dashed rgba(34,34,34,0.25) — chapter dividers inside itinerary cards
 - **Cream CTA block**: cream-base block with 3px ink outline and 24px radius, the picture-book "tonight's story" closing slot — quote / three actions + pill buttons
@@ -48,30 +48,23 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 | mono | JetBrains Mono 400/700 (caps labels, itinerary numbers, footer) |
 | In-card default chain | `"Cossette Texte", "Noto Sans SC", sans-serif`; Chinese titles explicitly declare ZCOOL KuaiLe |
 
-## Type-size reference (card level)
+## Type scale
 
-| Element | Range |
-| --- | --- |
-| Giant number | 160-240px (Cossette) |
-| Large title | 56-96px (ZCOOL KuaiLe) |
-| Block number | 72-110px |
-| Row main line | 26-32px (Noto 700) |
-| Note | 20-24px |
-| Caps label | 16-20px (JetBrains Mono) |
-| CTA line | 26-32px (ZCOOL KuaiLe) |
+Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
-## Layout language (per ratio)
+- Giant number: 12–18% of card width (Cossette)
+- Large title: 6–10% (ZCOOL KuaiLe)
+- Block number: 7–12%
+- Row main line: ≥ 3.2% (Noto 700); note: ≥ 2.6%
+- Caps label: ≥ 2.6% (JetBrains Mono); CTA line: ≥ 3.2% (ZCOOL KuaiLe)
 
-- Ultra-wide 2.35:1 (**cover banner page**): left: teal section marker + large title (black chip highlight) + lead line + three-action pill row; right: two color-cap cards stacked (teal 79% / pink -84%, white-ring numbers) → italic wave footer
-- Landscape 16:9 (**three-panel story page**): centered section marker + centered title (chip) + subline → three color-cap cards in a row (teal/pink/orange, ring number badges) → cream CTA block (tonight's story = quote + total)
-- Square 1:1 (**collection page**): centered section marker + title + subline → color-cap cards 2×2 (79 / 3.13Q / -84% / 82%, four colors) → cream CTA block
-- Portrait 3:4 (**itinerary page**): centered section marker + title → large itinerary white card (`STORY #001` head + dashed chapters + 4 colored-round-number entries) → stat strip ×4 → cream CTA
-- Portrait 9:16 (**bedtime story page**): centered section marker + title → color-cap giant-number card (teal cap hero, 1fr) → three white-card itinerary rows (colored round numbers) → cream CTA (three actions) → wave footer
-- Ultra-wide 1.91:1 (2400×1260, **cover banner · variant**): left: teal section marker + large title (black chip highlight) + lead line + pill row; right: two color-cap cards stacked (type +6-8% vs 2.35) → wave footer
-- Ultra-wide 2:1 (2400×1200, **three-panel story · variant**): centered marker + title + subline → three color-cap cards in a row → cream CTA block
-- Portrait 5:6 (1440×1728, **collection page · squat**): centered marker + title → color-cap cards 2×2 (four colors, cap zones compress) → cream CTA block
-- Portrait 4:5 (2160×2700, **itinerary page · variant**): centered marker + title → large itinerary white card (4 colored-round-number entries, 1fr) → stat strip ×4 → cream CTA
-- Portrait 2:3 (2000×3000, **bedtime story · variant**): centered marker + title → color-cap giant-number hero (1fr) → three white-card itinerary rows → cream CTA → wave footer
+## Composition grammar
+
+- **Picture-book panels**: color-cap cards (solid color cap + white zone) are the unit; a centered section marker + centered title open the card; a cream CTA block closes it
+- **The cap carries the label / number badge, the white zone carries the big number + note**; the panel that holds the encoded relation (proportion / comparison / sequence) is the largest
+- Chunky 3px outlines, 18px radius, 3px dashed dividers, black-base white-text chips (1–2 per card) — orderly, no tilts, no tape
+- Candy cap colors rotate teal / orange / pink (purple accent only), at most 3 per card
+- **Variation axes**: panel count and arrangement (row / 2×2 / stacked / one hero panel + rows), which cap color leads, focal panel size
 
 ## Density tier
 

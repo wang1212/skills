@@ -46,26 +46,23 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 - body (narrative): `"JetBrains Mono", "Noto Sans SC", monospace` (mono-led, as in the reference) + Noto 400 for Chinese narrative
 - mono (kicker/label/numbering/buttons/footer): `"JetBrains Mono", "Noto Sans SC", monospace` (400/500/700, caps + letter-spacing)
 
-## Type-size reference
+## Type scale
 
-- Giant word/number (reversed core number inside a color block): 180-280
-- Large title: 60-96 (2.35); 52-64 (1:1/3:4); 44-52 (9:16)
-- Card name / step title: 36-46
-- Mono body: 18-21; kicker/label: 16-19
-- Stat value / price tag: 44-64
+Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
-## Layout language (one editorial organization per ratio)
+- Giant word/number: 12–19% of card width (Chakra Petch)
+- Large title: 6–10%
+- Card name / step title: 5–7%
+- Mono body: ≥ 3.2%; kicker/label: ≥ 2.6%
+- Stat value / price tag: 5–8%
 
-- **2.35 cover banner**: top mono meta band (`– STUDIO – EST. 20XX –` left, masthead right) → left title cluster (black-box word + amber word two-color accent + mono sub + two solid buttons) / right burnt-orange slab (**reversed core giant number** + bottom mono strip — slab content must carry information; meaningless decorative letters are forbidden) → 4-cell stat strip.
-- **16:9 triptych selection**: kicker (`– SELECTION –` + side note `FEATURED · 03`) + large title → isomorphic triptych (three judgments, white/orange/black) → black-white quote band.
-- **1:1 steps page**: kicker (`– PROCESS –` + side note) + large title → 01-04 step cards ×4 (1fr, every remaining judgment listed) → stat strip → black-white quote band.
-- **3:4 pricing triptych**: kicker (`– PRICING –`) + large title → pricing triptych (white/orange/black, middle orange protrudes, 1fr) → FAQ ×3 (real Q&A) → mono footer.
-- **9:16 closing CTA**: kicker + large title → black CTA slab (1fr: reversed large title with amber word + mono sub + orange button + mono data row) → triptych mini-cards stacked (white/orange/black isomorphic closing) → mono footer.
-- **1.91:1 cover banner** (2400×1260, **2.35 variant**): meta band → left title cluster (black-box word + amber word + mono sub + two solid buttons) / right burnt-orange slab (reversed core giant number, +8% taller) → 4-cell stat strip.
-- **2:1 triptych selection** (2400×1200, **16:9 variant**): kicker + side note + large title → isomorphic triptych (three judgments, white/orange/black) → black-white quote band.
-- **5:6 steps page** (1440×1728, **squat**): kicker + large title → 01-04 step cards in a 2×2 grid (1fr) → stat strip.
-- **4:5 pricing triptych** (2160×2700, **3:4 variant**): kicker + large title → pricing trio (1fr, middle orange protrudes) → FAQ ×2 → mono footer.
-- **2:3 steps + stats** (2000×3000, **3:4 variant**): kicker + large title → 01-04 step cards 2×2 (1fr, taller cards) → stat strip → black-white quote band.
+## Composition grammar
+
+- **Warm cream paper**; burnt-orange slabs and black blocks are the heavy carriers; amber is the only accent color (never a full-block base)
+- **Title rhythm**: black-box reversed keyword + amber accent word (≤ 2 black-box words per title); a kicker marker with a mono side note opens the card
+- **Isomorphic triptych cards** (white / orange / black) only when the content is genuinely three parallel items; a stat strip, black quote band, step cards or a black CTA slab carry other relations
+- **The encoded relation** (proportion field, comparison pair, sequence steps) is drawn in the largest block — a burnt-orange slab or black band — and fills its interior (space-evenly / tiered spread)
+- **Variation axes**: focal element (reversed giant number slab / triptych / quote band / step cards), title position (left cluster / full-width), column structure (two-column / full-width stack), band placement
 
 ## Density
 

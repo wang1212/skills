@@ -51,31 +51,24 @@ Hand-doodle: "notebook annotations" on grid paper. The signature is **highlighti
 | mono | JetBrains Mono 400/700 (key labels, date lines, caps) |
 | In-card default chain | `"Delius Swash Caps", "Long Cang", cursive` — Latin and numbers auto-handwritten, Chinese falls to Long Cang; body explicitly declares Noto Sans SC |
 
-## Type-size reference (card level)
+## Type scale
 
-| Element | Range |
-| --- | --- |
-| Giant number | 180-260px (Delius, deep navy or blue) |
-| Large title | 72-110px (Long Cang) |
-| Block number | 80-140px |
-| Quote | 40-52px (Long Cang) |
-| Row main line | 28-34px (Noto 700) |
-| Note | 22-26px |
-| Annotation | 24-32px (Long Cang) |
-| Key caps | 16-22px (JetBrains Mono) |
+Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
-## Layout language (per ratio)
+- Giant number: 12–18% of card width (Delius)
+- Large title: 7–11% (Long Cang)
+- Block number: 8–13%
+- Quote: ≥ 4% (Long Cang)
+- Row main line: ≥ 3.2% (Noto 700); note: ≥ 2.6%
+- Annotation: ≥ 2.6% (Long Cang); key caps: ≥ 2.6% (JetBrains Mono)
 
-- Ultra-wide 2.35:1 (**note-page banner**): left column: tag pill → Long Cang large title (highlighted keyword) + handwritten annotation (arrow pointing at the title) → 3 highlighted data rows (mono key + highlighted value + note); right column: sticky note (tape + pin + giant number) overlapping a white card (slightly tilted) → bottom dark pill band (three actions + total)
-- Landscape 16:9 (**index-card wall**): header left title cluster (tag + highlighted title + handwritten arrow) → three index cards in a row (white card + tape + colored round number + big number + note, alternating slight tilts) → bottom yellow sticky strip (`#` title + three actions ☑×3 in a row + total)
-- Square 1:1 (**notebook page**): left-edge dashed binding rail (vertical caps + small handwriting) runs the full height → main column: date row → highlighted title → 3 note rows (key + big value + note, dashed dividers, 1fr splits) → large sticky note (quote + tape + pin, annotation arrow alongside) → pill action band
-- Portrait 3:4 (**review deck**): head (tag + highlighted title + handwritten annotation) → 3 review cards stacked (white card + tape + colored round number + main + sub, space-evenly, alternating tilts) → highlighted quote row → pill band
-- Portrait 9:16 (**journal page**): date row (pill right) → highlighted title + annotation → hand-drawn double-line big circle around the giant number (hero, 1fr) → 3 white-card data rows (alternating tilts) → sticky-note quote → pill three actions → handwritten footer line
-- Ultra-wide 1.91:1 (2400×1260, **note-page banner · variant**): left column: tag pill → Long Cang large title (highlighted keyword) + annotation → 3 highlighted data rows; right column: sticky note (tape + pin + giant number) overlapping a white card → bottom pill band (type +6-8% vs 2.35)
-- Ultra-wide 2:1 (2400×1200, **index-card wall · variant**): header title cluster → 3 index cards in a row (tape + colored round number + big number + note) → bottom yellow sticky strip (three actions ☑×3 + total)
-- Portrait 5:6 (1440×1728, **notebook page · squat**): binding rail → date row → highlighted title → 2 note rows (1fr splits) → sticky-note quote → pill band
-- Portrait 4:5 (2160×2700, **review deck · variant**): head (tag + highlighted title + annotation) → 3 review cards stacked (1fr, alternating tilts) → highlighted quote row → pill band
-- Portrait 2:3 (2000×3000, **journal page · variant**): date row → highlighted title + annotation → circled giant hero (1fr) → 3 white-card data rows → sticky-note quote → pill actions → handwritten footer
+## Composition grammar
+
+- **Grid-paper page**: the card is a notebook page; information lives on white cards, sticky notes, highlighted rows and pastel data blocks
+- **The anchor is a sticky note or a circled giant number**; the marker highlight marks the key word/number; hand-drawn arrows only point at real content (annotation never carries standalone data)
+- **Cards and notes may tilt** within ±2° and use asymmetric radii; title zones stay upright
+- **Variation axes**: focal element (sticky note / circled giant number / card stack), layout (single column / two-column card wall / left binding rail), annotation direction
+- Every element is an information element — no decorative doodling
 
 ## Density tier
 

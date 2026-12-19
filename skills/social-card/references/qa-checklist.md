@@ -10,7 +10,11 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] Every number is understandable **without reading the source**: thesis numbers and labeled comparisons stand alone; worked-example numbers sit inside a block that names the case — no naked case arithmetic in hero or stat slots
 - [ ] No text is clipped (check every block's edges)
 - [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
-- [ ] The bottom-most content reaches near the card's lower edge; deliberate whitespace compositions state so explicitly
+- [ ] **Readability floor**: body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12% (table in `references/skeletons.md` §2); at 375px wide the body text is still ≥ 11px; hierarchy ≤ 3 levels; body text is never light gray
+- [ ] **Fill**: outer margin ≤ 5% of card width; gaps between blocks ≤ 1.5 × body line-height; no single empty band > 8% of card area
+- [ ] **Not a landing page**: no pill button rows, rounded card grids, hero → features → CTA flow, gray captions, wide section padding
+- [ ] **Composition varies**: differs from the other cards in the workbench in at least one of focal position / primary encoding / block geometry
+- [ ] **Squint test**: at 25% scale the hero and the main number/title still read
 - [ ] Exactly one visual anchor: no two competing focal elements
 - [ ] Style signatures present: check against the chosen style pack's component language item by item; missing or watered-down signature elements (e.g. the clash palette of clash styles, the single accent of poster styles) fail the card
 - [ ] Lines with background underlays (highlight blocks, color-backed words): the line box ≥ the font's drawn area — display fonts' ascent+descent can reach 1.4em; an explicit line-height smaller than the drawn area makes the underlay overflow and press onto adjacent lines — guaranteed when the container is content-sized (auto), masked by slack when stretch-sized; verify every instance, never sample
@@ -22,7 +26,7 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] No cavities inside panels: panel height matches content volume; an empty panel is an unfinished module
 - [ ] List last lines ≥ 3 characters (orphans fail)
 - [ ] Stretched containers must be filled by content; never stretch an empty panel for placeholder
-- [ ] When content volume mismatches card area: add content layers (main line + subnote) or add signal items; never fix it with styling alone
+- [ ] When content volume mismatches card area: add content layers (main line + subnote) or add signal items; never fix it with styling alone, and never shrink type below the readability floor to fit
 
 ## Expressive register
 
@@ -33,11 +37,20 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] Layers ≤ 3 (background texture / midground / foreground accent); no infinite stacking
 - [ ] `mix-blend-mode: screen` on dark bases, `multiply` on light bases; text stays readable after blending
 
+## Automated pass (run before the visual pass)
+
+`node scripts/measure.mjs <workbench.html>` opens the page in headless Chrome and measures every `.card`. Fix every FAIL and justify every WARN before handing off; exit code is 1 when any FAIL exists (`--json` prints the raw measurements).
+
+- Checks: card content overflow, boxes narrower/shorter than their content, text outside the card, font below the 2.6% note floor, outer margin > 5% of width, largest empty band > 8% of card area, cards with no text
+- A card that deliberately uses hero-field whitespace declares `data-whitespace="hero-field"` on its `.card` element (exempts the empty-band warning only)
+- The script measures geometry only — contrast, style signatures, composition and hierarchy still need the screenshot pass below
+
 ## Screenshot discipline (agent-side verification order)
 
 - **Selftest runs once per build, and again only after structural changes** (card slots added/removed, template change, export-size change). Content fixes and in-block CSS fixes never need a selftest re-run — the export size is inline-fixed and cannot move; screenshots verify those fixes. A redundant selftest is pure wall time
 - **First QA round is one parallel batch**: selftest + full-workbench screenshot + all targeted close-ups launch together in a single command; then read all images, fix everything found in one pass, and re-shoot only the cards that changed. Four serial Chrome rounds collapse into two
 - **One full-workbench screenshot at reduced scale** (device-scale ~0.5) catches most failures (overflow, overlap, dead zones, missing renders) in a single read — this is the primary pass
+- **Phone-width check**: render the card at 375px wide (or the equivalent `device-scale` on the full-size card) and confirm the body text is still readable — the percentage floor in `skeletons.md` §2 is the measurable form of this check
 - **Close-ups only for the 2-3 densest or darkest cards** (spec sheets, dark tickets, tall closing pages) — never a per-card sweep; a full-workbench pass plus targeted close-ups is a complete QA
 - **Close-ups use the built-in `#qa=<card-id>` URL mode**: the workbench renders that one card alone, statically (other slots hidden, no pan/zoom transform) — deterministic; never build temporary QA scripts per run
 - **Persistent Chrome profile for headless runs**: pass a fixed `--user-data-dir=<qa-cache-dir>` so Google Fonts are disk-cached across runs — each headless launch otherwise re-fetches fonts over the network, and the `virtual-time-budget` wait (15-20s per run) is mostly that font fetch

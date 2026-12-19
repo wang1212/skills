@@ -46,29 +46,23 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 | mono | IBM Plex Mono 400/500/700 (caps, keys, statuses, marquee) |
 | In-card default chain | `"Space Grotesk", "Noto Sans SC", sans-serif`; body explicitly Open Sans / Noto Sans SC |
 
-## Type-size reference (card level)
+## Type scale
 
-| Element | Range |
-| --- | --- |
-| Giant number | 180-260px (Space Grotesk 700; blue on white cards / white on dark cards) |
-| Large title | 60-96px (CJK Noto 700) |
-| Block number | 56-100px (blue) |
-| Row main line | 24-30px |
-| Note | 20-24px |
-| Mono caps | 16-22px |
+Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
-## Layout language (per ratio)
+- Giant number: 12–18% of card width (Space Grotesk 700)
+- Large title: 6–10% (Noto 700)
+- Block number: 7–12% (blue)
+- Row main line: ≥ 3.2%
+- Note: ≥ 2.6%; mono caps: ≥ 2.6%
 
-- Ultra-wide 2.35:1 (**halftone banner**): mono meta two-end row → left title cluster (blue-word title + subline + blue/white button row) / right halftone-dark hero block (white giant number) → black marquee bar closing the bottom
-- Landscape 16:9 (**ticket page**): centered blue-square section marker + centered title (blue word) → dark halftone ticket card (mono head + status pill + 4 phase rows: mono key + main line + right blue value pill, 1fr splits) → stats white cards ×4 in a row
-- Square 1:1 (**spec-sheet page**): centered section marker + title → large spec card (8 two-column rows with every metric, 1px row rules, 1fr splits) → black marquee bar → three-button row (three actions)
-- Portrait 3:4 (**proofing duo page**): centered section marker + title → left white card (giant number + ☑ checklist) / right halftone-dark card (white giant number + small rows) → black marquee → stats white cards ×4 → mono footer line
-- Portrait 9:16 (**closing ticket page**): centered section marker + title → halftone-dark hero block (1fr, white giant number) → white-card stats ×3 column → dark dot-texture CTA block (three actions + blue button) → mono footer line
-- Ultra-wide 1.91:1 (2400×1260, **halftone banner · variant**): mono meta two-end row → left title cluster + subline + button row / right halftone-dark hero block (white giant number, +8% taller than 2.35) → black marquee closing the bottom
-- Ultra-wide 2:1 (2400×1200, **ticket page · wide variant**): centered section marker + title → dark halftone ticket card (mono head + status pill + 4 phase rows in 1fr) → stats white cards ×4
-- Portrait 5:6 (1440×1728, **proofing duo · squat**): centered marker + title → left white card (giant number + ☑ checklist) / right halftone-dark card (white giant number + small rows) → stats white cards ×4
-- Portrait 4:5 (2160×2700, **spec-sheet page · variant**): centered marker + title → spec card (6 two-column rows, 1fr) → black marquee → three-button row
-- Portrait 2:3 (2000×3000, **closing ticket · variant**): centered marker + title → halftone-dark hero block (1fr) → stats white cards ×3 → dark dot-texture CTA block → mono footer line
+## Composition grammar
+
+- **Print-workshop grammar**: thin 1–2px ink frames on white cards, radius 0, blue as the only accent, flat printing (no shadows / glow / gradients)
+- **Halftone dot texture** on the hero block, ticket card or CTA block — ≤ 2 spots per card; a black marquee bar closes wide and tall cards
+- **The encoded relation is drawn with print components**: proportion = filled dot/halftone field or bar, comparison = two-bar length pair or spec-table values, sequence = ticket rows with keys + value pills
+- **Centered section marker** (`▪ LABEL — SUB`) opens the card; the axis is centered or left-aligned, chosen per card
+- **Variation axes**: focal element (dark halftone ticket block / spec table / giant blue number), axis (centered / left), marquee placement, dot-texture spot
 
 ## Density tier
 

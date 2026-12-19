@@ -43,30 +43,23 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature �
 | num | Inter 900 |
 | micro | Inconsolata 400/700 caps |
 
-## Type-size reference (card level)
+## Type scale
 
-| Element | Range |
-| --- | --- |
-| Giant number | 200-320px |
-| Large title | 72-180px (300-weight base, 900 accent words; landscape covers use 160-180 so type fills the stage) |
-| Cell number | 64-110px |
-| Quote | 38-48px |
-| Row main line | 28-36px |
-| Note | 24-30px |
-| micro-caps | 16-22px |
+Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
-## Layout language (per ratio)
+- Hero number: 14–20% of card width (Inter 900)
+- Large title: 7–12% (300-weight base, 900 accent words)
+- Cell number: 6–9%
+- Row main line: ≥ 3.2%; note: ≥ 2.6%; micro-caps: ≥ 2.6%
+- Whitespace does not exempt this style: type is large enough to carry the frame
 
-- Ultra-wide 2.35:1: meta row → left **giant title** (type as composition) / hairline vertical rule separating a quote on the right → full-width four-cell stat strip → footer row
-- Landscape 16:9: meta row → left title zone / right 2×2 stat cells (hairline cross split) → footer row
-- Square 1:1 (**two-column claim**): meta → two columns — left (title + centered pull quote 54px+) / right hairline vertical rule separating a numbered-row stack (3 rows in 1fr splits) → three-column footer
-- Portrait 3:4 (**vertical rail**): left-edge vertical rail (Inconsolata caps in two segments + indigo tick + vertical hairline) runs the full height → main column: title → three numbered rows (full-width 1fr splits, strong black-heavy on key numbers) → quote row → two-cell stat (vertical hairline split) → three-column footer
-- Portrait 9:16: giant-number hero centered (Inter 900 280px+) → 1-2 number rows → footer row
-- Ultra-wide 1.91:1 (2400×1260, **2.35 variant**): meta row → giant title + right hairline-separated quote → full-width four-cell stat strip → footer row (2.35 composition, type +6-8%)
-- Ultra-wide 2:1 (2400×1200, **2.35 variant**): meta row → giant title → full-width three-cell stat strip → footer row
-- Portrait 5:6 (1440×1728, **two-column claim · squat**): meta → left title + pull quote / right hairline-separated 2 numbered rows → footer
-- Portrait 4:5 (2160×2700, **vertical rail · variant**): rail runs the full height → title → 3 numbered rows (1fr splits) → two-cell stat → footer
-- Portrait 2:3 (2000×3000, **giant-number hero · variant**): meta row → giant-number hero (Inter 900 300px+) → 2 number rows → footer row
+## Composition grammar
+
+- **No containers** — hierarchy is built by type scale, hairline rules and spacing; panels, boxes and shadows are banned
+- **The hero is a giant title or giant number** that owns most of the frame; the encoded relation (proportion bar, comparison pair, sequence path) is drawn with hairlines and type scale, not with filled blocks
+- **Hairline rules are the structure**: horizontal cell splits, vertical split columns, numbered row stacks; indigo marks 1–3 words or the key number
+- **Whitespace is allowed only as the hero field** around the giant type (bounded); empty corners and page margins are still failures
+- **Variation axes**: axis (left-aligned / centered / split two-column / vertical rail), focal element (giant title / giant number / pull quote), rule structure (horizontal cells / vertical split / row list)
 
 ## Density tier
 

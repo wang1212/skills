@@ -1,6 +1,6 @@
 # mono-geek
 
-Default style pack: monospace geek. Terminal skeuomorphism on a warm-gray paper base — highlighter-green underlays, dark terminal windows, cyan section markers, data rows. The temperament comes from "a developer's command-line documentation", not from a dark dashboard.
+Mono-geek: monospace geek. Terminal skeuomorphism on a warm-gray paper base — highlighter-green underlays, dark terminal windows, cyan section markers, data rows. The temperament comes from "a developer's command-line documentation", not from a dark dashboard.
 
 ## Palette
 
@@ -43,31 +43,23 @@ Default style pack: monospace geek. Terminal skeuomorphism on a warm-gray paper 
 | mono | JetBrains Mono 400/700 (small labels, meta, section markers) |
 | In-card default chain | `"Space Mono", "Noto Sans SC", monospace` — Latin/numbers auto-mono, Chinese falls to Noto Sans SC |
 
-## Type-size reference (card level)
+## Type scale
 
-| Element | Range |
-| --- | --- |
-| Giant number | 220-280px |
-| Large title | 54-110px |
-| In-cell number | 88-120px |
-| Data row key/value | 26-34px |
-| Note | 24-30px |
-| Mono label / section marker | 20-26px |
-| Terminal line | 18-24px |
+Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
-## Layout language (per ratio)
+- Giant number: 13–18% of card width (Space Mono 700)
+- Large title: 6–10%
+- In-cell number: 7–12%
+- Data row key/value: ≥ 3.2%
+- Note: ≥ 2.6%; mono label / section marker: ≥ 2.6%; terminal line: ≥ 3.2%
 
-- Ultra-wide 2.35:1 (**full-card terminal**): the card IS a terminal window — title bar (dots + path title) → `$ cat` command line → MOTD large title (green underlay on keywords) → 4 `✓` dashed output lines (cyan keys / white giant values) → bottom green status bar (three actions + total)
-- Landscape 16:9 (**tmux dashboard**): the card IS a tmux window — top window-name bar → left main pane (MOTD title + 2 mini output lines at bottom) / right three panes stacked (giant numbers, primary pane green) → bottom green status bar (session list + three actions)
-- Square 1:1 (**man page**): paper document — three-segment header line → NAME (definition line + green underlay) → SYNOPSIS (giant number green underlay + `#` comment line) → OPTIONS (3 dashed option rows, 1fr split) → SEE ALSO (three actions mapped to `xxx(1)` green-underlay references) → footer line
-- Portrait 3:4 (**changelog**): paper document — `# CHANGELOG` head → `## v2026` + title → 4 release entries (`+` added / `~` changed, space-evenly) → diffstat block (green/red add/del bars + two totals) → footer note
-- Portrait 9:16 (**interactive session**): the card IS a terminal — command line + ✓ summary → bordered hero pane (highlighter-green giant word + caption) → **5 groups of `$ query --metric` Q&A** (1fr space-evenly, every remaining metric listed — never just 2-3) → typed three actions + done + `$ ▊` cursor → bottom green status bar
-- Light/dark split: terminal forms (2.35 / 16:9 / 9:16) take the dark base for the whole card; document forms (1:1 / 3:4) take the paper base — the same component primitives (tbar / cmdline / ✓ dashed rows / green status bar) reuse across both bases
-- Ultra-wide 1.91:1 (2400×1260, **full-card terminal · variant**): the 2.35 full-card terminal at a taller relative height (type +6-8%) — title bar → `$ cat` cmdline → MOTD leading with the supply-chain fact (3.13Q, green underlay) → 4 `✓` output rows → green status bar
-- Ultra-wide 2:1 (2400×1200, **full-card terminal · variant**): same terminal skeleton; MOTD leads with the price story ($0.88 → $0.14, -84% green underlay)
-- Portrait 5:6 (1440×1728, **man page · squat variant**): NAME + SYNOPSIS + OPTIONS (3 dashed rows in 1fr); SEE ALSO merges into the footer line
-- Portrait 4:5 (2160×2700, **changelog · variant**): `# CHANGELOG` head → `##` + title → 3 release entries (1fr space-evenly) → diffstat block → footer note
-- Portrait 2:3 (2000×3000, **interactive session · variant**): cmdline + ✓ summary → hero pane → 4 `$ query` groups (1fr space-evenly) → typed actions + `$ ▊` cursor → status bar
+## Composition grammar
+
+- **Two surfaces**: terminal (dark base — title bar / command line / ✓ output rows / green status bar) or paper document (paper base — section headers / dashed rows / diffstat blocks); one surface per card
+- **The encoded relation is a typed object**: proportion = bar / filled block, comparison = diff before/after, sequence = numbered command steps or release entries
+- **One terminal window per card at most**; green is an underlay block (never green text on light); cyan only at section-marker level
+- **Variation axes**: surface (terminal / paper), focal element (giant number / bar / row group), arrangement (full-bleed terminal, split panes, left rail + rows, centered)
+- Do not repeat the same surface or focal element in consecutive cards of one workbench
 
 ## Density tier
 

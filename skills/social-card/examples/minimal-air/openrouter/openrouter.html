@@ -3,284 +3,101 @@
   <head>
     <meta charset="UTF-8" />
     <title>social-card · examples · minimal-air · openrouter</title>
-    <!-- Full ten-ratio example set: OpenRouter State of AI 2026 material × minimal-air style pack
-         Low-density whitespace: light-black contrast titles + micro-caps meta + hairline dividers;
-         content cut to ≤3 info groups per card -->
+    <!-- Grammar demo (not a template): 3 cards from the OpenRouter State of AI 2026 report,
+         3 relations — 3:4 proportion (79% agents) / 1:1 comparison ($0.88 → $0.14) / 16:9 sequence (three moves). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Inconsolata:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;800;900&family=Inconsolata:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;900&display=swap"
       rel="stylesheet"
     />
     <style>
       * { box-sizing: border-box; }
       html, body { margin: 0; height: 100%; overflow: hidden; background: #E9EBEE; }
 
-      .topbar {
-        position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50;
-        display: flex; align-items: center; gap: 20px;
-        padding: 0 20px;
-        background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(12, 12, 9, 0.12);
-      }
-      .brand {
-        display: flex; align-items: center; gap: 10px;
-        font: 700 14px "Inconsolata", monospace;
-        letter-spacing: 0.14em; color: #0C0C09;
-      }
-      .brand::before { content: ""; width: 10px; height: 10px; background: #0C0C09; }
+      .topbar { position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50; display: flex; align-items: center; gap: 20px; padding: 0 20px; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(12, 12, 9, 0.1); }
+      .brand { display: flex; align-items: center; gap: 10px; font: 700 14px "Inconsolata", monospace; letter-spacing: 0.12em; color: #0C0C09; }
+      .brand::before { content: ""; width: 10px; height: 10px; background: #312C85; }
       .zoomer { display: flex; align-items: center; gap: 8px; }
-      .zoomer button {
-        font: 400 14px "Inconsolata", monospace; color: #6F6C64;
-        background: transparent; border: 1px solid rgba(12, 12, 9, 0.16);
-        border-radius: 999px; padding: 4px 12px; cursor: pointer;
-      }
-      .zoomer button:hover { background: rgba(12, 12, 9, 0.05); }
-      .zoomer .zoomval { min-width: 46px; text-align: center; font: 400 12px "Inconsolata", monospace; color: #6F6C64; }
+      .zoomer button { font: 700 14px "Inconsolata", monospace; color: #57606A; background: transparent; border: 1px solid rgba(12, 12, 9, 0.18); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+      .zoomer button:hover { background: rgba(12, 12, 9, 0.06); }
+      .zoomer .zoomval { min-width: 46px; text-align: center; font: 400 12px "Inconsolata", monospace; color: #57606A; }
       .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
-      .howto { font: 400 13px "Inconsolata", monospace; letter-spacing: 0.06em; color: #6F6C64; }
-      .sig { font: 400 13px "Inconsolata", monospace; letter-spacing: 0.08em; color: #A6A49C; text-decoration: none; }
+      .howto { font: 400 13px "Inconsolata", monospace; letter-spacing: 0.06em; color: #57606A; }
+      .sig { font: 400 13px "Inconsolata", monospace; letter-spacing: 0.08em; color: #8B949E; text-decoration: none; }
       .sig:hover { color: #312C85; }
 
-      #surface {
-        position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
-        overflow: hidden; cursor: grab; user-select: none; touch-action: none;
-      }
+      #surface { position: fixed; top: 56px; left: 0; right: 0; bottom: 0; overflow: hidden; cursor: grab; user-select: none; touch-action: none; }
       #surface.dragging { cursor: grabbing; }
       #world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
-      .world-bg {
-        position: absolute; left: -3000px; top: -3000px; width: 12000px; height: 9000px;
-        background-image: radial-gradient(rgba(12, 12, 9, 0.12) 1px, transparent 1px);
-        background-size: 24px 24px;
-      }
+      .world-bg { position: absolute; left: -3000px; top: -3000px; width: 12000px; height: 12000px; background-image: radial-gradient(rgba(12, 12, 9, 0.16) 1px, transparent 1px); background-size: 24px 24px; }
 
       .card-slot { position: absolute; }
-      .slot-label {
-        display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px;
-        font: 400 14px "Inconsolata", monospace;
-        color: #0C0C09; letter-spacing: 0.08em;
-      }
-      .chip-sh {
-        font: 400 12px "Inconsolata", monospace; color: rgba(12, 12, 9, 0.55);
-        border: 1px solid rgba(12, 12, 9, 0.28); border-radius: 999px; padding: 2px 10px;
-      }
-      .status { margin-left: auto; font: 400 11px "Inconsolata", monospace; color: #A6A49C; }
-      .dl {
-        font: 400 13px "Inconsolata", monospace; letter-spacing: 0.06em; color: #F4F4F1; background: #0C0C09;
-        border: none; border-radius: 999px; padding: 7px 16px; cursor: pointer;
-      }
-      .dl:hover { opacity: 0.82; }
+      .slot-label { display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px; font: 700 14px "Inconsolata", monospace; color: #0C0C09; letter-spacing: 0.08em; }
+      .chip-sh { font: 400 12px "Inconsolata", monospace; color: #312C85; border: 1px solid rgba(49, 44, 133, 0.45); border-radius: 4px; padding: 2px 8px; }
+      .status { margin-left: auto; font: 400 11px "Inconsolata", monospace; color: #8B949E; }
+      .dl { font: 700 13px "Inconsolata", monospace; color: #F4F4F1; background: #0C0C09; border: 1px solid #0C0C09; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+      .dl:hover { background: #312C85; border-color: #312C85; }
 
-      .card {
-        position: relative; overflow: hidden; background: #F4F4F1;
-        box-shadow: 0 12px 36px rgba(12, 12, 9, 0.14);
-        font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-        color: #0C0C09;
-      }
+      .card { position: relative; overflow: hidden; background: #F4F4F1; box-shadow: 0 12px 36px rgba(12, 12, 9, 0.18); font-family: "Inter", "Noto Sans SC", sans-serif; color: #0C0C09; }
       .card, .card * { margin: 0; }
-      #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px "Inconsolata", monospace; color: #312C85; background: rgba(255,255,255,0.9); padding: 4px 10px; border-radius: 999px; }
+      #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px "Inconsolata", monospace; color: #0C0C09; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; }
 
-      /* ===== Style components ===== */
-      .meta { font: 400 20px "Inconsolata", "Noto Sans SC", monospace; letter-spacing: 0.26em; color: rgba(12, 12, 9, 0.55); }
-      .meta .cn { font: 400 19px "Noto Sans SC", sans-serif; letter-spacing: 0.42em; color: rgba(12, 12, 9, 0.5); }
-      .title { font-weight: 300; line-height: 1.34; letter-spacing: 0.01em; color: #0C0C09; }
+      /* ===== minimal-air components: giant type + hairlines + micro-caps ===== */
+      .caps { font-family: "Inconsolata", monospace; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+      .num { font-family: "Inter", sans-serif; font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; }
+      .title { font-weight: 300; line-height: 1.12; letter-spacing: -0.02em; }
       .title strong { font-weight: 900; }
-      .sub { color: #6F6C64; }
-      .cap { font: 400 18px "Inconsolata", "Noto Sans SC", monospace; letter-spacing: 0.24em; color: rgba(12, 12, 9, 0.5); }
-      .num { font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -0.02em; color: #0C0C09; }
-      .quote { font-weight: 300; line-height: 1.6; color: #0C0C09; }
-      .quote strong { font-weight: 900; }
-      .nrow { display: flex; align-items: baseline; gap: 28px; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      .nrow .yr { font: 900 42px "Inter", "Noto Sans SC", sans-serif; letter-spacing: -0.02em; min-width: 190px; }
-      .nrow .nm { font-weight: 500; font-size: 28px; color: #0C0C09; }
-      .nrow .rt { margin-left: auto; font: 400 17px "Inconsolata", monospace; letter-spacing: 0.2em; color: rgba(12, 12, 9, 0.4); }
-      .foot { border-top: 1px solid rgba(12, 12, 9, 0.16); display: flex; justify-content: space-between; align-items: center; }
-      .foot .l { font-weight: 500; color: #0C0C09; }
-      .foot .r { font: 400 18px "Inconsolata", monospace; letter-spacing: 0.2em; color: rgba(12, 12, 9, 0.45); }
+      .hair { height: 2px; background: rgba(12, 12, 9, 0.18); }
       .indigo { color: #312C85; }
-      .fcol { display: grid; gap: 10px; }
-      .fcol .fc { font: 400 17px "Inconsolata", "Noto Sans SC", monospace; letter-spacing: 0.22em; color: rgba(12, 12, 9, 0.45); }
-      .fcol .fv { font-weight: 500; font-size: 24px; color: #0C0C09; }
 
-      /* ============ 2.35:1 meta + giant title + quote + four-cell stat ============ */
-      #card-235 { display: grid; grid-template-rows: auto 1fr auto auto; }
-      #card-235 .meta { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 56px; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-235 .main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; padding: 0 56px; }
-      #card-235 .left { display: grid; gap: 30px; justify-items: start; }
-      #card-235 .title { font-size: 168px; line-height: 1.26; }
-      #card-235 .sub { font-size: 28px; line-height: 1.6; }
-      #card-235 .qz { border-left: 1px solid rgba(12, 12, 9, 0.16); padding-left: 48px; display: grid; gap: 22px; }
-      #card-235 .qz .q { font-weight: 300; font-size: 38px; line-height: 1.7; color: #0C0C09; }
-      #card-235 .qz .q strong { font-weight: 900; }
-      #card-235 .qz .qsrc { font: 400 17px "Inconsolata", "Noto Sans SC", monospace; letter-spacing: 0.2em; color: rgba(12, 12, 9, 0.45); }
-      #card-235 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-235 .stat { padding: 34px 40px 30px; display: grid; gap: 14px; }
-      #card-235 .stat + .stat { border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-235 .stat .num { font-size: 74px; }
-      #card-235 .foot { padding: 24px 56px; }
-      #card-235 .foot .l { font-size: 24px; }
+      /* ============ 3:4 · proportion (vertical rail) ============ */
+      #card-34 { display: grid; grid-template-columns: 116px 1fr; }
+      #card-34 .rail { border-right: 2px solid rgba(12, 12, 9, 0.18); display: grid; place-items: center; padding: 40px 0; }
+      #card-34 .rail span { writing-mode: vertical-rl; font: 700 40px "Inconsolata", monospace; letter-spacing: 0.24em; color: #0C0C09; }
+      #card-34 .rail span b { color: #312C85; }
+      #card-34 .main { padding: 52px 64px 52px 56px; display: grid; grid-template-rows: auto auto 1fr auto auto auto; gap: 26px; }
+      #card-34 .meta { display: flex; justify-content: space-between; font-size: 40px; }
+      #card-34 .title { font-size: 116px; }
+      #card-34 .hero { align-self: center; display: grid; gap: 10px; }
+      #card-34 .hero .num { font-size: 470px; }
+      #card-34 .hero .cap { font-size: 46px; letter-spacing: 0.16em; }
+      #card-34 .bar { height: 104px; border: 2px solid rgba(12, 12, 9, 0.18); display: grid; grid-template-columns: 79fr 21fr; }
+      #card-34 .bar .fill { background: #0C0C09; }
+      #card-34 .rows { display: flex; justify-content: space-between; font-size: 46px; font-weight: 700; white-space: nowrap; }
+      #card-34 .rows .r { text-align: right; }
+      #card-34 .foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 42px; }
 
-      /* ============ 16:9 title left + 2×2 stat right ============ */
-      #card-169 { display: grid; grid-template-rows: auto 1fr auto; }
-      #card-169 .meta { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 56px; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-169 .main { display: grid; grid-template-columns: 1.05fr 1fr; gap: 72px; padding: 0 56px; align-items: center; }
-      #card-169 .left { display: grid; gap: 30px; justify-items: start; align-content: center; }
-      #card-169 .title { font-size: 74px; }
-      #card-169 .sub { font-size: 26px; line-height: 1.6; }
-      #card-169 .grid2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
-      #card-169 .grid2 .stat { padding: 34px 40px; display: grid; align-content: center; gap: 14px; }
-      #card-169 .grid2 .stat:nth-child(even) { border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-169 .grid2 .stat:nth-child(n+3) { border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-169 .stat .num { font-size: 100px; }
-      #card-169 .foot { padding: 24px 56px; }
-      #card-169 .foot .l { font-size: 23px; }
+      /* ============ 1:1 · comparison (hairline bars) ============ */
+      #card-11 { padding: 64px 76px 60px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 30px; }
+      #card-11 .meta { display: flex; justify-content: space-between; font-size: 48px; }
+      #card-11 .title { font-size: 126px; }
+      #card-11 .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+      #card-11 .hero .num { font-size: 380px; }
+      #card-11 .hero .to { font-size: 72px; font-weight: 900; line-height: 1.05; text-align: right; }
+      #card-11 .hero .to s { display: block; font-weight: 400; font-size: 52px; color: #3F3D38; }
+      #card-11 .bars { display: grid; gap: 22px; align-content: center; }
+      #card-11 .brow { display: grid; grid-template-columns: 170px 1fr 110px; align-items: center; gap: 20px; font-size: 56px; font-weight: 700; }
+      #card-11 .brow .pct { text-align: right; font-weight: 400; font-size: 50px; color: #3F3D38; }
+      #card-11 .track { height: 92px; border: 2px solid rgba(12, 12, 9, 0.18); }
+      #card-11 .track .fill { height: 100%; }
+      #card-11 .brow.old .fill { width: 100%; background: #0C0C09; }
+      #card-11 .brow.new .fill { width: 16%; background: #312C85; }
+      #card-11 .note { font-size: 56px; line-height: 1.3; font-weight: 500; }
+      #card-11 .foot { display: flex; justify-content: space-between; font-size: 48px; }
 
-      /* ============ 1:1 title+quote left / numbered rows right ============ */
-      #card-11 { display: grid; grid-template-rows: auto 1fr auto; }
-      #card-11 .meta { padding: 26px 56px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-11 .main { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0 56px; }
-      #card-11 .lcol { display: grid; grid-template-rows: auto 1fr; padding: 48px 48px 0 0; }
-      #card-11 .tz { display: grid; gap: 24px; justify-items: start; }
-      #card-11 .title { font-size: 92px; }
-      #card-11 .sub { font-size: 26px; }
-      #card-11 .qz { display: grid; align-content: center; gap: 24px; justify-items: start; padding-bottom: 44px; }
-      #card-11 .quote { font-size: 54px; }
-      #card-11 .rcol { display: grid; grid-template-rows: 1fr 1fr 1fr; border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-11 .vrow { display: grid; gap: 10px; align-content: center; padding: 24px 0 24px 48px; }
-      #card-11 .vrow + .vrow { border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-11 .vrow .rt { font: 400 17px "Inconsolata", monospace; letter-spacing: 0.2em; color: rgba(12, 12, 9, 0.4); }
-      #card-11 .vrow .yr { font: 900 46px "Inter", "Noto Sans SC", sans-serif; letter-spacing: -0.02em; }
-      #card-11 .vrow .nm { font-weight: 500; font-size: 26px; color: #0C0C09; }
-      #card-11 .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 56px; padding: 30px 56px; }
-
-      /* ============ 3:4 title+quote left / numbered rows right ============ */
-      #card-34 { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto auto; }
-      #card-34 .rail { grid-row: 1 / -1; writing-mode: vertical-rl; display: flex; justify-content: space-between; align-items: center; border-right: 1px solid rgba(12, 12, 9, 0.16); padding: 40px 24px 40px 28px; font: 400 19px "Inconsolata", monospace; letter-spacing: 0.32em; color: rgba(12, 12, 9, 0.42); }
-      #card-34 .rail .tick { width: 12px; height: 12px; background: #312C85; }
-      #card-34 .main { padding: 52px 56px 0 52px; display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
-      #card-34 .tz { display: grid; gap: 26px; justify-items: start; padding-bottom: 44px; }
-      #card-34 .title { font-size: 106px; }
-      #card-34 .sub { font-size: 26px; }
-      #card-34 .rows { display: grid; grid-template-rows: 1fr 1fr 1fr; border-top: 1px solid rgba(12, 12, 9, 0.16); min-height: 0; }
-      #card-34 .vrow { display: grid; grid-template-columns: auto 1fr; gap: 36px; padding: 26px 0; }
-      #card-34 .vrow + .vrow { border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-34 .vrow .no { font: 300 26px "Inconsolata", monospace; color: rgba(12, 12, 9, 0.4); letter-spacing: 0.18em; padding-top: 6px; }
-      #card-34 .vrow .vb { display: grid; gap: 10px; align-content: center; }
-      #card-34 .vrow .main { font-weight: 500; font-size: 32px; color: #0C0C09; }
-      #card-34 .vrow .main strong { font-weight: 900; }
-      #card-34 .vrow .sn { font-size: 22px; color: #6F6C64; }
-      #card-34 .qz { border-top: 1px solid rgba(12, 12, 9, 0.16); padding: 30px 0 34px; display: grid; gap: 14px; justify-items: start; }
-      #card-34 .qz .q { font-weight: 300; font-size: 36px; line-height: 1.6; color: #0C0C09; }
-      #card-34 .qz .q strong { font-weight: 900; }
-      #card-34 .qz .cap { font: 400 17px "Inconsolata", monospace; letter-spacing: 0.22em; color: #6F6C64; }
-      #card-34 .stats2 { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-34 .stats2 .stat { padding: 32px 40px; display: grid; gap: 12px; }
-      #card-34 .stats2 .stat:first-child { padding-left: 52px; }
-      #card-34 .stats2 .stat + .stat { border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-34 .stats2 .num { font-size: 84px; }
-      #card-34 .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; padding: 28px 56px 28px 52px; }
-
-      /* ============ 9:16 giant-number hero + number rows ============ */
-      #card-916 { display: grid; grid-template-rows: auto 1fr auto auto; }
-      #card-916 .meta { padding: 26px 48px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-916 .meta { font-size: 17px; }
-      #card-916 .hero { padding: 0 48px; display: grid; align-content: center; gap: 30px; justify-items: center; text-align: center; }
-      #card-916 .title { font-size: 62px; }
-      #card-916 .heronum { font-size: 290px; }
-      #card-916 .hcap { font: 400 19px "Inconsolata", "Noto Sans SC", monospace; letter-spacing: 0.24em; color: rgba(12, 12, 9, 0.5); }
-      #card-916 .rows { padding: 0 48px 0; }
-      #card-916 .nrow { padding: 24px 0; border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-916 .nrow .yr { font-size: 46px; min-width: 170px; }
-      #card-916 .nrow .nm { font-size: 24px; }
-      #card-916 .foot { padding: 24px 48px; }
-      #card-916 .foot .l { font-size: 22px; }
-      #card-916 .foot .r { font-size: 16px; }
-
-      /* ============ 1.91:1 meta + giant title + quote + four-cell stat (2.35 variant, type +6-8%) ============ */
-      #card-191 { display: grid; grid-template-rows: auto 1fr auto auto; }
-      #card-191 .meta { display: flex; justify-content: space-between; align-items: baseline; padding: 30px 60px; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-191 .main { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px; align-items: center; padding: 0 60px; }
-      #card-191 .left { display: grid; gap: 34px; justify-items: start; }
-      #card-191 .title { font-size: 180px; line-height: 1.26; }
-      #card-191 .sub { font-size: 30px; line-height: 1.6; }
-      #card-191 .qz { border-left: 1px solid rgba(12, 12, 9, 0.16); padding-left: 52px; display: grid; gap: 24px; }
-      #card-191 .qz .q { font-weight: 300; font-size: 40px; line-height: 1.7; color: #0C0C09; }
-      #card-191 .qz .q strong { font-weight: 900; }
-      #card-191 .qz .qsrc { font: 400 18px "Inconsolata", monospace; letter-spacing: 0.2em; color: rgba(12, 12, 9, 0.45); }
-      #card-191 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-191 .stat { padding: 40px 44px 36px; display: grid; gap: 16px; }
-      #card-191 .stat + .stat { border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-191 .stat .num { font-size: 80px; }
-      #card-191 .foot { padding: 26px 60px; }
-      #card-191 .foot .l { font-size: 25px; }
-
-      /* ============ 2:1 meta + giant title + three-cell stat (2.35 variant) ============ */
-      #card-21 { display: grid; grid-template-rows: auto 1fr auto auto; }
-      #card-21 .meta { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 60px; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-21 .main { display: grid; align-content: center; justify-items: start; gap: 34px; padding: 0 60px; }
-      #card-21 .title { font-size: 168px; line-height: 1.24; }
-      #card-21 .sub { font-size: 30px; line-height: 1.6; }
-      #card-21 .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-21 .stat { padding: 40px 48px 36px; display: grid; gap: 16px; }
-      #card-21 .stat + .stat { border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-21 .stat .num { font-size: 80px; }
-      #card-21 .foot { padding: 26px 60px; }
-      #card-21 .foot .l { font-size: 25px; }
-
-      /* ============ 5:6 title+quote left / 2 numbered rows right (two-column claim, squat) ============ */
-      #card-56 { display: grid; grid-template-rows: auto 1fr auto; }
-      #card-56 .meta { padding: 26px 48px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-56 .main { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; padding: 0 48px; }
-      #card-56 .lcol { display: grid; grid-template-rows: auto 1fr; padding: 40px 40px 0 0; }
-      #card-56 .tz { display: grid; gap: 22px; justify-items: start; }
-      #card-56 .title { font-size: 88px; }
-      #card-56 .sub { font-size: 24px; line-height: 1.6; }
-      #card-56 .qz { display: grid; align-content: center; gap: 22px; justify-items: start; padding-bottom: 40px; }
-      #card-56 .quote { font-size: 46px; }
-      #card-56 .rcol { display: grid; grid-template-rows: 1fr 1fr; border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-56 .vrow { display: grid; gap: 10px; align-content: center; padding: 24px 0 24px 40px; }
-      #card-56 .vrow + .vrow { border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-56 .vrow .rt { font: 400 16px "Inconsolata", monospace; letter-spacing: 0.2em; color: rgba(12, 12, 9, 0.4); }
-      #card-56 .vrow .yr { font: 900 44px "Inter", "Noto Sans SC", sans-serif; letter-spacing: -0.02em; }
-      #card-56 .vrow .nm { font-weight: 500; font-size: 24px; line-height: 1.5; color: #0C0C09; }
-      #card-56 .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; padding: 28px 48px; }
-
-      /* ============ 4:5 vertical rail variant: title + 3 numbered rows + two-cell stat ============ */
-      #card-45 { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto auto; }
-      #card-45 .rail { grid-row: 1 / -1; writing-mode: vertical-rl; display: flex; justify-content: space-between; align-items: center; border-right: 1px solid rgba(12, 12, 9, 0.16); padding: 44px 26px 44px 30px; font: 400 21px "Inconsolata", monospace; letter-spacing: 0.32em; color: rgba(12, 12, 9, 0.42); }
-      #card-45 .rail .tick { width: 12px; height: 12px; background: #312C85; }
-      #card-45 .main { padding: 60px 64px 0 60px; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
-      #card-45 .tz { display: grid; gap: 28px; justify-items: start; padding-bottom: 52px; }
-      #card-45 .title { font-size: 150px; }
-      #card-45 .sub { font-size: 28px; }
-      #card-45 .rows { display: grid; grid-template-rows: 1fr 1fr 1fr; border-top: 1px solid rgba(12, 12, 9, 0.16); min-height: 0; }
-      #card-45 .vrow { display: grid; grid-template-columns: auto 1fr; gap: 44px; padding: 30px 0; align-content: center; }
-      #card-45 .vrow + .vrow { border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-45 .vrow .no { font: 300 30px "Inconsolata", monospace; color: rgba(12, 12, 9, 0.4); letter-spacing: 0.18em; padding-top: 8px; }
-      #card-45 .vrow .vb { display: grid; gap: 12px; align-content: center; }
-      #card-45 .vrow .mline { font-weight: 500; font-size: 40px; color: #0C0C09; }
-      #card-45 .vrow .mline strong { font-weight: 900; }
-      #card-45 .vrow .sn { font-size: 26px; line-height: 1.5; color: #6F6C64; }
-      #card-45 .stats2 { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-45 .stats2 .stat { padding: 40px 48px; display: grid; gap: 14px; }
-      #card-45 .stats2 .stat:first-child { padding-left: 60px; }
-      #card-45 .stats2 .stat + .stat { border-left: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-45 .stats2 .num { font-size: 100px; }
-      #card-45 .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 56px; padding: 30px 64px 30px 60px; }
-
-      /* ============ 2:3 giant-number hero variant: meta + hero + 2 number rows + footer ============ */
-      #card-23 { display: grid; grid-template-rows: auto 1fr auto auto; }
-      #card-23 .meta { padding: 30px 56px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(12, 12, 9, 0.16); }
-      #card-23 .hero { padding: 0 56px; display: grid; align-content: center; gap: 36px; justify-items: center; text-align: center; }
-      #card-23 .title { font-size: 88px; }
-      #card-23 .heronum { font-size: 420px; }
-      #card-23 .hcap { font: 400 21px "Inconsolata", monospace; letter-spacing: 0.24em; color: rgba(12, 12, 9, 0.5); }
-      #card-23 .rows { padding: 0 56px; }
-      #card-23 .nrow { padding: 30px 0; border-top: 1px solid rgba(12, 12, 9, 0.16); border-bottom: none; }
-      #card-23 .nrow .yr { font-size: 54px; min-width: 220px; }
-      #card-23 .nrow .nm { font-size: 28px; }
-      #card-23 .foot { padding: 28px 56px; }
-      #card-23 .foot .l { font-size: 24px; }
-      #card-23 .foot .r { font-size: 17px; }
+      /* ============ 16:9 · sequence (numbered rows) ============ */
+      #card-169 { padding: 48px 72px 44px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
+      #card-169 .meta { display: flex; justify-content: space-between; font-size: 52px; }
+      #card-169 .main { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+      #card-169 .title { font-size: 132px; }
+      #card-169 .rows { display: grid; grid-template-rows: repeat(3, 1fr); }
+      #card-169 .row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 20px; border-top: 2px solid rgba(12, 12, 9, 0.18); padding: 12px 0; }
+      #card-169 .row:last-child { border-bottom: 2px solid rgba(12, 12, 9, 0.18); }
+      #card-169 .row .n { font: 900 64px "Inter", sans-serif; color: #312C85; }
+      #card-169 .row .t { font-size: 58px; font-weight: 900; letter-spacing: 0.01em; }
+      #card-169 .row .d { font-size: 52px; font-weight: 400; }
+      #card-169 .foot { display: flex; justify-content: space-between; font-size: 50px; }
     </style>
   </head>
   <body>
@@ -303,311 +120,83 @@
       <div id="world">
         <div class="world-bg"></div>
 
-        <section class="card-slot" style="left: 0px; top: 0px;">
+        <!-- 3:4 · proportion -->
+        <section class="card-slot" style="left: 0; top: 0;">
           <div class="card-slot-label">
-            <span>social-card-2.35-openrouter</span>
-            <span class="chip-sh">2.35:1 · 2350×1000 · giant title + quote</span>
+            <span>social-card-3-4-openrouter-proportion</span>
+            <span class="chip-sh">3:4 · 1500×2000 · proportion</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-235" data-filename="social-card-2.35-openrouter">Download PNG (2x)</button>
+            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter-proportion">Download PNG (2x)</button>
           </div>
-          <main id="card-235" class="card" style="width:2350px;height:1000px">
-            <div class="meta"><span>— OPENROUTER · STATE OF AI 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
+          <main id="card-34" class="card" data-whitespace="hero-field" style="width:1500px;height:2000px">
+            <div class="rail"><span>OPENROUTER — STATE OF AI 2026 <b>/ PROPORTION</b></span></div>
             <div class="main">
-              <div class="left">
-                <h1 class="title">AI's main users<br />now <strong>programs</strong></h1>
-                <p class="sub">Three signals behind 3.13 quadrillion tokens — <span class="indigo">the caller is no longer human</span>.</p>
+              <div class="meta caps"><span>01 — PROPORTION</span><span>OPENROUTER · 2026</span></div>
+              <h2 class="title">AI's main users<br />are now <strong>agents</strong></h2>
+              <div class="hero">
+                <div class="num">79<span style="font-size:0.6em">%</span></div>
+                <div class="cap caps">of traffic is agents</div>
               </div>
-              <div class="qz">
-                <p class="q">Humans used to ask — now <strong>programs</strong> do.</p>
-                <p class="qsrc">— OPENROUTER · STATE OF AI 2026</p>
+              <div>
+                <div class="bar"><div class="fill"></div><div></div></div>
+                <div class="rows"><span>79% AGENTS</span><span class="r">21% HUMANS</span></div>
               </div>
-            </div>
-            <div class="stats">
-              <div class="stat"><p class="num">79%</p><p class="cap">AGENT SHARE</p></div>
-              <div class="stat"><p class="num">-84%</p><p class="cap">PRICE DROP</p></div>
-              <div class="stat"><p class="num">3.13Q</p><p class="cap">TOTAL VOLUME</p></div>
-              <div class="stat"><p class="num">82%</p><p class="cap">NEW MODELS</p></div>
-            </div>
-            <div class="foot">
-              <p class="l">Three moves — cache first · heavy input · multi-model routing</p>
-              <p class="r">OPENROUTER · 2026</p>
+              <div class="hair"></div>
+              <div class="foot"><span style="font-weight:900">3.13Q tokens / year</span><span class="caps">served in 2026</span></div>
             </div>
           </main>
         </section>
 
-        <section class="card-slot" style="left: 7510px; top: 0px;">
+        <!-- 1:1 · comparison -->
+        <section class="card-slot" style="left: 1620px; top: 0;">
           <div class="card-slot-label">
-            <span>social-card-16-9-openrouter</span>
-            <span class="chip-sh">16:9 · 1920×1080 · title left, 2×2 stats right</span>
+            <span>social-card-1-1-openrouter-comparison</span>
+            <span class="chip-sh">1:1 · 1800×1800 · comparison</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter">Download PNG (2x)</button>
+            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter-comparison">Download PNG (2x)</button>
           </div>
-          <main id="card-169" class="card" style="width:1920px;height:1080px">
-            <div class="meta"><span>— OPENROUTER · STATE OF AI 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
-            <div class="main">
-              <div class="left">
-                <h1 class="title">The OpenRouter report:<br />AI's main users<br />now <strong>programs</strong></h1>
-                <p class="sub"><span class="indigo">Three signals</span> behind 3.13 quadrillion tokens.</p>
-              </div>
-              <div class="grid2">
-                <div class="stat"><p class="num">79%</p><p class="cap">AGENT SHARE</p></div>
-                <div class="stat"><p class="num">-84%</p><p class="cap">PRICE DROP</p></div>
-                <div class="stat"><p class="num">3.13Q</p><p class="cap">TOTAL VOLUME</p></div>
-                <div class="stat"><p class="num">82%</p><p class="cap">NEW MODELS</p></div>
-              </div>
-            </div>
-            <div class="foot">
-              <p class="l">Three moves — cache first · heavy input · multi-model routing</p>
-              <p class="r">OPENROUTER · 2026</p>
-            </div>
-          </main>
-        </section>
-
-        <section class="card-slot" style="left: 1560px; top: 1400px;">
-          <div class="card-slot-label">
-            <span>social-card-1-1-openrouter</span>
-            <span class="chip-sh">1:1 · 1800×1800 · two-column claim</span>
-            <span class="status"></span>
-            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter">Download PNG (2x)</button>
-          </div>
-          <main id="card-11" class="card" style="width:1800px;height:1800px">
-            <div class="meta"><span>— OPENROUTER · STATE OF AI 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
-            <div class="main">
-              <div class="lcol">
-                <div class="tz">
-                  <h1 class="title">AI's main users<br />now <strong>programs</strong></h1>
-                  <p class="sub">Three signals behind 3.13 quadrillion tokens.</p>
-                </div>
-                <div class="qz">
-                  <p class="quote">The era of humans asking, AI answering is over,<br /><strong>the caller is now a program</strong>.</p>
-                  <p class="cap indigo">— OPENROUTER · STATE OF AI 2026</p>
-                </div>
-              </div>
-              <div class="rcol">
-                <div class="vrow"><p class="rt">AGENT SHARE</p><p class="yr">79%</p><p class="nm">Agent takeover — traffic comes from agents, not humans</p></div>
-                <div class="vrow"><p class="rt">TOTAL VOLUME</p><p class="yr">3.13Q</p><p class="nm">Full-year token volume — the AI supply chain's first bill</p></div>
-                <div class="vrow"><p class="rt">PRICE DROP</p><p class="yr">-84%</p><p class="nm">Token price $0.88 → $0.14 — halved twice in a year</p></div>
-              </div>
-            </div>
-            <div class="foot">
-              <div class="fcol"><p class="fc">01 — CACHE FIRST</p><p class="fv">Cache first</p></div>
-              <div class="fcol"><p class="fc">02 — HEAVY INPUT</p><p class="fv">Heavy input</p></div>
-              <div class="fcol"><p class="fc">03 — MULTI-ROUTE</p><p class="fv">Multi-model routing</p></div>
-            </div>
-          </main>
-        </section>
-
-        <section class="card-slot" style="left: 3480px; top: 1400px;">
-          <div class="card-slot-label">
-            <span>social-card-3-4-openrouter</span>
-            <span class="chip-sh">3:4 · 1500×2000 · vertical rail</span>
-            <span class="status"></span>
-            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter">Download PNG (2x)</button>
-          </div>
-          <main id="card-34" class="card" style="width:1500px;height:2000px">
-            <div class="rail"><span>OPENROUTER · STATE OF AI 2026</span><span class="tick"></span><span>ANNUAL REPORT, DECODED</span></div>
-            <div class="main">
-              <div class="tz">
-                <h1 class="title">AI's main users<br />now <strong>programs</strong></h1>
-                <p class="sub">Three signals — and <span class="indigo">three moves</span> for power users.</p>
-              </div>
-              <div class="rows">
-                <div class="vrow"><p class="no">01</p><div class="vb"><p class="main">Agents take over the calls — <strong>the caller is a program</strong></p><p class="sn">The ask-and-answer era is over; workflows get redesigned to be called by programs</p></div></div>
-                <div class="vrow"><p class="no">02</p><div class="vb"><p class="main">Cheap enough to experiment — <strong>$0.88 → $0.14</strong></p><p class="sn">Trial cost is no longer a barrier — validate on a premium model, then scale on a cheap one</p></div></div>
-                <div class="vrow"><p class="no">03</p><div class="vb"><p class="main">Cache above all — routing optimization saves <strong>33pts</strong></p><p class="sn">Outsaves model-switching (28pts) — prompt caching is the first lever</p></div></div>
-              </div>
-              <div class="qz">
-                <p class="q"><strong>The moat is the routing layer</strong> — multi-model, caching, input structure.</p>
-                <p class="cap">— OPENROUTER · STATE OF AI 2026</p>
-              </div>
-            </div>
-            <div class="stats2">
-              <div class="stat"><p class="num">79%</p><p class="cap">AGENT SHARE</p></div>
-              <div class="stat"><p class="num">-84%</p><p class="cap">PRICE DROP</p></div>
-            </div>
-            <div class="foot">
-              <div class="fcol"><p class="fc">01 — CACHE FIRST</p><p class="fv">Cache first</p></div>
-              <div class="fcol"><p class="fc">02 — HEAVY INPUT</p><p class="fv">Heavy input</p></div>
-              <div class="fcol"><p class="fc">03 — MULTI-ROUTE</p><p class="fv">Multi-model routing</p></div>
-            </div>
-          </main>
-        </section>
-
-        <section class="card-slot" style="left: 5100px; top: 1400px;">
-          <div class="card-slot-label">
-            <span>social-card-9-16-openrouter</span>
-            <span class="chip-sh">9:16 · 1080×1920 · giant-number hero</span>
-            <span class="status"></span>
-            <button class="dl" data-target="card-916" data-filename="social-card-9-16-openrouter">Download PNG (2x)</button>
-          </div>
-          <main id="card-916" class="card" style="width:1080px;height:1920px">
-            <div class="meta"><span>— OPENROUTER · 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
+          <main id="card-11" class="card" data-whitespace="hero-field" style="width:1800px;height:1800px">
+            <div class="meta caps"><span>02 — COMPARISON</span><span>OPENROUTER · 2026</span></div>
+            <h2 class="title">Token price <strong>collapsed</strong></h2>
             <div class="hero">
-              <h1 class="title">The OpenRouter report:<br />AI's main users<br />now <strong>programs</strong></h1>
-              <p class="heronum">79%</p>
-              <p class="hcap indigo">AGENT SHARE — traffic now comes from agents, not humans</p>
+              <div class="num">-84<span style="font-size:0.6em">%</span></div>
+              <div class="to"><s>$0.88</s>$0.14</div>
             </div>
-            <div class="rows">
-              <div class="nrow"><span class="yr">-84%</span><span class="nm">Token price halved twice: $0.88 → $0.14</span><span class="rt">PRICE DROP</span></div>
-              <div class="nrow"><span class="yr">82%</span><span class="nm">Usage on models under 3 months old</span><span class="rt">NEW MODELS</span></div>
+            <div class="bars">
+              <div class="brow old"><span>$0.88</span><div class="track"><div class="fill"></div></div><span class="pct">2025</span></div>
+              <div class="brow new"><span>$0.14</span><div class="track"><div class="fill"></div></div><span class="pct">2026</span></div>
             </div>
-            <div class="foot">
-              <p class="l">Three moves: cache first · heavy input · multi-model routing</p>
-              <p class="r">OPENROUTER · 2026</p>
-            </div>
+            <div class="note">Avg price per million tokens — halved twice in a year.</div>
+            <div class="hair"></div>
+            <div class="foot"><span class="caps">Price collapse</span><span style="font-weight:900">-84%</span></div>
           </main>
         </section>
 
-        <section class="card-slot" style="left: 2470px; top: 0px;">
+        <!-- 16:9 · sequence -->
+        <section class="card-slot" style="left: 0; top: 2160px;">
           <div class="card-slot-label">
-            <span>social-card-1-91-openrouter</span>
-            <span class="chip-sh">1.91:1 · 2400×1260 · giant title + quote</span>
+            <span>social-card-16-9-openrouter-sequence</span>
+            <span class="chip-sh">16:9 · 1920×1080 · sequence</span>
             <span class="status"></span>
-            <button class="dl" data-target="card-191" data-filename="social-card-1-91-openrouter">Download PNG (2x)</button>
+            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter-sequence">Download PNG (2x)</button>
           </div>
-          <main id="card-191" class="card" style="width:2400px;height:1260px">
-            <div class="meta"><span>— OPENROUTER · STATE OF AI 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
+          <main id="card-169" class="card" data-whitespace="hero-field" style="width:1920px;height:1080px">
+            <div class="meta caps"><span>03 — SEQUENCE</span><span>OPENROUTER · 2026</span></div>
             <div class="main">
-              <div class="left">
-                <h1 class="title">AI's main users<br />now <strong>programs</strong></h1>
-                <p class="sub">Three signals behind 3.13 quadrillion tokens — <span class="indigo">the caller is no longer human</span>.</p>
-              </div>
-              <div class="qz">
-                <p class="q">Humans used to ask — now <strong>programs</strong> do.</p>
-                <p class="qsrc">— OPENROUTER · STATE OF AI 2026</p>
-              </div>
-            </div>
-            <div class="stats">
-              <div class="stat"><p class="num">79%</p><p class="cap">AGENT SHARE</p></div>
-              <div class="stat"><p class="num">-84%</p><p class="cap">PRICE DROP</p></div>
-              <div class="stat"><p class="num">3.13Q</p><p class="cap">TOTAL VOLUME</p></div>
-              <div class="stat"><p class="num">82%</p><p class="cap">NEW MODELS</p></div>
-            </div>
-            <div class="foot">
-              <p class="l">Three moves — cache first · heavy input · multi-model routing</p>
-              <p class="r">OPENROUTER · 2026</p>
-            </div>
-          </main>
-        </section>
-
-        <section class="card-slot" style="left: 4990px; top: 0px;">
-          <div class="card-slot-label">
-            <span>social-card-2-1-openrouter</span>
-            <span class="chip-sh">2:1 · 2400×1200 · giant title + stats</span>
-            <span class="status"></span>
-            <button class="dl" data-target="card-21" data-filename="social-card-2-1-openrouter">Download PNG (2x)</button>
-          </div>
-          <main id="card-21" class="card" style="width:2400px;height:1200px">
-            <div class="meta"><span>— OPENROUTER · STATE OF AI 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
-            <div class="main">
-              <h1 class="title">82% of tokens<br />run on models<br /><strong>under three months old</strong></h1>
-              <p class="sub">The 2026 snapshot — <span class="indigo">speed beats stability</span>.</p>
-            </div>
-            <div class="stats">
-              <div class="stat"><p class="num">44</p><p class="cap">MODELS PER QUARTER</p></div>
-              <div class="stat"><p class="num">9 → 22%</p><p class="cap">ZDR ADOPTION</p></div>
-              <div class="stat"><p class="num">3.13Q</p><p class="cap">ANNUAL VOLUME</p></div>
-            </div>
-            <div class="foot">
-              <p class="l">Three moves — cache first · heavy input · multi-model routing</p>
-              <p class="r">OPENROUTER · 2026</p>
-            </div>
-          </main>
-        </section>
-
-        <section class="card-slot" style="left: 0px; top: 1400px;">
-          <div class="card-slot-label">
-            <span>social-card-5-6-openrouter</span>
-            <span class="chip-sh">5:6 · 1440×1728 · two-column claim</span>
-            <span class="status"></span>
-            <button class="dl" data-target="card-56" data-filename="social-card-5-6-openrouter">Download PNG (2x)</button>
-          </div>
-          <main id="card-56" class="card" style="width:1440px;height:1728px">
-            <div class="meta"><span>— OPENROUTER · STATE OF AI 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
-            <div class="main">
-              <div class="lcol">
-                <div class="tz">
-                  <h1 class="title">AI's main users<br />now <strong>programs</strong></h1>
-                  <p class="sub">Three signals behind 3.13 quadrillion tokens.</p>
-                </div>
-                <div class="qz">
-                  <p class="quote">The era of humans asking, AI answering is over,<br /><strong>the caller is now a program</strong>.</p>
-                  <p class="cap indigo">— OPENROUTER · STATE OF AI 2026</p>
-                </div>
-              </div>
-              <div class="rcol">
-                <div class="vrow"><p class="rt">AGENT SHARE</p><p class="yr">79%</p><p class="nm">Traffic now comes from agents, not humans</p></div>
-                <div class="vrow"><p class="rt">PRICE DROP</p><p class="yr">-84%</p><p class="nm">Token price $0.88 → $0.14 — halved twice in a year</p></div>
-              </div>
-            </div>
-            <div class="foot">
-              <div class="fcol"><p class="fc">01 — CACHE FIRST</p><p class="fv">Cache first</p></div>
-              <div class="fcol"><p class="fc">02 — HEAVY INPUT</p><p class="fv">Heavy input</p></div>
-              <div class="fcol"><p class="fc">03 — MULTI-ROUTE</p><p class="fv">Multi-model routing</p></div>
-            </div>
-          </main>
-        </section>
-
-        <section class="card-slot" style="left: 6300px; top: 1400px;">
-          <div class="card-slot-label">
-            <span>social-card-4-5-openrouter</span>
-            <span class="chip-sh">4:5 · 2160×2700 · vertical rail</span>
-            <span class="status"></span>
-            <button class="dl" data-target="card-45" data-filename="social-card-4-5-openrouter">Download PNG (2x)</button>
-          </div>
-          <main id="card-45" class="card" style="width:2160px;height:2700px">
-            <div class="rail"><span>OPENROUTER · STATE OF AI 2026</span><span class="tick"></span><span>ANNUAL REPORT, DECODED</span></div>
-            <div class="main">
-              <div class="tz">
-                <h1 class="title">AI's main users<br />now <strong>programs</strong></h1>
-                <p class="sub">Three signals — and <span class="indigo">three moves</span> for power users.</p>
-              </div>
+              <h2 class="title">Three<br /><strong>moves</strong></h2>
               <div class="rows">
-                <div class="vrow"><p class="no">01</p><div class="vb"><p class="mline">Agents take over the calls — <strong>the caller is a program</strong></p><p class="sn">The ask-and-answer era is over; workflows get redesigned to be called by programs</p></div></div>
-                <div class="vrow"><p class="no">02</p><div class="vb"><p class="mline">Cheap enough to experiment — <strong>$0.88 → $0.14</strong></p><p class="sn">Trial cost is no longer a barrier — validate on a premium model, then scale on a cheap one</p></div></div>
-                <div class="vrow"><p class="no">03</p><div class="vb"><p class="mline">Cache above all — routing optimization saves <strong>33pts</strong></p><p class="sn">Outsaves model-switching (28pts) — prompt caching is the first lever</p></div></div>
+                <div class="row"><span class="n">01</span><div><div class="t">CACHE-FIRST</div><div class="d">save 33 pts per call</div></div></div>
+                <div class="row"><span class="n">02</span><div><div class="t">INPUT-HEAVY</div><div class="d">spend on the input side</div></div></div>
+                <div class="row"><span class="n">03</span><div><div class="t">MULTI-MODEL ROUTING</div><div class="d">44 models tried per quarter</div></div></div>
               </div>
             </div>
-            <div class="stats2">
-              <div class="stat"><p class="num">79%</p><p class="cap">AGENT SHARE</p></div>
-              <div class="stat"><p class="num">-84%</p><p class="cap">PRICE DROP</p></div>
-            </div>
-            <div class="foot">
-              <div class="fcol"><p class="fc">01 — CACHE FIRST</p><p class="fv">Cache first</p></div>
-              <div class="fcol"><p class="fc">02 — HEAVY INPUT</p><p class="fv">Heavy input</p></div>
-              <div class="fcol"><p class="fc">03 — MULTI-ROUTE</p><p class="fv">Multi-model routing</p></div>
-            </div>
+            <div class="foot"><span class="caps">22% ZDR share · routing is the moat</span><span class="indigo" style="font-weight:900">In order.</span></div>
           </main>
         </section>
-
-        <section class="card-slot" style="left: 8580px; top: 1400px;">
-          <div class="card-slot-label">
-            <span>social-card-2-3-openrouter</span>
-            <span class="chip-sh">2:3 · 2000×3000 · giant-number hero</span>
-            <span class="status"></span>
-            <button class="dl" data-target="card-23" data-filename="social-card-2-3-openrouter">Download PNG (2x)</button>
-          </div>
-          <main id="card-23" class="card" style="width:2000px;height:3000px">
-            <div class="meta"><span>— OPENROUTER · 2026</span><span class="cn">ANNUAL REPORT, DECODED</span></div>
-            <div class="hero">
-              <h1 class="title">The OpenRouter report:<br />AI's main users<br />now <strong>programs</strong></h1>
-              <p class="heronum">79%</p>
-              <p class="hcap indigo">AGENT SHARE — TRAFFIC NOW COMES FROM AGENTS, NOT HUMANS</p>
-            </div>
-            <div class="rows">
-              <div class="nrow"><span class="yr">-84%</span><span class="nm">Token price halved twice: $0.88 → $0.14</span><span class="rt">PRICE DROP</span></div>
-              <div class="nrow"><span class="yr">33pts</span><span class="nm">Prompt caching outsaves model-switching (28pts)</span><span class="rt">CACHE GAIN</span></div>
-            </div>
-            <div class="foot">
-              <p class="l">Three moves: cache first · heavy input · multi-model routing</p>
-              <p class="r">OPENROUTER · 2026</p>
-            </div>
-          </main>
-        </section>
-
       </div>
     </div>
-    <div id="test-status"></div>
+
+    <span id="test-status"></span>
 
     <script>
       (function () {
@@ -615,6 +204,18 @@
         var world = document.getElementById('world');
         var zoomVal = document.getElementById('zoomVal');
         var tx = 0, ty = 0, z = 1;
+
+        var qaId = (location.hash.match(/^#qa=([A-Za-z0-9_-]+)$/) || [])[1];
+        if (qaId) {
+          var qaTarget = document.getElementById(qaId);
+          var qaSlot = qaTarget && qaTarget.closest('.card-slot');
+          if (qaSlot) {
+            document.querySelectorAll('.card-slot').forEach(function (s) { if (s !== qaSlot) s.style.display = 'none'; });
+            qaSlot.style.left = '0px';
+            qaSlot.style.top = '0px';
+          }
+          return;
+        }
 
         function apply() {
           world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
@@ -668,15 +269,9 @@
           }
         }, { passive: false });
 
-        document.getElementById('zoomOut').addEventListener('click', function () {
-          zoomAt(1 / 1.25, surface.clientWidth / 2, surface.clientHeight / 2);
-        });
-        document.getElementById('zoomIn').addEventListener('click', function () {
-          zoomAt(1.25, surface.clientWidth / 2, surface.clientHeight / 2);
-        });
-        document.getElementById('zoom100').addEventListener('click', function () {
-          zoomAt(1 / z, surface.clientWidth / 2, surface.clientHeight / 2);
-        });
+        document.getElementById('zoomOut').addEventListener('click', function () { zoomAt(1 / 1.25, surface.clientWidth / 2, surface.clientHeight / 2); });
+        document.getElementById('zoomIn').addEventListener('click', function () { zoomAt(1.25, surface.clientWidth / 2, surface.clientHeight / 2); });
+        document.getElementById('zoom100').addEventListener('click', function () { zoomAt(1 / z, surface.clientWidth / 2, surface.clientHeight / 2); });
         document.getElementById('zoomFit').addEventListener('click', fitAll);
         window.addEventListener('resize', fitAll);
         window.addEventListener('load', fitAll);
@@ -697,7 +292,6 @@
         });
       });
     </script>
-    <!-- snapdom is referenced relative to the skill's assets/: examples/<style>/<content>/ → ../../assets/; directory layout unchanged after install, ships with the skill -->
     <script src="../../../assets/snapdom.js"></script>
     <script>
       if (location.hash === '#selftest') {
@@ -705,7 +299,7 @@
           var status = document.getElementById('test-status');
           try {
             await new Promise(function (r) { setTimeout(r, 1800); });
-            var ids = ['card-235', 'card-191', 'card-21', 'card-169', 'card-11', 'card-56', 'card-45', 'card-34', 'card-916', 'card-23'];
+            var ids = ['card-34', 'card-11', 'card-169'];
             var parts = ['SELFTEST_OK'];
             for (var i = 0; i < ids.length; i++) {
               var r = await snapdom(document.getElementById(ids[i]), { scale: 1, embedFonts: false });

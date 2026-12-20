@@ -15,6 +15,12 @@
 
 <p align="center"><code>social-card</code> 生成的信息卡。</p>
 
+<p align="center">
+  <img src="assets/readme/motion-video.gif" width="640" alt="motion-video 示例：UI 操作演示动画" />
+</p>
+
+<p align="center"><code>motion-video</code> 生成的 UI 操作演示视频（预览 GIF）。</p>
+
 ## 安装
 
 使用 [skills CLI](https://github.com/vercel-labs/skills) 安装本仓库中的任意技能：

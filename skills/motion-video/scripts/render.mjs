@@ -14,10 +14,10 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name, fallback = null) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
-const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--samples', '--audio', '--crf', '--ffmpeg', '--chrome', '--width', '--height'].includes(args[i - 1]));
+const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--samples', '--audio', '--crf', '--ffmpeg', '--chrome', '--width', '--height', '--at', '--at-dir'].includes(args[i - 1]));
 
 if (!targetArg || flag('--help') || flag('-h')) {
-  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--poster poster.png] [--poster-at 4] [--samples dir] [--audio track.mp3] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
+  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--poster poster.png] [--poster-at 4] [--samples dir] [--at 2.6,7.5] [--at-dir dir] [--audio track.mp3] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
   process.exit(targetArg ? 0 : 2);
 }
 
@@ -30,6 +30,8 @@ if (!existsSync(target)) {
 const outArg = opt('-o', opt('--out', target.replace(/\.html?$/i, '.mp4')));
 const posterArg = opt('--poster');
 const samplesArg = opt('--samples');
+const atArg = opt('--at');
+const atDirArg = opt('--at-dir');
 const audioArg = opt('--audio');
 const checkMode = flag('--check');
 const pngMode = flag('--png');
@@ -163,6 +165,9 @@ async function main() {
 
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: 'window.__MOTION_RENDER__ = true;',
+    });
     const loaded = new Promise((res) => cdp.on('Page.loadEventFired', res));
     await cdp.send('Page.navigate', { url: pathToFileURL(target).href });
     await Promise.race([loaded, sleep(15000)]);
@@ -245,7 +250,7 @@ async function main() {
         })(${Number(seconds)})`,
         awaitPromise: true,
       });
-      if (ex) throw new Error(ex.text || 'seek failed');
+      if (ex) throw new Error((ex.exception && ex.exception.description) || ex.text || 'seek failed');
       const shot = await cdp.send('Page.captureScreenshot', {
         format,
         ...(format === 'jpeg' ? { quality: 92 } : {}),
@@ -253,6 +258,27 @@ async function main() {
         clip,
       });
       return Buffer.from(shot.data, 'base64');
+    }
+
+    if (checkMode && meta.hasSeek) {
+      const scan = await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const errs = [];
+          const end = ${duration} - 0.001;
+          for (let t = 0; t <= end + 0.25; t += 0.25) {
+            try { window.seek(Math.min(t, end)); } catch (e) { errs.push({ t: Number(t.toFixed(2)), msg: String((e && e.message) || e) }); if (errs.length >= 5) break; }
+          }
+          return errs;
+        })()`,
+        returnByValue: true,
+      });
+      const errs = (scan.result && scan.result.value) || [];
+      if (errs.length) {
+        for (const e of errs) console.error('  FAIL  seek(' + e.t + 's): ' + e.msg);
+        process.exitCode = 1;
+        cdp.close();
+        return;
+      }
     }
 
     if (samplesArg) {
@@ -271,6 +297,27 @@ async function main() {
       mkdirSync(dirname(resolve(posterArg)), { recursive: true });
       writeFileSync(resolve(posterArg), buf);
       console.log('render: poster written to ' + resolve(posterArg));
+    }
+
+    if (atArg) {
+      const times = atArg.split(',').map((v) => Number(v.trim())).filter((v) => Number.isFinite(v) && v >= 0);
+      if (!times.length) {
+        console.error('render: --at needs comma-separated seconds, e.g. --at 1.5,4,8.');
+        process.exit(2);
+      }
+      let atDir = atDirArg ? resolve(atDirArg) : null;
+      if (!atDir && !checkMode) atDir = resolve(dirname(resolve(outArg)), 'frames');
+      if (!atDir) {
+        console.error('render: --at in --check mode needs --at-dir <dir>.');
+        process.exit(2);
+      }
+      mkdirSync(atDir, { recursive: true });
+      for (const t of times) {
+        const sec = Math.min(t, duration - 1 / fps);
+        const buf = await captureAt(sec, 'png');
+        writeFileSync(join(atDir, 't' + sec.toFixed(2) + '.png'), buf);
+      }
+      console.log('render: ' + times.length + ' frame(s) written to ' + atDir);
     }
 
     if (checkMode) {

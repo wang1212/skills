@@ -39,7 +39,7 @@
 - 默认 H.264 High / yuv420p(tv) / 恒定 30fps / CRF 18 / MP4 + faststart；有音轨时 AAC 192k、48kHz、立体声。
 - 平台发布：直接上传上述母版 MP4；不要交 H.265/HEVC 或 ProRes/MOV，平台会二次转码，兼容性反而差。
 - 剪映等剪辑工具：同一份 H.264 MP4 可直接导入，无需转码；需要后期配音/配乐时可不带音轨，或带一条参考音轨。
-- 透明叠加层：需要 ProRes 4444 MOV（带 alpha）；当前 `render.mjs` 只输出不带透明通道的 yuv420p，透明素材需另行用 ffmpeg/HyperFrames 处理。
+- 透明叠加层：需要 ProRes 4444 MOV（带 alpha）；当前 `render.mjs` 只输出不带透明通道的 yuv420p，透明素材需另行用 ffmpeg 等工具处理。
 - 默认静音 + 画面内烧录字幕/关键文字，平台自动播放时无声也能看懂。
 - 交付文件：`output/<slug>/<slug>.html`（源码）+ `<slug>.mp4`（成片）+ `<slug>-poster.png`（封面帧，可选）。
 - 封面帧取第一帧或标题稳定后的那一帧，用 `--poster` 导出（默认第 0 帧，`--poster-at 4` 可指定秒数）。

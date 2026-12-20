@@ -37,7 +37,7 @@ CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、Ope
 - **[wechat-article-formatting](skills/wechat-article-formatting/)** — 生成可直接粘贴到微信编辑器的公众号文章 HTML（可选依赖 humanizer-voice）
 - **[social-card](skills/social-card/)** — 用 HTML 生成社交图卡（封面、海报、信息卡），支持公众号、小红书、X、Instagram 等平台比例，一键导出 PNG
 - **[public-data](skills/public-data/)** — 从免费公开 API 抓实时数据，每个数字带出处
-- **[content-repurpose](skills/content-repurpose/)** — 一篇成稿改写为 X、小红书和公众号贴图（依赖 social-card、humanizer-voice）
+- **[content-repurpose](skills/content-repurpose/)** — 一篇成稿改写为 X、小红书、公众号贴图和即刻动态（依赖 social-card、humanizer-voice）
 - **[humanizer-voice](skills/humanizer-voice/)** — 中文去 AI 味与个人声线层
 
 每个技能的完整流程、规则与示例见其 `SKILL.md`。

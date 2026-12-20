@@ -37,7 +37,7 @@ The CLI detects your installed agents (Claude Code, Codex, Cursor, OpenCode, etc
 - **[wechat-article-formatting](skills/wechat-article-formatting/)** — WeChat article HTML, ready to paste into the MP editor (optional dependency: humanizer-voice)
 - **[social-card](skills/social-card/)** — Social graphics as HTML (covers, posters, info cards) for WeChat, Xiaohongshu, X, Instagram and more ratios; export PNG in one click
 - **[public-data](skills/public-data/)** — Live data from free public APIs, every number with a source
-- **[content-repurpose](skills/content-repurpose/)** — Turn one article into X, Xiaohongshu and WeChat 贴图 posts (requires social-card, humanizer-voice)
+- **[content-repurpose](skills/content-repurpose/)** — Turn one article into X, Xiaohongshu, WeChat 贴图 and Jike posts (requires social-card, humanizer-voice)
 - **[humanizer-voice](skills/humanizer-voice/)** — Chinese de-AI rewriting and personal voice layer
 
 Full workflows, rules and examples live in each skill's `SKILL.md`.

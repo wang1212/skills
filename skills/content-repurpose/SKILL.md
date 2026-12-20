@@ -2,14 +2,15 @@
 name: content-repurpose
 description: >-
   将一篇成稿（公众号文章、博客、长文草稿）按平台语感改写为多平台内容：
-  X 推文线程、小红书笔记（含评论区自答策略）、公众号贴图（图卡 + 短文案）。
+  X 推文线程、小红书笔记（含评论区自答策略）、公众号贴图（图卡 + 短文案）、即刻动态。
   配图风格按内容气质选型（不写死、不默认 mono-geek）；图卡生产调用 social-card，
   文字改写遵循 humanizer-voice（依赖技能，未安装时提示补装）。
-  触发词：拆推文、发小红书、发贴图、一鱼多吃、内容分发、多平台改写、笔记改写。
-  EN: Repurpose a finished article into platform-native X thread, Xiaohongshu note and
-  WeChat 贴图 drafts, with per-content-type style selection and a pre-publish checklist.
+  触发词：拆推文、发小红书、发贴图、发即刻、一鱼多吃、内容分发、多平台改写、笔记改写。
+  EN: Repurpose a finished article into platform-native X thread, Xiaohongshu note,
+  WeChat 贴图 and Jike post drafts, with per-content-type style selection and a
+  pre-publish checklist.
   Triggers: repurpose, content distribution, thread, cross-post, multi-platform rewrite,
-  WeChat image post.
+  WeChat image post, Jike post.
   不适用于：从零创作新文章、公众号排版（用 wechat-article-formatting）、
   图卡样式定义（用 social-card）。
 metadata:
@@ -22,7 +23,7 @@ metadata:
 
 ## 工作流
 
-1. **确认输入**：成稿原文（Markdown / 链接 / 粘贴均可），确认目标平台（默认 X + 小红书 + 贴图，用户可增减）
+1. **确认输入**：成稿原文（Markdown / 链接 / 粘贴均可），确认目标平台（默认 X + 小红书 + 贴图，用户可增减即刻等）
 2. **提炼母题**：从原文提取 1 个核心观点 + 3-5 个可独立成立的论点/素材点，先列出来给用户确认，避免拆偏
 3. **风格选型**：按内容气质（观点/数据/方法论/叙事/情绪）为本次全部配图选一套风格，用户点名则优先；记录选型理由 → [references/style-selection.md](references/style-selection.md)。
    **前置检查**：social-card 未安装时，先提示用户补装（`npx skills add wang1212/skills --skill social-card`），装完再继续，不内联样式
@@ -30,6 +31,7 @@ metadata:
    - X 线程 → [references/platform-x.md](references/platform-x.md)
    - 小红书笔记（含评论区策略）→ [references/platform-xiaohongshu.md](references/platform-xiaohongshu.md)
    - 公众号贴图（图卡 + 短文案）→ [references/platform-tietu.md](references/platform-tietu.md)
+   - 即刻动态（单条，无串文）→ [references/platform-jike.md](references/platform-jike.md)
 5. **交付**：每个平台一个独立文件，写入工作目录 `output/<slug>/`，附发布检查清单
 6. **配图衔接**：图卡按第 3 步选定的风格，调用 social-card 生成（HTML 卡片 + 浏览器导出 PNG），不在本技能内重复造图
 
@@ -40,6 +42,7 @@ output/<slug>/
 ├── x-thread.md          # 推文线程，每条推文独立编号
 ├── xiaohongshu.md       # 笔记正文 + 评论区自答稿
 ├── tietu.md             # 贴图文案（标题 + 描述 + 话题）+ 图卡内容清单
+├── jike.md              # 即刻动态（单条成稿 + 圈子/话题建议）
 └── checklist.md         # 各平台发布前检查清单
 ```
 

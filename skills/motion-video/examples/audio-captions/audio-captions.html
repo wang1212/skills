@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motion-video · example · audio captions</title>
+<!--
+  Format: audio-driven captions + beat pulse (9:16, 10s).
+  Cue timings and beat times are hardcoded from the script; no runtime audio analysis.
+  Mux a real voice/music track at render time:
+  node scripts/render.mjs audio-captions.html -o audio-captions.mp4 --audio voice.mp3 --poster audio-captions-poster.png
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070C; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1080px; height: 1920px;
+    background: #0B1020; color: #F8FAFC;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .glow {
+    position: absolute; left: 50%; top: 720px; width: 980px; height: 980px;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(22,119,255,0.22), transparent 68%);
+  }
+  .head {
+    position: absolute; left: 90px; right: 90px; top: 170px;
+    display: grid; gap: 24px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #7DB4FF;
+  }
+  .kicker::before { content: ""; width: 38px; height: 4px; background: #7DB4FF; border-radius: 2px; }
+  .title { margin: 0; font-size: 92px; font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
+  .sub { margin: 0; font-size: 38px; line-height: 1.4; color: #CBD5E1; }
+  .wave {
+    position: absolute; left: 90px; right: 90px; top: 640px; height: 260px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .wave i { display: block; width: 12px; height: 8px; border-radius: 6px; background: #7DB4FF; }
+  .beat-dot {
+    position: absolute; right: 90px; top: 596px; width: 26px; height: 26px; border-radius: 50%;
+    background: #FF6A00;
+  }
+  .caption {
+    position: absolute; left: 90px; right: 90px; top: 980px;
+    display: grid; gap: 26px;
+  }
+  .cue-index { font: 700 28px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #7DB4FF; }
+  .cue {
+    margin: 0; font-size: 66px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em;
+    min-height: 270px;
+  }
+  .segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .segs i { display: block; height: 10px; border-radius: 5px; background: #2B3A55; overflow: hidden; }
+  .segs i b { display: block; height: 100%; width: 0; background: #7DB4FF; border-radius: 5px; }
+  .tip {
+    position: absolute; left: 90px; right: 90px; top: 1440px;
+    font: 700 28px/1.4 Menlo, Consolas, monospace; letter-spacing: 0.04em; color: #94A3B8;
+  }
+  .hud {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    color: #E5E7EB; font: 13px Menlo, Consolas, monospace;
+  }
+  .hud button { font: inherit; color: #FFFFFF; background: #1677FF; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .hud input[type="range"] { flex: 1; accent-color: #1677FF; }
+</style>
+</head>
+<body>
+<div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="10">
+  <div class="glow"></div>
+  <div class="head">
+    <div class="kicker">AUDIO-DRIVEN · 音频驱动</div>
+    <h1 class="title">字幕跟着<br />节拍走</h1>
+    <p class="sub">时间表写死在页面里，渲染完全可复现。</p>
+  </div>
+  <div class="wave" id="wave"></div>
+  <div class="beat-dot" id="dot"></div>
+  <div class="caption">
+    <div class="cue-index" id="idx">01 / 04</div>
+    <p class="cue" id="cue">第一句：先讲清楚要解决什么问题。</p>
+    <div class="segs" id="segs">
+      <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
+    </div>
+  </div>
+  <div class="tip">用 --audio 混入配音或音乐，字幕按时间表同步</div>
+</div>
+
+<div class="hud" data-render-hide>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="10" step="0.01" value="0" />
+  <span id="clock">0.00s</span>
+</div>
+
+<script>
+  var DURATION = 10;
+  var CUES = [
+    { start: 0, end: 2.6, text: '第一句：先讲清楚要解决什么问题。' },
+    { start: 2.6, end: 5.2, text: '第二句：再给出关键做法和步骤。' },
+    { start: 5.2, end: 7.8, text: '第三句：最后用一句话收束观点。' },
+    { start: 7.8, end: 10, text: '字幕跟随配音，静音也能看懂。' }
+  ];
+  var BEATS = [0.9, 2.6, 4.2, 5.8, 7.4, 8.8];
+  var BARS = 44;
+
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function ramp(t, start, dur) { return clamp01((t - start) / dur); }
+  function easeOutCubic(v) { return 1 - Math.pow(1 - v, 3); }
+
+  var wave = document.getElementById('wave');
+  var dot = document.getElementById('dot');
+  var cueEl = document.getElementById('cue');
+  var idxEl = document.getElementById('idx');
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.segs i b'));
+  var bars = [];
+  for (var i = 0; i < BARS; i++) {
+    var bar = document.createElement('i');
+    wave.appendChild(bar);
+    bars.push(bar);
+  }
+
+  function beatEnergy(t) {
+    var e = 0;
+    for (var i = 0; i < BEATS.length; i++) {
+      var dt = t - BEATS[i];
+      if (dt >= 0) e = Math.max(e, Math.exp(-dt / 0.32));
+    }
+    return e;
+  }
+
+  function activeCue(t) {
+    for (var i = CUES.length - 1; i >= 0; i--) {
+      if (t >= CUES[i].start) return i;
+    }
+    return 0;
+  }
+
+  function seek(t) {
+    var s = Math.max(0, Math.min(DURATION - 0.001, t));
+    var energy = s >= 9.2 ? 0 : beatEnergy(s);
+    for (var i = 0; i < BARS; i++) {
+      var phase = i / BARS * Math.PI * 2;
+      var waveA = 0.35 + 0.65 * Math.abs(Math.sin(phase * 3.1 + s * 4.2) * Math.cos(phase * 1.7 - s * 2.4));
+      var amp = s >= 9.2 ? 0 : (0.28 + 0.72 * energy) * waveA;
+      var h = 10 + 210 * clamp01(amp);
+      bars[i].style.height = h.toFixed(1) + 'px';
+      bars[i].style.background = energy > 0.55 && i % 3 === 0 ? '#FF6A00' : '#7DB4FF';
+    }
+    dot.style.opacity = (0.25 + 0.75 * energy).toFixed(3);
+    dot.style.transform = 'scale(' + (0.7 + 0.5 * energy).toFixed(3) + ')';
+
+    var ci = activeCue(s);
+    var c = CUES[ci];
+    var cueP = ci === 0 ? 1 : easeOutCubic(ramp(s, c.start, 0.18));
+    cueEl.textContent = c.text;
+    cueEl.style.opacity = cueP.toFixed(3);
+    cueEl.style.transform = 'translateY(' + ((1 - cueP) * 14).toFixed(1) + 'px)';
+    idxEl.textContent = '0' + (ci + 1) + ' / 0' + CUES.length;
+
+    for (var k = 0; k < segs.length; k++) {
+      var ck = CUES[k];
+      var p = clamp01((s - ck.start) / (ck.end - ck.start));
+      segs[k].style.width = (p * 100).toFixed(2) + '%';
+      segs[k].style.background = k === ci ? '#7DB4FF' : '#4B5B78';
+    }
+  }
+
+  window.seek = seek;
+  seek(0);
+
+  var root = document.querySelector('[data-video]');
+  function fitPreview() {
+    if (window.__MOTION_RENDER__) return;
+    var sc = Math.min(1, window.innerWidth / 1080, window.innerHeight / 1920);
+    root.style.transformOrigin = 'top left';
+    root.style.transform = 'scale(' + sc + ')';
+    document.body.style.width = (1080 * sc) + 'px';
+    document.body.style.height = (1920 * sc) + 'px';
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+
+  var scrub = document.getElementById('scrub');
+  var clock = document.getElementById('clock');
+  var playBtn = document.getElementById('play');
+  var playing = false;
+  var raf = 0;
+  var startedAt = 0;
+  function renderPreview(t) {
+    seek(t);
+    scrub.value = String(t);
+    clock.textContent = t.toFixed(2) + 's';
+  }
+  function tick(now) {
+    if (!playing) return;
+    renderPreview(((now - startedAt) / 1000) % DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) {
+      startedAt = performance.now() - Number(scrub.value) * 1000;
+      raf = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    cancelAnimationFrame(raf);
+    renderPreview(Number(scrub.value));
+  });
+</script>
+</body>
+</html>

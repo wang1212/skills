@@ -175,22 +175,51 @@ async function main() {
       expression: 'document.fonts ? document.fonts.ready.then(() => true) : true',
       awaitPromise: true,
     }).catch(() => {});
+    await cdp.send('Runtime.evaluate', {
+      expression: `(async () => {
+        const media = Array.from(document.querySelectorAll('video, audio'));
+        await Promise.all(media.map((el) => (el.readyState >= 1 ? true : new Promise((resolve) => {
+          el.addEventListener('loadedmetadata', resolve, { once: true });
+          el.addEventListener('error', resolve, { once: true });
+          setTimeout(resolve, 8000);
+        }))));
+        return media.length;
+      })()`,
+      awaitPromise: true,
+    }).catch(() => {});
     await sleep(300);
 
     const { result, exceptionDetails } = await cdp.send('Runtime.evaluate', {
       expression: `(() => {
         document.querySelectorAll('[data-render-hide]').forEach((el) => { el.style.display = 'none'; });
+        const media = Array.from(document.querySelectorAll('video, audio'));
+        media.forEach((el) => { try { el.muted = true; el.pause(); } catch {} });
         const root = document.querySelector('[data-video]');
         if (!root) return { error: 'no [data-video] root element found' };
         const r = root.getBoundingClientRect();
         const anims = document.getAnimations ? document.getAnimations({ subtree: true }).length : 0;
+        let seekFn = null;
+        let seekMode = 'animations';
+        if (typeof window.seek === 'function') {
+          seekFn = window.seek;
+          seekMode = 'window.seek';
+        } else if (typeof window.__timelines === 'function') {
+          seekFn = window.__timelines;
+          seekMode = 'window.__timelines';
+        } else if (window.__timelines && typeof window.__timelines.seek === 'function') {
+          seekFn = window.__timelines.seek.bind(window.__timelines);
+          seekMode = 'window.__timelines';
+        }
+        window.__motionSeek = seekFn;
         return {
           width: Number(root.dataset.width) || Math.round(r.width),
           height: Number(root.dataset.height) || Math.round(r.height),
           fps: Number(root.dataset.fps) || 30,
           duration: Number(root.dataset.duration) || 0,
           rect: { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height },
-          hasSeek: typeof window.seek === 'function',
+          hasSeek: !!seekFn,
+          seekMode,
+          media: media.length,
           animations: anims,
         };
       })()`,
@@ -209,7 +238,7 @@ async function main() {
       process.exit(2);
     }
     if (!meta.hasSeek && meta.animations === 0) {
-      console.error('render: no window.seek(t) and no CSS/WAAPI animations found — nothing to render.');
+      console.error('render: no window.seek(t) / window.__timelines and no CSS/WAAPI animations found — nothing to render.');
       process.exit(2);
     }
     if (Math.abs(meta.rect.width - width) > 1 || Math.abs(meta.rect.height - height) > 1) {
@@ -241,10 +270,23 @@ async function main() {
     async function captureAt(seconds, format = 'png') {
       const { exceptionDetails: ex } = await cdp.send('Runtime.evaluate', {
         expression: `(async (t) => {
-          if (typeof window.seek === 'function') window.seek(t);
+          if (window.__motionSeek) window.__motionSeek(t);
           else if (document.getAnimations) {
             for (const a of document.getAnimations({ subtree: true })) { a.pause(); a.currentTime = t * 1000; }
           }
+          const media = Array.from(document.querySelectorAll('video, audio'));
+          await Promise.all(media.map((el) => new Promise((resolve) => {
+            if (el.readyState < 1) { resolve(); return; }
+            const start = Number(el.dataset.start) || 0;
+            const dur = Number.isFinite(el.duration) ? el.duration : 0;
+            const local = Math.max(0, Math.min(Math.max(0, dur - 0.001), t - start));
+            if (!el.seeking && Math.abs(el.currentTime - local) < 0.001) { resolve(); return; }
+            let timer = null;
+            const done = () => { if (timer) clearTimeout(timer); resolve(); };
+            el.addEventListener('seeked', done, { once: true });
+            timer = setTimeout(done, 2000);
+            try { el.currentTime = local; } catch { done(); }
+          })));
           await new Promise((r) => requestAnimationFrame(() => r()));
           return true;
         })(${Number(seconds)})`,
@@ -264,9 +306,11 @@ async function main() {
       const scan = await cdp.send('Runtime.evaluate', {
         expression: `(() => {
           const errs = [];
+          const fn = window.__motionSeek;
+          if (typeof fn !== 'function') return errs;
           const end = ${duration} - 0.001;
           for (let t = 0; t <= end + 0.25; t += 0.25) {
-            try { window.seek(Math.min(t, end)); } catch (e) { errs.push({ t: Number(t.toFixed(2)), msg: String((e && e.message) || e) }); if (errs.length >= 5) break; }
+            try { fn(Math.min(t, end)); } catch (e) { errs.push({ t: Number(t.toFixed(2)), msg: String((e && e.message) || e) }); if (errs.length >= 5) break; }
           }
           return errs;
         })()`,
@@ -329,18 +373,97 @@ async function main() {
       const sizes = frames.map((b) => b.length);
       const hashes = new Set(frames.map((b) => b.toString('base64').slice(0, 4000)));
       const issues = [];
+      const warnings = [];
       if (sizes.some((s) => s < 4000)) issues.push('some sampled frames look blank (tiny screenshot payload)');
       if (hashes.size === 1) issues.push('all sampled frames are identical (video is static)');
+
+      const auditAt = async (t) => {
+        const { result: auditRes, exceptionDetails: auditEx } = await cdp.send('Runtime.evaluate', {
+          expression: `(async (t) => {
+            if (window.__motionSeek) window.__motionSeek(t);
+            await new Promise((r) => requestAnimationFrame(() => r()));
+            const root = document.querySelector('[data-video]');
+            const rootRect = root.getBoundingClientRect();
+            const parse = (s) => {
+              const m = /rgba?\\(([^)]+)\\)/.exec(s || '');
+              if (!m) return null;
+              const p = m[1].split(',').map((v) => parseFloat(v));
+              return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+            };
+            const lum = (c) => {
+              const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+              return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+            };
+            const bgOf = (el) => {
+              let node = el;
+              while (node && node.nodeType === 1) {
+                const cs = getComputedStyle(node);
+                if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
+                const c = parse(cs.backgroundColor);
+                if (c && c.a > 0.9) return c;
+                node = node.parentElement;
+              }
+              return null;
+            };
+            const found = [];
+            for (const el of Array.from(root.querySelectorAll('*'))) {
+              const text = (el.textContent || '').trim();
+              if (!text || el.children.length > 0) continue;
+              const cs = getComputedStyle(el);
+              if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) continue;
+              const r = el.getBoundingClientRect();
+              if (r.width < 1 || r.height < 1) continue;
+              const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '';
+              const tag = el.tagName.toLowerCase() + cls;
+              const snippet = text.replace(/\\s+/g, ' ').slice(0, 24);
+              const clipped = ['hidden', 'clip', 'auto', 'scroll'];
+              if (clipped.includes(cs.overflow) || clipped.includes(cs.overflowX) || clipped.includes(cs.overflowY)) {
+                if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) {
+                  found.push({ type: 'overflow', detail: tag + ' "' + snippet + '" is clipped (' + el.scrollWidth + 'x' + el.scrollHeight + ' > ' + el.clientWidth + 'x' + el.clientHeight + ')' });
+                }
+              }
+              if (r.left < rootRect.left - 2 || r.top < rootRect.top - 2 || r.right > rootRect.right + 2 || r.bottom > rootRect.bottom + 2) {
+                found.push({ type: 'bounds', detail: tag + ' "' + snippet + '" extends outside [data-video]' });
+              }
+              const fg = parse(cs.color);
+              const bg = fg ? bgOf(el) : null;
+              if (fg && bg && fg.a > 0.9) {
+                const l1 = lum(fg), l2 = lum(bg);
+                const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                if (ratio < 3) found.push({ type: 'contrast', detail: tag + ' "' + snippet + '" contrast ' + ratio.toFixed(1) + ':1' });
+              }
+            }
+            return found;
+          })(${Number(t)})`,
+          awaitPromise: true,
+          returnByValue: true,
+        });
+        if (auditEx) throw new Error((auditEx.exception && auditEx.exception.description) || auditEx.text || 'layout audit failed');
+        return (auditRes && auditRes.value) || [];
+      };
+
+      const audited = new Map();
+      for (const t of [0, Math.max(0, duration - 1 / fps)]) {
+        for (const item of await auditAt(t)) {
+          if (!audited.has(item.detail)) audited.set(item.detail, item);
+        }
+      }
+      for (const item of audited.values()) {
+        if (item.type === 'contrast') warnings.push(item.detail);
+        else issues.push(item.detail);
+      }
+
       console.log(
         'render: check ' + width + 'x' + height + ' @ ' + fps + 'fps, ' + duration + 's, ' +
-        totalFrames + ' frames, seek=' + (meta.hasSeek ? 'window.seek' : 'animations') +
+        totalFrames + ' frames, seek=' + meta.seekMode + (meta.media ? ', media=' + meta.media : '') +
         ', sample bytes=' + sizes.join('/')
       );
+      for (const warning of warnings) console.error('  WARN  ' + warning);
       if (issues.length) {
         for (const issue of issues) console.error('  FAIL  ' + issue);
         process.exitCode = 1;
       } else {
-        console.log('render: check PASS');
+        console.log('render: check PASS' + (warnings.length ? ' (with ' + warnings.length + ' warning(s))' : ''));
       }
       cdp.close();
       return;

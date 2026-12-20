@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motion-video · example · UI walkthrough</title>
+<!--
+  Format: UI / operation walkthrough (16:9, 10s).
+  Deterministic seek(t): cursor path, click ripple, progress and result panel are all pure functions of t.
+  First frame is complete; the last beat holds a clean result state.
+  Render: node scripts/render.mjs ui-demo.html -o ui-demo.mp4 --poster ui-demo-poster.png
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0B0D10; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1920px; height: 1080px;
+    background: #F5F3EC; color: #101828;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .topbar {
+    position: absolute; left: 0; right: 0; top: 0; height: 96px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 72px; background: #101828; color: #FFFFFF;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em;
+  }
+  .topbar b { color: #7DB4FF; }
+  .status {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,0.12);
+    font-size: 24px; letter-spacing: 0.04em;
+  }
+  .status i { width: 12px; height: 12px; border-radius: 50%; background: #34D399; display: block; }
+  .sidebar {
+    position: absolute; left: 0; top: 96px; bottom: 0; width: 360px;
+    background: #FFFFFF; border-right: 2px solid #D5DCE6;
+    padding: 56px 36px; display: grid; align-content: start; gap: 20px;
+  }
+  .side-title { font: 700 24px/1 Menlo, Consolas, monospace; color: #475467; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .nav {
+    display: flex; align-items: center; gap: 18px; padding: 22px 24px;
+    border-radius: 14px; font-size: 36px; font-weight: 700; color: #475467;
+  }
+  .nav.active { background: #DCE9FF; color: #0B4FBF; }
+  .nav .dot { width: 16px; height: 16px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+  .main { position: absolute; left: 360px; right: 0; top: 96px; bottom: 0; padding: 64px 72px; }
+  .main-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .main-head h1 { margin: 0; font-size: 72px; font-weight: 900; letter-spacing: -0.02em; }
+  .main-head span { font: 700 26px/1 Menlo, Consolas, monospace; color: #475467; letter-spacing: 0.08em; }
+  .panel {
+    position: relative; margin-top: 44px; background: #FFFFFF;
+    border: 2px solid #D5DCE6; border-radius: 22px; padding: 44px 48px;
+    display: grid; grid-template-columns: 1fr 520px; gap: 48px;
+    box-shadow: 0 18px 40px rgba(16,24,40,0.08);
+  }
+  .form { display: grid; gap: 28px; align-content: start; }
+  .field { display: grid; gap: 10px; }
+  .field label { font-size: 30px; font-weight: 700; color: #475467; }
+  .input {
+    height: 78px; border-radius: 12px; border: 2px solid #D5DCE6; background: #F8FAFC;
+    display: flex; align-items: center; padding: 0 24px; font-size: 34px; font-weight: 600;
+  }
+  .actions { display: flex; align-items: center; gap: 24px; margin-top: 8px; }
+  .btn {
+    height: 84px; padding: 0 42px; border-radius: 14px; border: 0;
+    background: #1677FF; color: #FFFFFF; font-size: 36px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .btn.done { background: #0B8A5F; }
+  .hint { font-size: 30px; color: #475467; }
+  .progress-wrap { display: grid; gap: 14px; }
+  .progress { height: 22px; border-radius: 999px; background: #E3E8EF; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: #1677FF; border-radius: 999px; }
+  .progress-label { display: flex; justify-content: space-between; font: 700 26px/1 Menlo, Consolas, monospace; color: #475467; }
+  .result-slot { display: grid; }
+  .result-slot > * { grid-area: 1 / 1; }
+  .result {
+    border-radius: 18px; background: #F0FDF4; border: 2px solid #A7F3D0;
+    padding: 36px; display: grid; gap: 22px; align-content: start;
+  }
+  .result.idle {
+    background: #F8FAFC; border: 2px dashed #CBD5E1; color: #475467;
+    align-content: center; justify-items: center; text-align: center; gap: 16px;
+  }
+  .result.idle b { font-size: 44px; color: #101828; }
+  .result.idle span { font-size: 30px; }
+  .result-head { display: flex; align-items: center; gap: 18px; }
+  .check {
+    width: 64px; height: 64px; border-radius: 50%; background: #0B8A5F; color: #FFFFFF;
+    display: grid; place-items: center; font-size: 38px; font-weight: 900;
+  }
+  .result h2 { margin: 0; font-size: 46px; font-weight: 900; color: #064E3B; }
+  .result p { margin: 0; font-size: 32px; line-height: 1.45; color: #065F46; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stat { background: #FFFFFF; border-radius: 12px; padding: 20px 22px; border: 2px solid #A7F3D0; }
+  .stat b { display: block; font-size: 44px; line-height: 1.1; color: #101828; }
+  .stat span { font-size: 26px; color: #475467; }
+  .cursor {
+    position: absolute; left: 0; top: 0; width: 40px; height: 40px;
+    margin: -20px 0 0 -20px; border-radius: 50%;
+    background: #101828; border: 5px solid #FFFFFF;
+    box-shadow: 0 6px 16px rgba(16,24,40,0.35); z-index: 5;
+  }
+  .ripple {
+    position: absolute; left: 0; top: 0; width: 80px; height: 80px;
+    margin: -40px 0 0 -40px; border-radius: 50%;
+    border: 6px solid #1677FF; opacity: 0; z-index: 4;
+  }
+  .hud {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    color: #E5E7EB; font: 13px Menlo, Consolas, monospace;
+  }
+  .hud button { font: inherit; color: #FFFFFF; background: #1677FF; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .hud input[type="range"] { flex: 1; accent-color: #1677FF; }
+</style>
+</head>
+<body>
+<div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="10">
+  <div class="topbar">
+    <span><b>TASK CONSOLE</b> · UI WALKTHROUGH DEMO</span>
+    <span class="status"><i></i>在线</span>
+  </div>
+  <div class="sidebar">
+    <div class="side-title">工作区</div>
+    <div class="nav active"><span class="dot"></span>数据看板</div>
+    <div class="nav"><span class="dot"></span>任务列表</div>
+    <div class="nav"><span class="dot"></span>报告中心</div>
+  </div>
+  <div class="main">
+    <div class="main-head">
+      <h1>生成周报</h1>
+      <span>STEP 01 / 02</span>
+    </div>
+    <div class="panel">
+      <div class="form">
+        <div class="field">
+          <label>数据来源</label>
+          <div class="input">数据看板 · 本周</div>
+        </div>
+        <div class="field">
+          <label>输出内容</label>
+          <div class="input">关键指标 + 结论摘要</div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn">开始生成</button>
+          <span class="hint" id="hint">点击按钮开始</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress"><i id="fill"></i></div>
+          <div class="progress-label"><span id="stage">等待开始</span><span id="pct">0%</span></div>
+        </div>
+      </div>
+      <div class="result-slot">
+        <div class="result idle" id="idle">
+          <b>等待生成</b>
+          <span>点击左侧按钮后，这里显示报告结果</span>
+        </div>
+        <div class="result" id="result">
+          <div class="result-head">
+            <div class="check">✓</div>
+            <h2>报告已生成</h2>
+          </div>
+          <p>12 项指标已汇总，4 条结论已整理，可直接复制到周报。</p>
+          <div class="stats">
+            <div class="stat"><b>12</b><span>指标</span></div>
+            <div class="stat"><b>4</b><span>结论</span></div>
+            <div class="stat"><b>2.4s</b><span>耗时</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ripple" id="ripple"></div>
+  <div class="cursor" id="cursor"></div>
+</div>
+
+<div class="hud" data-render-hide>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="10" step="0.01" value="0" />
+  <span id="clock">0.00s</span>
+</div>
+
+<script>
+  var DURATION = 10;
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function ramp(t, start, dur) { return clamp01((t - start) / dur); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function easeOutCubic(v) { return 1 - Math.pow(1 - v, 3); }
+  function easeInOutCubic(v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+
+  var btn = document.getElementById('btn');
+  var hint = document.getElementById('hint');
+  var fill = document.getElementById('fill');
+  var stage = document.getElementById('stage');
+  var pct = document.getElementById('pct');
+  var result = document.getElementById('result');
+  var idle = document.getElementById('idle');
+  var cursor = document.getElementById('cursor');
+  var ripple = document.getElementById('ripple');
+  var rootEl = document.querySelector('[data-video]');
+
+  var rootBox = rootEl.getBoundingClientRect();
+  var btnBox = btn.getBoundingClientRect();
+  var BTN_X = btnBox.right - rootBox.left - 36;
+  var BTN_Y = btnBox.bottom - rootBox.top - 24;
+  var START_X = BTN_X + 280, START_Y = BTN_Y + 190;
+  var END_X = BTN_X + 460, END_Y = Math.min(rootBox.height - 60, BTN_Y + 300);
+
+  function seek(t) {
+    var clickAt = 2.7;
+    var move = easeInOutCubic(ramp(t, 1.3, 1.35));
+    var away = easeInOutCubic(ramp(t, 3.2, 1.2));
+    var cx = lerp(lerp(START_X, BTN_X, move), END_X, away);
+    var cy = lerp(lerp(START_Y, BTN_Y, move), END_Y, away);
+    cursor.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+
+    var press = ramp(t, clickAt - 0.12, 0.24);
+    var pressScale = t < clickAt ? 1 - 0.08 * Math.sin(Math.PI * press) : 1;
+    var rippleP = ramp(t, clickAt, 0.55);
+    ripple.style.transform = 'translate(' + BTN_X + 'px,' + BTN_Y + 'px) scale(' + (0.4 + rippleP * 1.6).toFixed(2) + ')';
+    ripple.style.opacity = rippleP > 0 && rippleP < 1 ? (1 - rippleP).toFixed(3) : '0';
+
+    var progress = easeOutCubic(ramp(t, clickAt + 0.1, 2.2));
+    var running = t >= clickAt + 0.1;
+    var done = progress >= 1;
+
+    btn.style.transform = 'scale(' + (done ? 1 : pressScale).toFixed(3) + ')';
+    btn.className = done ? 'btn done' : 'btn';
+    btn.textContent = done ? '生成完成' : (running ? '生成中…' : '开始生成');
+    hint.textContent = done ? '已完成' : (running ? '正在汇总指标…' : (t >= 1.3 ? '准备点击' : '点击按钮开始'));
+
+    fill.style.width = (progress * 100).toFixed(2) + '%';
+    pct.textContent = Math.round(progress * 100) + '%';
+    stage.textContent = done ? '完成' : (running ? '汇总指标与结论' : '等待开始');
+
+    var rp = easeOutCubic(ramp(t, 5.1, 0.5));
+    result.style.opacity = rp.toFixed(3);
+    result.style.transform = 'translateY(' + ((1 - rp) * 26).toFixed(1) + 'px)';
+    result.style.display = rp > 0 ? 'grid' : 'none';
+    idle.style.opacity = (1 - rp).toFixed(3);
+    idle.style.display = rp < 1 ? 'grid' : 'none';
+  }
+
+  window.seek = seek;
+  seek(0);
+
+  var root = document.querySelector('[data-video]');
+  function fitPreview() {
+    if (window.__MOTION_RENDER__) return;
+    var s = Math.min(1, window.innerWidth / 1920, window.innerHeight / 1080);
+    root.style.transformOrigin = 'top left';
+    root.style.transform = 'scale(' + s + ')';
+    document.body.style.width = (1920 * s) + 'px';
+    document.body.style.height = (1080 * s) + 'px';
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+
+  var scrub = document.getElementById('scrub');
+  var clock = document.getElementById('clock');
+  var playBtn = document.getElementById('play');
+  var playing = false;
+  var raf = 0;
+  var startedAt = 0;
+  function renderPreview(t) {
+    seek(t);
+    scrub.value = String(t);
+    clock.textContent = t.toFixed(2) + 's';
+  }
+  function tick(now) {
+    if (!playing) return;
+    renderPreview(((now - startedAt) / 1000) % DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) {
+      startedAt = performance.now() - Number(scrub.value) * 1000;
+      raf = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    cancelAnimationFrame(raf);
+    renderPreview(Number(scrub.value));
+  });
+</script>
+</body>
+</html>

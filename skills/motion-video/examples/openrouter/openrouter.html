@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>motion-video · example · openrouter 79%</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #E9EBEE; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1080px; height: 1920px;
+    background: #FBFBF9; color: #1C293C;
+    font-family: "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  }
+  .frame {
+    position: absolute; left: 96px; right: 96px; top: 120px; bottom: 120px;
+    display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 44px;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FDC800; border: 4px solid #1C293C; border-radius: 10px;
+    box-shadow: 10px 10px 0 #1C293C; padding: 26px 30px;
+    font: 700 27px/1 Menlo, Consolas, monospace; letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .head { display: grid; gap: 30px; justify-items: start; }
+  .chip {
+    display: inline-block; background: #FDC800; border: 4px solid #1C293C; border-radius: 8px;
+    box-shadow: 8px 8px 0 #1C293C; padding: 16px 28px;
+    font: 700 36px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em;
+  }
+  .title { margin: 0; font-size: 126px; font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+  .title em {
+    font-style: normal; color: #FFFFFF; background: #432DD7;
+    padding: 0 18px 6px; border-radius: 12px; box-shadow: 8px 8px 0 #1C293C;
+    display: inline-block;
+  }
+  .hero {
+    background: #432DD7; border: 4px solid #1C293C; border-radius: 12px;
+    box-shadow: 14px 14px 0 #1C293C;
+    padding: 56px 52px; display: grid; align-content: space-between; gap: 36px;
+  }
+  .hero .num {
+    font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900;
+    font-size: 430px; line-height: 0.92; letter-spacing: -0.05em; color: #FFFFFF;
+  }
+  .hero .cap {
+    font: 700 40px/1.2 Menlo, Consolas, monospace; letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.92);
+  }
+  .bar {
+    display: grid; grid-template-columns: 79fr 21fr; height: 112px;
+    border: 4px solid #1C293C; border-radius: 8px; overflow: hidden; background: #FFFFFF;
+  }
+  .bar .fill { background: #2DD4BF; border-right: 4px solid #1C293C; }
+  .barleg {
+    display: flex; justify-content: space-between;
+    font: 700 36px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #FFFFFF;
+  }
+  .stat {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #F43F5E; color: #FFFFFF; border: 4px solid #1C293C; border-radius: 12px;
+    box-shadow: 12px 12px 0 #1C293C; padding: 30px 40px;
+    font: 900 58px/1 "Helvetica Neue", Arial, sans-serif;
+  }
+  .stat small { font: 700 30px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; }
+  .foot {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #1C293C; color: #FBFBF9; border-radius: 10px; padding: 28px 30px;
+    font: 700 24px/1 Menlo, Consolas, monospace; letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .foot b { color: #FDC800; }
+  .hud {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    color: #E5E7EB; font: 13px Menlo, Consolas, monospace;
+  }
+  .hud button { font: inherit; color: #1C293C; background: #FDC800; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .hud input[type="range"] { flex: 1; accent-color: #FDC800; }
+</style>
+</head>
+<body>
+<div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="8">
+  <div class="frame">
+    <div class="topbar" id="topbar"><span>OPENROUTER · STATE OF AI 2026</span><span>PROPORTION</span></div>
+    <div class="head">
+      <span class="chip" id="chip">AGENT TAKEOVER</span>
+      <h1 class="title" id="title">AI's main users<br />are now <em>agents</em></h1>
+    </div>
+    <div class="hero" id="hero">
+      <div>
+        <div class="num"><span id="num">0</span>%</div>
+        <div class="cap" id="cap">OF TRAFFIC IS AGENTS</div>
+      </div>
+      <div>
+        <div class="bar"><div class="fill" id="fill"></div><div></div></div>
+        <div class="barleg"><span>79% AGENTS</span><span>21% HUMANS</span></div>
+      </div>
+    </div>
+    <div class="stat" id="stat"><span>3.13Q tokens / year</span><small>SERVED · 2026</small></div>
+    <div class="foot"><span>THE CALLER IS NO LONGER HUMAN</span><b>OPENROUTER · 2026</b></div>
+  </div>
+</div>
+
+<div class="hud" data-render-hide>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="8" step="0.01" value="0" />
+  <span id="clock">0.00s</span>
+</div>
+
+<script>
+  var DURATION = 8;
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function easeOutCubic(v) { return 1 - Math.pow(1 - v, 3); }
+  function ramp(t, start, dur) { return clamp01((t - start) / dur); }
+
+  var topbar = document.getElementById('topbar');
+  var chip = document.getElementById('chip');
+  var title = document.getElementById('title');
+  var hero = document.getElementById('hero');
+  var num = document.getElementById('num');
+  var cap = document.getElementById('cap');
+  var fill = document.getElementById('fill');
+  var stat = document.getElementById('stat');
+
+  function seek(t) {
+    var p0 = easeOutCubic(ramp(t, 0, 0.5));
+    topbar.style.opacity = '1';
+    topbar.style.transform = 'translateY(' + ((1 - p0) * -24).toFixed(1) + 'px)';
+
+    var p1 = easeOutCubic(ramp(t, 0, 0.4));
+    chip.style.opacity = '1';
+    chip.style.transform = 'translateX(' + ((1 - p1) * -60).toFixed(1) + 'px)';
+
+    var p2 = easeOutCubic(ramp(t, 0, 0.6));
+    title.style.opacity = '1';
+    title.style.transform = 'translateY(' + ((1 - p2) * 40).toFixed(1) + 'px)';
+
+    var p3 = easeOutCubic(ramp(t, 0, 0.6));
+    hero.style.opacity = '1';
+    hero.style.transform = 'translateY(' + ((1 - p3) * 50).toFixed(1) + 'px) scale(' + (0.97 + 0.03 * p3).toFixed(3) + ')';
+
+    var p4 = easeOutCubic(ramp(t, 0.6, 2.0));
+    num.textContent = String(Math.round(79 * p4));
+    fill.style.width = (79 * p4).toFixed(2) + '%';
+    cap.style.opacity = easeOutCubic(ramp(t, 0.9, 0.5)).toFixed(3);
+
+    var p5 = easeOutCubic(ramp(t, 3.1, 0.6));
+    stat.style.opacity = p5.toFixed(3);
+    stat.style.transform = 'translateY(' + ((1 - p5) * 50).toFixed(1) + 'px)';
+  }
+
+  window.seek = seek;
+  seek(0);
+
+  var scrub = document.getElementById('scrub');
+  var clock = document.getElementById('clock');
+  var playBtn = document.getElementById('play');
+  var playing = false;
+  var raf = 0;
+  var startedAt = 0;
+
+  function renderPreview(t) {
+    seek(t);
+    scrub.value = String(t);
+    clock.textContent = t.toFixed(2) + 's';
+  }
+  function tick(now) {
+    if (!playing) return;
+    renderPreview(((now - startedAt) / 1000) % DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) {
+      startedAt = performance.now() - Number(scrub.value) * 1000;
+      raf = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    cancelAnimationFrame(raf);
+    renderPreview(Number(scrub.value));
+  });
+</script>
+</body>
+</html>

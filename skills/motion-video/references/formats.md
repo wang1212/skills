@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | UI / 操作演示 | 功能演示、流程走查、操作教程 | DOM + CSS | `examples/ui-demo/ui-demo.html` |
 | 图片与媒体素材 | 截图、照片、视频片段、产品展示 | `<img>` / `<video data-clip>` | `examples/media-clip/media-clip.html` |
-| 数据可视化 | 指标、对比、趋势、占比 | DOM / Canvas / SVG | `examples/dataviz/dataviz.html`、`examples/openrouter/openrouter.html` |
+| 数据可视化 | 指标、对比、趋势、占比 | DOM / Canvas / SVG | `examples/dataviz/dataviz.html`、`examples/openrouter-report/openrouter-report.html`、`examples/openrouter/openrouter.html` |
 | 动态文字与标题卡 | 观点、金句、字幕、章节标题 | DOM + CSS | `examples/kinetic-type/kinetic-type.html` |
 | 音频驱动 | 配音讲解、音乐卡点、字幕同步 | DOM + Canvas + `--audio` | `examples/audio-captions/audio-captions.html` |
 | 3D 与风格化 | 空间感、风格化视觉、shader | CSS 3D / Canvas 2D 投影 / WebGL | `examples/perspective/perspective.html`、`examples/shapes/shapes.html` |

@@ -16,10 +16,10 @@
 <p align="center"><code>social-card</code> 生成的信息卡。</p>
 
 <p align="center">
-  <img src="assets/readme/motion-video.gif" width="340" alt="motion-video 示例：OpenRouter State of AI 2026 数据卡片动画" />
+  <img src="assets/readme/motion-video.gif" width="640" alt="motion-video 示例：OpenRouter State of AI 2026 横屏数据简报" />
 </p>
 
-<p align="center"><code>motion-video</code> 生成的 OpenRouter「State of AI 2026」数据卡片视频（预览 GIF）。</p>
+<p align="center"><code>motion-video</code> 生成的横屏 OpenRouter「State of AI 2026」数据简报视频（预览 GIF）。</p>
 
 ## 安装
 

@@ -75,6 +75,7 @@ metadata:
 - `examples/kinetic-type/kinetic-type.html`：1:1 动态文字标题卡（三节拍交叉淡入）
 - `examples/audio-captions/audio-captions.html`：9:16 音频驱动字幕 + 节拍波形（配合 `--audio`）
 - `examples/perspective/perspective.html`：16:9 CSS 3D 旋转立方体（风格化空间感）
+- `examples/openrouter-report/openrouter-report.html`：16:9 英文真实数据简报（OpenRouter State of AI 2026：模型迭代、开源权重、价格下降，三节拍 Canvas 图表）
 - `examples/openrouter/openrouter.html`：9:16 数据卡（数字滚动 + 进度条）
 - `examples/terminal/terminal.html`：16:9 终端打字 + 进度条
 - `examples/shapes/shapes.html`：16:9 Canvas 图形动效（圆 → 方 → 三角变形 + 重力弹跳 + 粒子汇聚）

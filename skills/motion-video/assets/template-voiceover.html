@@ -36,13 +36,13 @@
     background-size: 72px 72px;
   }
   .topbar {
-    position: absolute; left: 70px; right: 70px; top: 66px;
+    position: absolute; left: 70px; right: 70px; top: 100px;
     display: flex; justify-content: space-between; align-items: center;
     font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #475467;
   }
   .topbar b { color: #1677FF; }
-  .stage { position: absolute; left: 70px; right: 70px; top: 140px; height: 1020px; }
-  .scene { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; gap: 26px; }
+  .stage { position: absolute; left: 70px; right: 70px; top: 200px; height: 900px; }
+  .scene { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
   .kicker {
     display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
     font: 700 27px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #1677FF;
@@ -73,7 +73,7 @@
   .dot.green { background: #0B8A5F; }
   .dot.orange { background: #C2410C; }
   .caption-wrap {
-    position: absolute; left: 70px; right: 70px; top: 1190px;
+    position: absolute; left: 70px; right: 70px; top: 1150px;
     background: #FFFFFF; border: 3px solid #101828; border-radius: 24px;
     box-shadow: 10px 10px 0 #101828; padding: 28px 34px; min-height: 230px;
     display: flex; align-items: center;
@@ -86,18 +86,18 @@
 
   /* caption style: bottom (no card, larger dark text on light background) */
   [data-video][data-caption-style="bottom"] .caption-wrap {
-    top: 1230px; background: transparent; border: 0; box-shadow: none; padding: 0 10px; min-height: 0;
+    top: 1190px; background: transparent; border: 0; box-shadow: none; padding: 0 10px; min-height: 0;
   }
   [data-video][data-caption-style="bottom"] .cue { font-size: 62px; text-shadow: 0 2px 0 rgba(245,243,236,0.9); }
 
   /* caption style: big (large bold caption, no card) */
   [data-video][data-caption-style="big"] .caption-wrap {
-    top: 1160px; background: transparent; border: 0; box-shadow: none; padding: 0; min-height: 0;
+    top: 1120px; background: transparent; border: 0; box-shadow: none; padding: 0; min-height: 0;
   }
   [data-video][data-caption-style="big"] .cue { font-size: 74px; line-height: 1.32; }
 
   .foot {
-    position: absolute; left: 70px; right: 70px; top: 1470px;
+    position: absolute; left: 70px; right: 70px; top: 1510px;
     display: flex; justify-content: space-between; align-items: center;
     font: 700 25px/1.4 Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #475467;
   }

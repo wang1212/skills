@@ -432,6 +432,7 @@ async function main() {
               return null;
             };
             const found = [];
+            let minY = Infinity, maxY = -Infinity;
             for (const el of Array.from(root.querySelectorAll('*'))) {
               const text = (el.textContent || '').trim();
               if (!text || el.children.length > 0) continue;
@@ -439,6 +440,8 @@ async function main() {
               if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) continue;
               const r = el.getBoundingClientRect();
               if (r.width < 1 || r.height < 1) continue;
+              if (r.top < minY) minY = r.top;
+              if (r.bottom > maxY) maxY = r.bottom;
               const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '';
               const tag = el.tagName.toLowerCase() + cls;
               const snippet = text.replace(/\\s+/g, ' ').slice(0, 24);
@@ -459,6 +462,13 @@ async function main() {
                 if (ratio < 3) found.push({ type: 'contrast', detail: tag + ' "' + snippet + '" contrast ' + ratio.toFixed(1) + ':1' });
               }
             }
+            if (maxY > minY && rootRect.height > rootRect.width) {
+              const bottomGap = (rootRect.bottom - maxY) / rootRect.height;
+              const center = ((minY + maxY) / 2 - rootRect.top) / rootRect.height;
+              if (bottomGap > 0.21) {
+                found.push({ type: 'balance', detail: 'portrait composition sits high: bottom text gap ' + Math.round(bottomGap * 100) + '% (content center at ' + Math.round(center * 100) + '% height)' });
+              }
+            }
             return found;
           })(${Number(t)})`,
           awaitPromise: true,
@@ -475,7 +485,7 @@ async function main() {
         }
       }
       for (const item of audited.values()) {
-        if (item.type === 'contrast') warnings.push(item.detail);
+        if (item.type === 'contrast' || item.type === 'balance') warnings.push(item.detail);
         else issues.push(item.detail);
       }
 

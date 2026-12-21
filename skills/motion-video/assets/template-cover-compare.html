@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motion-video · template · cover · comparison</title>
+<!--
+  Cover archetype: comparison (9:16, 1080x1920).
+  Use for myth vs fact, before vs after, wrong way vs right way.
+  Top and bottom halves are the two sides; the VS badge sits at the seam.
+  Export: node scripts/render.mjs template-cover-compare.html --cover cover.png
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070C; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1080px; height: 1920px;
+    background: #F5F3EC; color: #101828;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .top {
+    position: absolute; left: 0; right: 0; top: 0; height: 960px;
+    background: #101828; color: #F8FAFC;
+    padding: 140px 90px 0;
+  }
+  .bottom {
+    position: absolute; left: 0; right: 0; top: 960px; bottom: 0;
+    background: #F5F3EC; color: #101828;
+    padding: 120px 90px 0;
+  }
+  .grid-dark, .grid-light {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 84px 84px;
+  }
+  .grid-light {
+    background-image:
+      linear-gradient(rgba(16,24,40,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16,24,40,0.06) 1px, transparent 1px);
+  }
+  .label {
+    position: relative; display: inline-flex; align-items: center; gap: 14px;
+    font: 700 32px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em;
+  }
+  .label::before { content: ""; width: 40px; height: 5px; background: currentColor; border-radius: 3px; }
+  .top .label { color: #FF8A3D; }
+  .bottom .label { color: #1677FF; }
+  .big {
+    position: relative; margin: 46px 0 0; font-size: 116px; font-weight: 900;
+    line-height: 1.12; letter-spacing: -0.04em;
+  }
+  .top .big em { font-style: normal; color: #FF8A3D; }
+  .bottom .big em { font-style: normal; color: #1677FF; }
+  .note {
+    position: relative; margin: 38px 0 0; font-size: 40px; line-height: 1.45; font-weight: 700;
+  }
+  .top .note { color: #CBD5E1; }
+  .bottom .note { color: #475467; }
+  .vs {
+    position: absolute; left: 50%; top: 960px; width: 168px; height: 168px;
+    margin: -84px 0 0 -84px; border-radius: 50%;
+    background: #FF6A00; border: 6px solid #101828;
+    display: grid; place-items: center; color: #101828;
+    font: 900 58px/1 "Helvetica Neue", Arial, sans-serif;
+    box-shadow: 10px 10px 0 #101828; z-index: 3;
+  }
+  .brand {
+    position: absolute; left: 90px; right: 90px; top: 1630px;
+    display: flex; justify-content: space-between;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #475467;
+  }
+  .brand b { color: #1677FF; }
+</style>
+</head>
+<body>
+<div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="1">
+  <div class="top">
+    <div class="grid-dark"></div>
+    <div class="label">误区 / BEFORE</div>
+    <h1 class="big">一上来就<br />想做大产品</h1>
+    <p class="note">功能越堆越多，却没人付款。</p>
+  </div>
+  <div class="bottom">
+    <div class="grid-light"></div>
+    <div class="label">正解 / AFTER</div>
+    <h1 class="big">先跑通<br /><em>第一笔收款</em></h1>
+    <p class="note">从一个最小可卖的东西开始。</p>
+  </div>
+  <div class="vs" id="vs">VS</div>
+  <div class="brand"><b>YOUR BRAND</b><span>系列 / 期数</span></div>
+</div>
+<script>
+  var vs = document.getElementById('vs');
+  window.seek = function (t) {
+    var s = 1 + 0.05 * Math.abs(Math.sin(Math.PI * t));
+    vs.style.transform = 'rotate(-6deg) scale(' + s.toFixed(3) + ')';
+  };
+  window.seek(0);
+
+  var root = document.querySelector('[data-video]');
+  function fitPreview() {
+    if (window.__MOTION_RENDER__) return;
+    var s = Math.min(1, window.innerWidth / 1080, window.innerHeight / 1920);
+    root.style.transformOrigin = 'top left';
+    root.style.transform = 'scale(' + s + ')';
+    document.body.style.width = (1080 * s) + 'px';
+    document.body.style.height = (1920 * s) + 'px';
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+</script>
+</body>
+</html>

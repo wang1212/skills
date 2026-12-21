@@ -14,10 +14,10 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name, fallback = null) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
-const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--samples', '--audio', '--crf', '--ffmpeg', '--chrome', '--width', '--height', '--at', '--at-dir'].includes(args[i - 1]));
+const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--cover', '--cover-at', '--samples', '--audio', '--crf', '--ffmpeg', '--chrome', '--width', '--height', '--at', '--at-dir'].includes(args[i - 1]));
 
 if (!targetArg || flag('--help') || flag('-h')) {
-  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--poster poster.png] [--poster-at 4] [--samples dir] [--at 2.6,7.5] [--at-dir dir] [--audio track.mp3] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
+  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--poster poster.png] [--poster-at 4] [--cover cover.png] [--cover-at 0] [--samples dir] [--at 2.6,7.5] [--at-dir dir] [--audio track.mp3] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
   process.exit(targetArg ? 0 : 2);
 }
 
@@ -29,6 +29,7 @@ if (!existsSync(target)) {
 
 const outArg = opt('-o', opt('--out', target.replace(/\.html?$/i, '.mp4')));
 const posterArg = opt('--poster');
+const coverArg = opt('--cover');
 const samplesArg = opt('--samples');
 const atArg = opt('--at');
 const atDirArg = opt('--at-dir');
@@ -146,8 +147,8 @@ async function main() {
     console.error('render: Node 22+ is required (global WebSocket missing).');
     process.exit(2);
   }
-  const ffmpegPath = checkMode ? null : findFfmpeg();
-  if (!checkMode && !ffmpegPath) {
+  const ffmpegPath = checkMode || coverArg ? null : findFfmpeg();
+  if (!checkMode && !coverArg && !ffmpegPath) {
     console.error('render: ffmpeg not found. Install it (macOS: brew install ffmpeg; Debian/Ubuntu: sudo apt install ffmpeg) or pass --ffmpeg <path>.');
     process.exit(2);
   }
@@ -300,6 +301,16 @@ async function main() {
         clip,
       });
       return Buffer.from(shot.data, 'base64');
+    }
+
+    if (coverArg) {
+      const coverAt = Number(opt('--cover-at', 0)) || 0;
+      const buf = await captureAt(Math.min(Math.max(0, coverAt), Math.max(0, duration - 1 / fps)));
+      mkdirSync(dirname(resolve(coverArg)), { recursive: true });
+      writeFileSync(resolve(coverArg), buf);
+      console.log('render: cover written to ' + resolve(coverArg));
+      cdp.close();
+      return;
     }
 
     if (checkMode && meta.hasSeek) {

@@ -1,0 +1,106 @@
+# 自动配音与口播
+
+配音有两种做法：**纯音乐 BGM**（见 `assets/template-scenes.html` 与 `--bgm`）和**口播 + BGM**（本文件）。口播默认走自动化 TTS：改完 `script.txt`，一条命令生成配音、时间表、字幕，再渲染成片，不需要真人录音。
+
+## 音色预设
+
+`scripts/voiceover.mjs` 内置 4 个主力音色 + 1 个可选预设；也可以直接传任意 `edge-tts` voice id。
+
+| 预设 | 音色 ID | 定位 | 默认语速 |
+| --- | --- | --- | --- |
+| `xiaoxiao`（默认） | `zh-CN-XiaoxiaoNeural` | 温暖女声：产品介绍 / 知识口播 | +8% |
+| `xiaoyi` | `zh-CN-XiaoyiNeural` | 活泼女声：小红书 / 抖音 / 轻快内容 | +8% |
+| `yunyang` | `zh-CN-YunyangNeural` | 专业男声：B 端 / 数据报告 / 发布 | +5% |
+| `yunxi` | `zh-CN-YunxiNeural` | 阳光男声：科技 / 开发者 / 年轻内容 | +8% |
+| `cute`（可选） | `zh-CN-YunxiaNeural` | 少年可爱男声：萌新教程 / 轻科普 | +8% |
+
+`--list-voices` 打印预设；`--rate`、`--pitch`、`--volume` 可覆盖预设值。
+
+## 流程
+
+1. **写脚本**：`script.txt` 一行一句，按口播习惯拆短句（中文 4–6 字/秒，单句 ≤12 字，一行不超过 20 字）；第一句直接给钩子/结果。
+2. **生成配音与时间表**：
+
+```bash
+node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice --voice xiaoxiao
+```
+
+输出到 `output/<slug>/voice/`：
+
+- `voice.m4a`：整条配音（48kHz 立体声 AAC 192k）
+- `cues.json`：`{duration, voice, cues:[{text, start, end, words, tokens}]}`
+- `cues.js`：`window.CUES` + `window.VOICE_DURATION`，供 HTML 直接加载
+- `cues.srt`：字幕文件，上传平台备用
+- `segments/`：逐句音频与缓存（仅自定义 TTS 逐句模式）
+
+3. **写画面**：从 `assets/template-voiceover.html` 起手，把 `cues.js` 放在 HTML 同目录；一个 `<section class="scene">` 对应一句字幕（多出的 cue 复用最后一个 scene）。字幕自动按 `CUES` 显示并高亮当前词。
+4. **混音并渲染**：
+
+```bash
+node scripts/render.mjs <slug>.html -o output/<slug>/<slug>.mp4 \
+  --voice output/<slug>/voice/voice.m4a --bgm track.mp3
+```
+
+`--voice` + `--bgm` 会自动做人声标准化、BGM 循环/裁切/淡出、sidechain ducking 和最终响度标准化；只传 `--voice` 或只传 `--bgm` 也可用。`--audio` 用于已混好的单轨，不能与 `--voice/--bgm` 同时使用。
+
+## 两种 TTS 适配
+
+**默认：edge-tts 整段合成（推荐）**
+
+- 整段带标点合成，语气连贯；通过 `edge_tts` Python API 取 `WordBoundary` 词级时间戳，字幕可逐词高亮。
+- 安装：`pip install edge-tts`；如果装在虚拟环境里，用 `--edge-python <path>` 或环境变量 `EDGE_TTS_PYTHON` 指定解释器。
+- 免费、不需要 API Key，但不是微软官方 SLA；正式商用可换官方 TTS。
+- 整段模式按内容 hash 缓存，文案/音色没变时直接复用。
+
+**自定义：`--tts` 命令模板（逐句合成）**
+
+```bash
+# 任意 TTS CLI，占位符：{text} {out} {voice} {rate} {pitch} {volume}
+node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice \
+  --voice yunyang --tts 'my-tts --voice {voice} --rate {rate} --text {text} --out {out}' --tts-ext mp3
+```
+
+- 逐句合成、逐句缓存（改哪句只重跑哪句），字幕为句级时间（无词级高亮）。
+- macOS 系统语音示例：`--tts 'say -v Tingting -o {out} --data-format=LEI16@48000 {text}' --tts-ext wav`（音质一般，仅应急）。
+- 云 TTS（火山/豆包、MiniMax、阿里云、Azure、ElevenLabs 等）都用这个模板接入；密钥只放在环境变量里，不进仓库。
+- `--rewrite "WeaveFox=Weave Fox"` 可做发音替换（会同时改变字幕显示，需自行取舍）。
+
+## 字幕与画面规则
+
+- 画面必须烧录字幕（静音自动播放也能看懂），同时保留 `cues.srt` 给平台上传。
+- 字幕样式通过 `[data-video][data-caption-style]` 切换：
+  - `card`（默认）：白卡 + 描边 + 阴影，信息最稳；
+  - `bottom`：无卡片大号字幕，画面更轻；
+  - `big`：超大字号，适合金句/观点。
+- 逐词高亮：当前词用品牌色 + 浅底，已读词变灰，未读词保持主色；标点不参与高亮。
+- 每句口播对应一个画面场景，场景内至少一次视觉变化（卡片弹入、进度条、按钮脉冲）；不要整条只放字幕。
+- 安全区与字号遵守 `references/specs.md`；竖版字幕放在 y 1150–1450，避开底部 18%。
+- 句间停顿 0.2s、结尾留 1s（脚本默认值，可用 `--gap` / `--tail` 调整）。
+
+## 响度与混音
+
+| 轨道 | 目标 | 说明 |
+| --- | --- | --- |
+| 人声 | 约 -16 LUFS，真峰值 ≤ -1.5 dBTP | `render.mjs` 自动 `loudnorm` |
+| BGM | 比人声低 15–20dB，约 -26 到 -24 LUFS | 自动循环/裁切/淡出 + ducking |
+| 成片 | 约 -14 LUFS，真峰值 ≤ -1.5 dBTP | AAC 192k / 48kHz / 立体声 |
+
+- `--bgm-volume 0.28` 可调 BGM 相对音量（默认 0.28）。
+- 音轨时长应与 `data-duration` 一致；`voiceover.mjs` 会把 `VOICE_DURATION` 写进 `cues.js`，模板自动设置 `data-duration`。
+- 品牌词/数字发音：优先选自然读法，必要时用云 TTS 的 SSML 或 `--rewrite`；生成后务必试听确认。
+
+## 检查清单
+
+- [ ] `script.txt` 一行一句，首句是钩子，单句 ≤12 字
+- [ ] 音色与内容匹配，品牌词/数字发音试听确认
+- [ ] `voiceover.mjs` 生成的 `cues.js` 与 HTML 同目录，`--check` 通过
+- [ ] 字幕烧录且逐词高亮正常，标点和换行没有溢出
+- [ ] BGM 在人声下明显压低，无削波，成片约 -14 LUFS
+- [ ] 结尾停留 ≥1s，最后一句字幕完整可读
+- [ ] 封面独立设计（`references/cover.md`），不是视频抽帧
+
+## 边界
+
+- 不做语音克隆；AI 配音注意平台标识要求与音色授权。
+- 自定义逐句 TTS 只有句级时间；需要词级高亮时用 edge-tts 整段模式或支持词级时间戳的 TTS/强制对齐方案。
+- 长文本（>60s）建议拆成多段或先确认 TTS 的时长限制；不要把 API Key 写进脚本或提交到仓库。

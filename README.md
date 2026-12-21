@@ -45,7 +45,7 @@ The CLI detects your installed agents (Claude Code, Codex, Cursor, OpenCode, etc
 - **[public-data](skills/public-data/)** — Live data from free public APIs, every number with a source
 - **[content-repurpose](skills/content-repurpose/)** — Turn one article into X, Xiaohongshu, WeChat 贴图 and Jike posts (requires social-card, humanizer-voice)
 - **[humanizer-voice](skills/humanizer-voice/)** — Chinese de-AI rewriting and personal voice layer
-- **[motion-video](skills/motion-video/)** — Short motion videos from HTML (data animations, terminal demos, UI walkthroughs, image/video clips, shape morphs, particle/physics simulations, product walkthroughs, audio-synced captions), rendered frame by frame to MP4
+- **[motion-video](skills/motion-video/)** — Short motion videos from HTML (data animations, terminal demos, UI walkthroughs, image/video clips, shape morphs, particle/physics simulations, product walkthroughs, automated TTS voiceover, audio-synced captions), rendered frame by frame to MP4
 
 Full workflows, rules and examples live in each skill's `SKILL.md`.
 

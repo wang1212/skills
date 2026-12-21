@@ -14,10 +14,10 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name, fallback = null) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
-const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--cover', '--cover-at', '--samples', '--audio', '--crf', '--ffmpeg', '--chrome', '--width', '--height', '--at', '--at-dir'].includes(args[i - 1]));
+const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--cover', '--cover-at', '--samples', '--audio', '--voice', '--bgm', '--bgm-volume', '--crf', '--ffmpeg', '--chrome', '--width', '--height', '--at', '--at-dir'].includes(args[i - 1]));
 
 if (!targetArg || flag('--help') || flag('-h')) {
-  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--poster poster.png] [--poster-at 4] [--cover cover.png] [--cover-at 0] [--samples dir] [--at 2.6,7.5] [--at-dir dir] [--audio track.mp3] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
+  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--poster poster.png] [--poster-at 4] [--cover cover.png] [--cover-at 0] [--samples dir] [--at 2.6,7.5] [--at-dir dir] [--audio track.mp3] [--voice voice.m4a] [--bgm bgm.mp3] [--bgm-volume 0.28] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
   process.exit(targetArg ? 0 : 2);
 }
 
@@ -34,6 +34,9 @@ const samplesArg = opt('--samples');
 const atArg = opt('--at');
 const atDirArg = opt('--at-dir');
 const audioArg = opt('--audio');
+const voiceArg = opt('--voice');
+const bgmArg = opt('--bgm');
+const bgmVolume = Number(opt('--bgm-volume', '0.28')) || 0.28;
 const checkMode = flag('--check');
 const pngMode = flag('--png');
 const crf = opt('--crf', '18');
@@ -154,6 +157,18 @@ async function main() {
   }
   if (audioArg && !existsSync(resolve(audioArg))) {
     console.error('render: audio file not found: ' + resolve(audioArg));
+    process.exit(2);
+  }
+  if (voiceArg && !existsSync(resolve(voiceArg))) {
+    console.error('render: voice file not found: ' + resolve(voiceArg));
+    process.exit(2);
+  }
+  if (bgmArg && !existsSync(resolve(bgmArg))) {
+    console.error('render: bgm file not found: ' + resolve(bgmArg));
+    process.exit(2);
+  }
+  if (audioArg && (voiceArg || bgmArg)) {
+    console.error('render: use either --audio or --voice/--bgm, not both.');
     process.exit(2);
   }
 
@@ -482,17 +497,44 @@ async function main() {
 
     const out = resolve(outArg);
     mkdirSync(dirname(out), { recursive: true });
+    const hasVoice = !!voiceArg;
+    const hasBgm = !!bgmArg;
+    const durSec = totalFrames / fps;
+    const fadeStart = Math.max(0, durSec - 1.2).toFixed(2);
     const ffArgs = [
       '-y', '-hide_banner', '-loglevel', 'error',
       '-f', 'image2pipe', '-vcodec', pngMode ? 'png' : 'mjpeg', '-framerate', String(fps), '-i', '-',
     ];
     if (audioArg) ffArgs.push('-i', resolve(audioArg));
+    else if (hasVoice) ffArgs.push('-i', resolve(voiceArg));
+    else if (hasBgm) ffArgs.push('-stream_loop', '-1', '-i', resolve(bgmArg));
+    if (hasVoice && hasBgm) ffArgs.push('-stream_loop', '-1', '-i', resolve(bgmArg));
+
+    if (hasVoice && hasBgm) {
+      const fc = [
+        '[0:v]scale=in_range=full:out_range=tv,format=yuv420p[vout]',
+        '[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[v][sc]',
+        `[2:a]atrim=0:${durSec},asetpts=PTS-STARTPTS,volume=${bgmVolume},afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeStart}:d=1.2[bg]`,
+        '[bg][sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[duck]',
+        '[v][duck]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
+      ].join(';');
+      ffArgs.push('-filter_complex', fc, '-map', '[vout]', '-map', '[a]');
+    } else {
+      ffArgs.push('-vf', 'scale=in_range=full:out_range=tv,format=yuv420p');
+    }
     ffArgs.push(
-      '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
       '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', String(crf),
       '-movflags', '+faststart'
     );
-    if (audioArg) ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
+    if (hasVoice && hasBgm) {
+      ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
+    } else if (hasVoice) {
+      ffArgs.push('-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
+    } else if (hasBgm) {
+      ffArgs.push('-af', `afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeStart}:d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
+    } else if (audioArg) {
+      ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
+    }
     ffArgs.push(out);
 
     const ff = spawn(ffmpegPath, ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });

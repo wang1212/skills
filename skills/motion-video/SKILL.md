@@ -18,7 +18,7 @@ metadata:
 
 # motion-video
 
-把一段动效写成 HTML，逐帧渲染成 MP4——短片 5-15 秒，多节拍长视频 15-60 秒。核心不是录屏，而是**确定性逐帧渲染**：画面是时间 `t` 的纯函数，同一份 HTML 每次渲染结果完全一致。
+把一段动效写成 HTML，逐帧渲染成 MP4——短片 5-15 秒，多节拍长视频 15-60 秒（横版可到 90 秒）。核心不是录屏，而是**确定性逐帧渲染**：画面是时间 `t` 的纯函数，同一份 HTML 每次渲染结果完全一致。
 
 完整规格见 [references/specs.md](references/specs.md)，分镜与动效规则见 [references/motion.md](references/motion.md)，图形动效与模拟见 [references/graphics.md](references/graphics.md)，内容格式与做法见 [references/formats.md](references/formats.md)，封面设计见 [references/cover.md](references/cover.md)，自动配音与口播见 [references/voiceover.md](references/voiceover.md)。
 
@@ -35,7 +35,7 @@ metadata:
 1. **确认输入与规格**：内容来源、目标平台/画幅（9:16、1:1、16:9）、时长、是否静音；按 [references/specs.md](references/specs.md) 定像素尺寸和安全区。
 2. **定格式、视觉主体与分镜**：先按 [references/formats.md](references/formats.md) 选每屏主格式（UI 操作演示、图片/视频素材、数据可视化、动态文字、音频驱动、3D/风格化）；再按节拍确定每屏的主角——排版（文字 / 数据 / 图表）、图形（形状 / 粒子 / 物理模拟）或混合（DOM 文案 + Canvas 图形，产品介绍与流程讲解默认用这种，见 [references/graphics.md](references/graphics.md)）；写 3-5 个节拍（时间、焦点、文案），每个节拍只讲一件事；先把分镜和时长给用户确认，用户已指定或要求直接生成时继续。
 3. **写 HTML**：单节拍卡片从 [assets/template-video.html](assets/template-video.html) 起手，多节拍长视频从 [assets/template-scenes.html](assets/template-scenes.html) 起手（DOM 文案 + Canvas 图形 + `data-delay` + 首尾帧规则），按下方契约实现 `window.seek(t)`；口播视频从 [assets/template-voiceover.html](assets/template-voiceover.html) 起手（加载 `cues.js`，字幕逐词高亮）；封面单独从 [assets/template-cover.html](assets/template-cover.html) 起手，不直接用视频帧；示例见 `examples/openrouter/openrouter.html`（9:16 数据卡）、`examples/terminal/terminal.html`（16:9 终端演示）和 `examples/shapes/shapes.html`（16:9 Canvas 形状变形 + 物理模拟）。
-4. **自查与预览**：浏览器打开 HTML 预览；跑 `node scripts/render.mjs <file> --check`（校验契约、扫描整条时间轴的 seek 异常、抽 5 帧检测空白/静态，并审计首尾帧文字溢出、越界与低对比度）；用 `--check --at 2.6,7.5,12.6 --at-dir .tmp/<slug>-frames` 按节拍时间点导出 PNG，检查文字、安全区、首尾帧与动效节奏。
+4. **自查与预览**：浏览器打开 HTML 预览；跑 `node scripts/render.mjs <file> --check`（校验契约、扫描整条时间轴的 seek 异常、抽 5 帧检测空白/静态，并审计首尾帧文字溢出、越界与低对比度）；用 `--check --at 2.6,7.5,12.6 --at-dir .tmp/<slug>-frames` 按节拍时间点导出 PNG，检查文字、安全区、首尾帧与动效节奏；确认模板/示例中的占位符与过程标签已替换或删除。
 5. **渲染与声音**：`node scripts/render.mjs <file> -o output/<slug>/<slug>.mp4`；纯音乐加 `--bgm track.mp3`；口播先跑 `node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice --voice xiaoxiao` 生成配音与 `cues.js`，再 `--voice voice/voice.m4a --bgm track.mp3`（自动 ducking 与响度标准化）。封面用独立封面页导出：`node scripts/render.mjs <slug>-cover.html --cover output/<slug>/<slug>-cover.png`，规则见 [references/cover.md](references/cover.md)。
 6. **交付**：输出目录含 HTML 源码、MP4 成片、封面 PNG；口播视频附 `voice/cues.srt`；附 [references/specs.md](references/specs.md) 的渲染前检查清单。
 
@@ -52,6 +52,7 @@ metadata:
 - 预览控件（播放按钮、进度条）放在 `[data-video]` 外并加 `data-render-hide`，渲染时自动隐藏。
 - 可读性下限：正文/字幕 ≥ 3.2% 画宽、注释 ≥ 2.6%、标题 6-10%、主数字 ≥ 12%；关键文字放在 80% title-safe 内。
 - 默认静音可看懂：关键信息烧录在画面里；不做无限循环动画；结尾至少停留 1s。
+- 画面文字只承载内容：每处文案来自用户内容、真实数据、来源或品牌；禁止出现描述作品结构或制作过程的标签（节拍名、节拍进度如 `01 / 03`、格式名、构图关系名如 `PROPORTION`、模板名、占位品牌、空占位页脚）。教程步骤、流程编号、章节号等真实内容编号不受此限。
 - 首帧完整、尾帧干净：第 0 帧就有完整内容（首个节拍不淡入）；最后一帧是完整静止构图（末节拍不淡出，循环粒子在结束前收束或淡出）。
 - 封面独立设计：先按 [references/cover.md](references/cover.md) 选原型（产品卡 / 大字报 / 数据英雄 / 对比等），一个钩子（3-4 行大标题）+ 一个视觉锚 + 高对比，主体放在 3:4 居中裁切安全区内；同系列连续封面不重复版式；不直接用视频帧、不放播放按钮/HUD/免责声明。
 - 多节拍切换保持 0.15-0.25s 过渡，新节拍图形在局部 `t=0` 已有内容，避免中间闪空；详见 [references/graphics.md](references/graphics.md)。

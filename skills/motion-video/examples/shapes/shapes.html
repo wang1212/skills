@@ -50,17 +50,13 @@
   <canvas id="stage" width="1920" height="1080"></canvas>
   <div class="frame">
     <div class="top">
-      <span class="k">MOTION STUDY · 01</span>
-      <span class="s">CANVAS 2D · DETERMINISTIC</span>
+      <span class="k">形状与运动</span>
+      <span class="s">圆 · 方 · 三角 · 重力 · 汇聚</span>
     </div>
     <div class="bottom">
       <div>
         <h1 class="title">SHAPES IN MOTION</h1>
         <div class="sub">CIRCLE → SQUARE → TRIANGLE → GRAVITY → FORM</div>
-      </div>
-      <div class="beat">
-        <span id="beatName">GATHER</span>
-        <small id="beatNum">01 / 05</small>
       </div>
     </div>
   </div>
@@ -152,8 +148,6 @@
 
   var canvas = document.getElementById('stage');
   var ctx = canvas.getContext('2d');
-  var beatName = document.getElementById('beatName');
-  var beatNum = document.getElementById('beatNum');
 
   function drawDots(t) {
     ctx.fillStyle = 'rgba(255,255,255,0.07)';
@@ -266,17 +260,6 @@
       ctx.lineTo(W - 160, GROUND + 14);
       ctx.stroke();
       ctx.restore();
-    }
-
-    var beat;
-    if (s < 2.5) beat = ['GATHER', '01 / 05'];
-    else if (s < 4.0) beat = ['SQUARE', '02 / 05'];
-    else if (s < T_COLLAPSE) beat = ['TRIANGLE', '03 / 05'];
-    else if (s < T_FORM) beat = ['GRAVITY', '04 / 05'];
-    else beat = ['FORM', '05 / 05'];
-    if (beatName.textContent !== beat[0]) {
-      beatName.textContent = beat[0];
-      beatNum.textContent = beat[1];
     }
   }
 

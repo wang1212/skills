@@ -22,7 +22,7 @@ Use: the task needs **live facts from the open web** — trending lists, project
 
 Do not use:
 - Data behind logins, API keys, or paid tiers — a 401/403 that means "needs credentials" is a hard stop: tell the user, never hunt for or guess keys
-- Scraping pages that actively defend themselves (bot walls, 403-on-bare-fetch) — the endpoint cache records tested-and-rejected cases so nobody retries dead ends
+- Scraping pages that actively defend themselves (bot walls, 403-on-bare-fetch) — do not retry entries in the tested-and-rejected table
 - Large static dataset downloads — see the file-based collections in the expansion map
 
 ## Output contract
@@ -41,8 +41,8 @@ The deliverable is a **material list**: every fact = value + unit + endpoint + s
    - Fields to extract: the concrete fields/facts the material list will carry
    - Call budget: how many requests, against which scarce limits (e.g. GitHub search 10 req/min) — bulk fetches state their cost up front
    - Output shape: the material-list format and the freshness tiers to expect
-   - A single-fact lookup may state all of this in one sentence — the gate is about confirmation, not ceremony
-2. **Fetch only after confirmation**: the confirmed scope is binding, literally — the plan presents the endpoints and fields, and the user's answer authorizes exactly that. If the reply reaches beyond the plan (an aggregate like "都要 / all", a custom phrase, an ambiguous shorthand), restate the interpretation and get an explicit yes. Never silently widen it: more endpoints, more fields, more calls than confirmed is a violation. **Before confirmation: no network calls** — reading the cache and reference files is free; rate budget is not
+   - A single-fact lookup may state all of this in one sentence; confirmation is still required.
+2. **Fetch only after confirmation**: the confirmed scope is binding — the user's answer authorizes exactly the endpoints and fields in the plan. If the reply is ambiguous or wider than the plan (e.g. 「都要」/「all」), restate the interpretation and get explicit confirmation before fetching. Never silently widen scope: extra endpoints, fields, or calls are a violation. **Before confirmation: no network calls** — reading the cache and reference files is free; rate budget is not
 
 **Phase 2 · Fetch**
 
@@ -69,6 +69,6 @@ The deliverable is a **material list**: every fact = value + unit + endpoint + s
 
 | File | Content |
 | --- | --- |
-| `references/endpoints.md` | Verified endpoint cache (15 entries + tested-and-rejected table + expansion map), per-endpoint URL templates, limits, gotchas, docs links |
+| `references/endpoints.md` | Verified endpoint cache (16 entries + tested-and-rejected table + expansion map), per-endpoint URL templates, limits, gotchas, docs links |
 | `references/patterns.md` | Fetch discipline: parallel batching, pagination shapes, retry/backoff, UA rules, parsing pitfalls, restricted-network handling |
 | `references/provenance.md` | Material-list output contract: fact format, failure reporting, freshness tiers, multi-source conflicts, downstream hand-off |

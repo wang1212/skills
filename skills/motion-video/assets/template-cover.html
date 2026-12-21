@@ -7,7 +7,8 @@
   Dedicated cover template (9:16, 1080x1920). A cover is NOT a video frame:
   it needs one hook, one visual anchor and high contrast at feed size.
   - Keep the hook and visual anchor inside the central 3:4 crop (y 240-1680).
-  - Replace the placeholder copy and card mock with the real subject.
+  - Replace the placeholder brand, source and card copy with the real subject;
+    never ship YOUR BRAND, TEMPLATE or placeholder text in the final PNG.
   - Export a still (no ffmpeg needed):
       node scripts/render.mjs cover.html --cover cover.png
   - Cover rules: references/cover.md
@@ -98,14 +99,14 @@
 <div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="1">
   <div class="bg"></div>
   <div class="grid"></div>
-  <div class="kicker">YOUR BRAND · 一句话定位</div>
+  <div class="kicker">品牌名 · 一句话定位</div>
   <h1 class="headline">一句话，<br />讲清楚<br />核心价值<br /><span class="hot">亮点词</span>收尾</h1>
   <p class="sub">补充一句具体场景或结果。</p>
   <div class="card-wrap">
     <div class="card">
       <div class="card-top">
-        <div class="card-title">示例卡片标题</div>
-        <div class="badge">示例</div>
+        <div class="card-title">卡片标题</div>
+        <div class="badge">标签</div>
       </div>
       <div class="chips">
         <div class="chip">要素一</div>

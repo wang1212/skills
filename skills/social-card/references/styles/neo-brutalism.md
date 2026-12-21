@@ -29,7 +29,7 @@ Neo-brutalism: thick borders, vivid clash colors, hard offset shadows with zero 
 - Radius > 8px, hairline dividers (<2px) — this style uses borders only
 - Mid-gray text on warm-white base (body is always ink; in-block notes may use rgba(28,41,60,0.72))
 - Large-block rotation > 3deg
-- Only two clash colors on a card — the clash is the signature; two colors means it wasn't done
+- Only two clash colors on a card — the clash is the signature; a card with two colors is incomplete
 - Bare text areas larger than one block's area (everything must be in blocks)
 
 ## Font stack

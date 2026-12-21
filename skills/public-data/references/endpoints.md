@@ -2,7 +2,7 @@
 
 Every row below was verified with a real request on **2026-12-15** (status, response shape, rate-limit headers as sent). A row states what was tested, not what should be true — re-verify on drift per the recipe in `SKILL.md`.
 
-Environment note: five entries (huggingface, wikipedia, reddit, coingecko, coinbase) are unreachable from restricted network egresses (connect timeout / ECONNRESET) but confirmed reachable via an alternate network path the same day. Treat a connect timeout on these as a local egress problem, not an endpoint failure.
+Environment note: some entries (wikipedia, reddit, coingecko, coinbase) may time out from restricted network egresses (connect timeout / ECONNRESET) while working from unrestricted networks. Treat a connect timeout on these as a local egress problem, not an endpoint failure.
 
 | # | Domain | Endpoint | Auth | Limits (measured/documented) |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Environment note: five entries (huggingface, wikipedia, reddit, coingecko, coinb
 | 15 | Tech trends | crates.io | none | descriptive UA **mandatory** (official policy) |
 | 16 | Tech trends | HN Algolia Search | none | no documented hard limit; be polite |
 
-**Pending verification**: V2EX legacy API (`https://www.v2ex.com/api/topics/hot.json`, no auth, documented 120 req/h per IP) — confirmed reachable via an alternate network path (2026-12-15) but unreachable from restricted egresses and its response shape is not yet verified from a clean network; do not add to the table until the recipe passes.
+**Pending verification**: V2EX legacy API (`https://www.v2ex.com/api/topics/hot.json`, no auth, documented 120 req/h per IP) — verify response shape with the recipe before adding to the cache.
 
 ## Endpoint details
 
@@ -111,7 +111,7 @@ Environment note: five entries (huggingface, wikipedia, reddit, coingecko, coinb
 ### 16. HN Algolia Search
 - Search: `https://hn.algolia.com/api/v1/search?query={q}&tags={story|ask_hn,story|front_page}&hitsPerPage=N` → `hits[]` with `objectID`, `title`, `points`, `num_comments`, `url`, `created_at`, plus `story_text` for text posts
 - Time filter: `&numericFilters=created_at_i>{unix_seconds}`; front page: `tags=front_page` (no query needed)
-- Verified 2026-12-15 in a real task (7 calls): front page + `ask_hn` + monthly ritual threads are the way to read "what's hot"; **keyword relevance slices are too narrow** (phrase queries like "indie hacker" returned 3 hits ≤3 pts over 36h) — prefer tag + time filters, rank client-side
+- Trend discovery: prefer tag + time filters (`front_page`, `ask_hn`, `numericFilters`) and rank client-side; keyword relevance queries are too narrow for "what's hot"
 - Gotchas: hits carry a huge `_highlightResult` (full text echo) — project fields before printing; parse `hits`, not the wrapper
 - Docs: https://hn.algolia.com/api
 
@@ -129,5 +129,5 @@ Environment note: five entries (huggingface, wikipedia, reddit, coingecko, coinb
 
 Curated public collections to mine for candidates — every candidate still goes through the verification recipe before entering the table above:
 
-- **public-apis/public-apis** (~505k★, alive 2026-12-15) — the master directory of web APIs; most entries now require keys, filter by the zero-auth rule first — https://github.com/public-apis/public-apis
-- **awesomedata/awesome-public-datasets** (~81k★, alive 2026-12-15) — static file-based datasets (not live APIs); different delivery model, use only when a snapshot is acceptable — https://github.com/awesomedata/awesome-public-datasets
+- **public-apis/public-apis** (~505k★ as of 2026-12-15) — the master directory of web APIs; most entries require keys, so filter by the zero-auth rule first — https://github.com/public-apis/public-apis
+- **awesomedata/awesome-public-datasets** (~81k★ as of 2026-12-15) — static file-based datasets (not live APIs); different delivery model, use only when a snapshot is acceptable — https://github.com/awesomedata/awesome-public-datasets

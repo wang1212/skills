@@ -6,11 +6,11 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 
 | Token | Value | Use |
 | --- | --- | --- |
-| paper | #F5F2EB | Warm-white printing-paper base (reference paper; overrides DESIGN surface white) |
+| paper | #F5F2EB | Warm-white printing-paper base (overrides the default white surface) |
 | card | #FFFFFF | White card face (thin frame) |
-| ink | #111827 | Borders, titles, body (DESIGN text) |
-| blue | #3B82F6 | **The only accent**: buttons, link words, big numbers, status pills, section-marker squares (DESIGN primary) |
-| purple | #8B5CF6 | Accent ≤5% (DESIGN secondary; nearly absent in the reference) |
+| ink | #111827 | Borders, titles, body |
+| blue | #3B82F6 | **The only accent**: buttons, link words, big numbers, status pills, section-marker squares |
+| purple | #8B5CF6 | Accent ≤5%; rarely used |
 | darkcard | #161616 + white dot texture | Dark ticket / hero / CTA card base |
 | halftone | White dots 1.1px @ 7px pitch (on dark) / ink dots 1px @ 6px (lite) | Halftone texture |
 | frame | #111827 1-2px | Every border — thin printing frames |
@@ -30,7 +30,7 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 
 ## Forbidden
 
-- Any radius > 2px (right angles are a hard signature; a rounded corner breaks the spell)
+- Any radius > 2px (right angles are a hard signature; a rounded corner breaks the signature)
 - Multi-color clashes — blue is the only accent, purple accent ≤5%; no handwriting, no marker highlights, no tape/stickers, no hand-drawn SVG (handcraft-family boundary)
 - More than 2 dot-texture spots per card (halftone is a scarce signature; covering everything is noise); dot pitch <5px or >10px (halftone grain falsified)
 - Large mono body text (mono only on caps / keys / value labels / statuses)

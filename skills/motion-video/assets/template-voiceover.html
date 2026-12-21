@@ -9,6 +9,8 @@
   2. Replace the sample scenes below; one <section class="scene"> per cue (extra cues reuse the last scene).
   3. Caption styles: data-caption-style="card" (default) | "bottom" | "big".
   4. data-duration is filled from window.VOICE_DURATION at load time.
+  5. Replace placeholder brand/source and sample copy with real content; never ship TEMPLATE labels,
+     beat/page counters or empty footer placeholders.
   Render: node scripts/render.mjs <slug>.html -o <slug>.mp4 --voice voice/voice.m4a --bgm bgm.mp3
 -->
 <style>
@@ -113,10 +115,10 @@
 <div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="1" data-caption-style="card">
   <div class="bg"></div>
   <div class="grid"></div>
-  <div class="topbar"><span><b>YOUR BRAND</b> · 一句话定位</span><span>VOICEOVER TEMPLATE</span></div>
+  <div class="topbar"><span><b>品牌名</b> · 一句话定位</span><span>栏目名</span></div>
   <div class="stage">
     <section class="scene">
-      <div class="kicker">01 / 开场</div>
+      <div class="kicker">开场</div>
       <h1 class="h1">一句话钩子，<br />把<span class="hot">结果</span>说在前面</h1>
       <div class="card">
         <div class="row"><span class="muted">核心信息</span><span class="big-num">¥9.9</span></div>
@@ -125,7 +127,7 @@
     </section>
 
     <section class="scene">
-      <div class="kicker">02 / 要点</div>
+      <div class="kicker">要点</div>
       <h2 class="h2">用画面配合口播，<br /><em>一句一个要点</em></h2>
       <div class="card" style="display:grid;gap:24px">
         <div class="item"><span class="dot">1</span>要点一：替换成真实内容</div>
@@ -135,7 +137,7 @@
     </section>
 
     <section class="scene">
-      <div class="kicker">03 / 收束</div>
+      <div class="kicker">结尾</div>
       <h1 class="h1" style="text-align:center;margin-top:160px">一句收束<br /><em>+ 轻 CTA</em></h1>
       <div style="display:flex;justify-content:center;gap:16px;margin-top:20px">
         <span class="chip">要点一</span>
@@ -146,7 +148,7 @@
   </div>
 
   <div class="caption-wrap"><p class="cue" id="cue"></p></div>
-  <div class="foot"><span>补充说明 / 来源 / 免责声明</span><span id="page">01 / 03</span></div>
+  <div class="foot"><span>来源：填写数据或信息来源</span><span>品牌名</span></div>
 </div>
 
 <div class="hud" data-render-hide>
@@ -157,9 +159,9 @@
 <script src="cues.js"></script>
 <script>
   var CUES = window.CUES || [
-    { start: 0, end: 1.8, text: '第一句示例字幕。', words: [], tokens: [{ text: '第一句示例字幕。', start: null, end: null }] },
-    { start: 2, end: 3.8, text: '第二句示例字幕。', words: [], tokens: [{ text: '第二句示例字幕。', start: null, end: null }] },
-    { start: 4, end: 5.8, text: '第三句示例字幕。', words: [], tokens: [{ text: '第三句示例字幕。', start: null, end: null }] }
+    { start: 0, end: 1.8, text: '第一句字幕。', words: [], tokens: [{ text: '第一句字幕。', start: null, end: null }] },
+    { start: 2, end: 3.8, text: '第二句字幕。', words: [], tokens: [{ text: '第二句字幕。', start: null, end: null }] },
+    { start: 4, end: 5.8, text: '第三句字幕。', words: [], tokens: [{ text: '第三句字幕。', start: null, end: null }] }
   ];
   var DURATION = window.VOICE_DURATION || 6;
   var root = document.querySelector('[data-video]');
@@ -171,7 +173,6 @@
 
   var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
   var cueEl = document.getElementById('cue');
-  var pageEl = document.getElementById('page');
   var renderedCue = -1;
 
   function cueStart(i) { return CUES[i] ? CUES[i].start : DURATION; }
@@ -222,7 +223,6 @@
     var cueP = ci === 0 ? 1 : easeOutCubic(ramp(s, c.start, 0.16));
     cueEl.parentElement.style.opacity = cueP.toFixed(3);
     cueEl.parentElement.style.transform = 'translateY(' + ((1 - cueP) * 10).toFixed(1) + 'px)';
-    pageEl.textContent = String(ci + 1).padStart(2, '0') + ' / ' + String(CUES.length).padStart(2, '0');
 
     for (var i = 0; i < scenes.length; i++) {
       if (i >= CUES.length) { scenes[i].style.opacity = '0'; continue; }

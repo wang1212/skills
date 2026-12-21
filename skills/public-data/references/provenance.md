@@ -7,12 +7,12 @@ The skill's deliverable is a **material list**: structured facts, each fully sou
 Every fact carries six fields:
 
 ```
-- value: 287 GB
-  unit: bytes written (cumulative)
-  endpoint: github-issue (via api.github.com)
-  source: https://github.com/google-antigravity/antigravity-cli/issues/1641
-  fetched_at: 2026-12-15T14:02Z
-  freshness: stable (issue body, edit-dated by author)
+- value: 42.1k
+  unit: stars
+  endpoint: github-repo (via api.github.com)
+  source: https://github.com/owner/repo
+  fetched_at: 2026-01-15T14:02Z
+  freshness: weekly (repo stars)
 ```
 
 Markdown is the default presentation; when the consumer is another agent or a script, emit the same structure as JSON.
@@ -25,7 +25,7 @@ Failures are findings and go into the list, never around it:
 - value: UNAVAILABLE
   reason: HTTP 429 after 2 backoff retries (Retry-After absent)
   endpoint: pypistats-overall
-  attempted_at: 2026-12-15T14:05Z
+  attempted_at: 2026-01-15T14:05Z
 ```
 
 - `UNAVAILABLE` entries never carry a guessed number alongside them
@@ -53,8 +53,8 @@ When two endpoints disagree on the same fact (e.g. two fx sources), **report bot
 Arithmetic on fetched facts (a ratio, a per-hour rate, a sum) is allowed and must be labeled as derived:
 
 ```
-- value: ~11,000×
-  derived: 287 GB ÷ 25 MB (both fetched, sources above)
+- value: ~3.2×
+  derived: 42.1k ÷ 13.1k (both fetched, sources above)
   fetched_at: inherited from inputs
 ```
 
@@ -70,4 +70,4 @@ The material list feeds machines. When the consumer is a person, the answer is w
 4. **Failures visible**: every `UNAVAILABLE` source appears in the digest as one line, not only in the machine list
 5. **Freshness stamp**: `fetched_at` and the dominant freshness tier, once, top or bottom
 
-Hard rule: **the digest carries results only**. Fetch methods, retries, endpoint choices, and cache updates belong to the transcript and the cache — they never appear in the digest. A reader who wants methodology asks for it; a reader who asked a question gets the answer.
+Hard rule: **the digest carries results only**. Fetch methods, retries, endpoint choices, and cache updates belong to the transcript and the cache — they never appear in the digest.

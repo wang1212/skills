@@ -1,10 +1,10 @@
 # 自动配音与口播
 
-配音有两种做法：**纯音乐 BGM**（见 `assets/template-scenes.html` 与 `--bgm`）和**口播 + BGM**（本文件）。口播默认走自动化 TTS：改完 `script.txt`，一条命令生成配音、时间表、字幕，再渲染成片，不需要真人录音。
+配音有两种做法：**纯音乐 BGM**（见 `assets/template-scenes.html` 与 `--bgm`）和**口播 + BGM**（本文件）。口播默认走自动化 TTS：改完 `script.txt`，一条命令生成配音、时间表、字幕，再渲染成片。
 
 ## 音色预设
 
-`scripts/voiceover.mjs` 内置 4 个主力音色 + 1 个可选预设；也可以直接传任意 `edge-tts` voice id。
+`scripts/voiceover.mjs` 内置 5 个音色预设（4 个常用 + 1 个可选）；也可以直接传任意 `edge-tts` voice id。
 
 | 预设 | 音色 ID | 定位 | 默认语速 |
 | --- | --- | --- | --- |
@@ -29,9 +29,10 @@ node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice --voice xiao
 
 - `voice.m4a`：整条配音（48kHz 立体声 AAC 192k）
 - `cues.json`：`{duration, voice, cues:[{text, start, end, words, tokens}]}`
-- `cues.js`：`window.CUES` + `window.VOICE_DURATION`，供 HTML 直接加载
+- `cues.js`：`window.CUES` + `window.VOICE_DURATION` + `window.VOICE_META`，供 HTML 直接加载
 - `cues.srt`：字幕文件，上传平台备用
 - `segments/`：逐句音频与缓存（仅自定义 TTS 逐句模式）
+- `voice.mp3` / `words.json`：整段合成的中间产物与词级时间戳（仅 edge-tts 整段模式）
 
 3. **写画面**：从 `assets/template-voiceover.html` 起手，把 `cues.js` 放在 HTML 同目录；一个 `<section class="scene">` 对应一句字幕（多出的 cue 复用最后一个 scene）。字幕自动按 `CUES` 显示并高亮当前词。
 4. **混音并渲染**：
@@ -63,7 +64,7 @@ node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice \
 - 逐句合成、逐句缓存（改哪句只重跑哪句），字幕为句级时间（无词级高亮）。
 - macOS 系统语音示例：`--tts 'say -v Tingting -o {out} --data-format=LEI16@48000 {text}' --tts-ext wav`（音质一般，仅应急）。
 - 云 TTS（火山/豆包、MiniMax、阿里云、Azure、ElevenLabs 等）都用这个模板接入；密钥只放在环境变量里，不进仓库。
-- `--rewrite "WeaveFox=Weave Fox"` 可做发音替换（会同时改变字幕显示，需自行取舍）。
+- `--rewrite "OpenRouter=Open Router"` 可做发音替换（会同时改变字幕显示，需自行取舍）。
 
 ## 字幕与画面规则
 
@@ -75,6 +76,7 @@ node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice \
 - 逐词高亮：当前词用品牌色 + 浅底，已读词变灰，未读词保持主色；标点不参与高亮。
 - 每句口播对应一个画面场景，场景内至少一次视觉变化（卡片弹入、进度条、按钮脉冲）；不要整条只放字幕。
 - 安全区与字号遵守 `references/specs.md`；竖版字幕放在 y 1150–1450，避开底部 18%。
+- 字幕、页脚和顶栏只放内容、来源或品牌；不出现节拍进度（如 `01 / 03`）、格式名、模板名或空占位说明。
 - 句间停顿 0.2s、结尾留 1s（脚本默认值，可用 `--gap` / `--tail` 调整）。
 
 ## 响度与混音

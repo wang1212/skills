@@ -6,9 +6,9 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 
 | Token | Value | Use |
 | --- | --- | --- |
-| surface | #FFE9CE | Cream card base (DESIGN secondary) |
+| surface | #FFE9CE | Cream card base |
 | card | #FFFFFF | White card face |
-| ink | #222222 | Chunky outlines, titles, chips, numbers (DESIGN primary) |
+| ink | #222222 | Chunky outlines, titles, chips, numbers |
 | teal | #2FA47C | Candy primary: color caps, section-marker pills, buttons |
 | orange | #F4643C | Candy: color cap, CTA button |
 | pink | #F585A8 | Candy: color cap |

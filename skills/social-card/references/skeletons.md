@@ -58,8 +58,8 @@ A card that reads like a web page section fails regardless of how clean it looks
 
 - One workbench (one request) never repeats a composition operation. For each card change at least one of: **focal position** (center / corner / edge / split), **primary encoding** (see §1), **block geometry** (full-bleed band / overlap / stepped / split / nested / scatter).
 - The default web three-band skeleton — title on top, stats in the middle, list at the bottom, footer bar — is banned unless the content itself is a sequence.
-- Before writing HTML, deal 3 candidate composition moves with `node scripts/deal.mjs` (16-move deck, rolling history in `.social-card/deal-history.json` so consecutive cards avoid the same operation); pick the move that fits the relation, or combine two — the deal is a provocation, never an excuse to ignore the content.
-- `examples/` are grammar demos, not templates: never copy an example's layout 1:1.
+- Before writing HTML, deal 3 candidate composition moves with `node scripts/deal.mjs` (16-move deck, rolling history in `.social-card/deal-history.json` so consecutive cards avoid the same operation); pick the move that fits the relation, or combine two — the deal is a starting point, not a substitute for content fit.
+- `examples/` are finished references, not templates: never copy an example's layout 1:1.
 
 ## 6. Technique vocabulary (optional)
 
@@ -79,3 +79,5 @@ A card that reads like a web page section fails regardless of how clean it looks
 - Edge closure on all four sides: the layout must reach all four card edges (something closes top / bottom / left / right); large bare base-color areas at any ratio mean a failing layout
 - One hero per card: the single visual anchor (giant number / large title / encoded field); every other element's font size ≤ 40% of the hero's
 - Background texture layers: opacity ≤ 0.35, must not interfere with foreground readability
+- **Content-only copy**: top meta rows, section markers, footers, status bars and page counters must carry real content, source or brand information. Never use them for process or template labels (`TEMPLATE`, `YOUR BRAND`, `PROPORTION`, `COMPARISON`, `SEQUENCE`, `01 / 03` beat counters, empty placeholders). Real step numbers, section numbers, rankings and content sequences are allowed when they come from the material
+- **Examples are deliverables**: `examples/` must read as finished cards; keep any teaching notes about relation or style in the reference docs, not in the card copy

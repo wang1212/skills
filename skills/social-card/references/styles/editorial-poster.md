@@ -43,7 +43,7 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 ## Font stack
 
 - display (large titles / card names / big numbers): `Chakra Petch, "Noto Sans SC", sans-serif` (700/900) — geometric editorial face
-- body (narrative): `"JetBrains Mono", "Noto Sans SC", monospace` (mono-led, as in the reference) + Noto 400 for Chinese narrative
+- body (narrative): `"JetBrains Mono", "Noto Sans SC", monospace` (mono-led) + Noto 400 for Chinese narrative
 - mono (kicker/label/numbering/buttons/footer): `"JetBrains Mono", "Noto Sans SC", monospace` (400/500/700, caps + letter-spacing)
 
 ## Type scale
@@ -66,4 +66,4 @@ Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.
 
 ## Density
 
-Mid-high. The reference's keynote is a "magazine website": dense but orderly information, mono small text as substrate, large type blocks as emphasis; example workbenches must place the material's full number layer and narrative layer into the layout, leaving no unbounded whitespace.
+Mid-high. The keynote is a "magazine website": dense but orderly information, mono small text as substrate, large type blocks as emphasis; example workbenches must place the material's full number layer and narrative layer into the layout, leaving no unbounded whitespace.

@@ -81,19 +81,19 @@
   <div class="glow"></div>
   <div class="frame">
     <div class="head">
-      <span class="kicker">MOTION-VIDEO // DEMO</span>
-      <span class="spec">1920 × 1080 · 30 FPS · 7.0s</span>
+      <span class="kicker">终端渲染</span>
+      <span class="spec">render.mjs</span>
     </div>
     <h1 class="title" id="title">Write HTML. <em>Render video.</em></h1>
     <div class="term" id="term">
       <div class="termbar">
         <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
-        <span class="name">demo — zsh — 96×24</span>
+        <span class="name">render — zsh — 96×24</span>
       </div>
       <div class="termbody">
         <div class="line cmd"><span class="prompt">$</span> <span id="cmd"></span><span class="cursor" id="cursor"></span></div>
-        <div class="line muted" id="l1">→ loading demo.html (1080×1920, 8.0s)</div>
-        <div class="line ok" id="l2">✓ 240 frames captured</div>
+        <div class="line muted" id="l1">→ loading brief.html (1920×1080, 7.0s)</div>
+        <div class="line ok" id="l2">✓ 210 frames captured</div>
         <div class="line ok" id="l3">✓ encoded with libx264 (crf 18)</div>
         <div class="progress" id="progress">
           <span id="pct">0%</span>
@@ -115,7 +115,7 @@
 
 <script>
   var DURATION = 7;
-  var CMD = 'node scripts/render.mjs demo.html --fps 30';
+  var CMD = 'node scripts/render.mjs brief.html --fps 30';
   function clamp01(v) { return Math.min(1, Math.max(0, v)); }
   function easeOutCubic(v) { return 1 - Math.pow(1 - v, 3); }
   function ramp(t, start, dur) { return clamp01((t - start) / dur); }

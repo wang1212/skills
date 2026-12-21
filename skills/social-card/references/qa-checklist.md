@@ -7,6 +7,7 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] All elements inside the card: `margin` reset to zero then assigned explicitly (UA default `1em` scales with font size and pushes elements into adjacent layers at giant sizes)
 - [ ] No brand elements inside the card, unless it is a user-requested brand slot (account name / logo)
 - [ ] Every number and factual claim on the card has a source in the user's content
+- [ ] Every visible text is content, source or brand: no template names, placeholders, empty footers, beat/page counters, or composition-relation labels (`PROPORTION`, `COMPARISON`, `SEQUENCE`); real content step numbers and section numbers are allowed
 - [ ] Every number is understandable **without reading the source**: thesis numbers and labeled comparisons stand alone; worked-example numbers sit inside a block that names the case — no naked case arithmetic in hero or stat slots
 - [ ] No text is clipped (check every block's edges)
 - [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
@@ -45,19 +46,19 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - A card that deliberately uses hero-field whitespace declares `data-whitespace="hero-field"` on its `.card` element (exempts the empty-band warning only)
 - The script measures geometry only — contrast, style signatures, composition and hierarchy still need the screenshot pass below
 
-## Screenshot discipline (agent-side verification order)
+## Screenshot discipline
 
-- **Selftest runs once per build, and again only after structural changes** (card slots added/removed, template change, export-size change). Content fixes and in-block CSS fixes never need a selftest re-run — the export size is inline-fixed and cannot move; screenshots verify those fixes. A redundant selftest is pure wall time
-- **First QA round is one parallel batch**: selftest + full-workbench screenshot + all targeted close-ups launch together in a single command; then read all images, fix everything found in one pass, and re-shoot only the cards that changed. Four serial Chrome rounds collapse into two
-- **One full-workbench screenshot at reduced scale** (device-scale ~0.5) catches most failures (overflow, overlap, dead zones, missing renders) in a single read — this is the primary pass
-- **Phone-width check**: render the card at 375px wide (or the equivalent `device-scale` on the full-size card) and confirm the body text is still readable — the percentage floor in `skeletons.md` §2 is the measurable form of this check
-- **Close-ups only for the 2-3 densest or darkest cards** (spec sheets, dark tickets, tall closing pages) — never a per-card sweep; a full-workbench pass plus targeted close-ups is a complete QA
-- **Close-ups use the built-in `#qa=<card-id>` URL mode**: the workbench renders that one card alone, statically (other slots hidden, no pan/zoom transform) — deterministic; never build temporary QA scripts per run
-- **Persistent Chrome profile for headless runs**: pass a fixed `--user-data-dir=<qa-cache-dir>` so Google Fonts are disk-cached across runs — each headless launch otherwise re-fetches fonts over the network, and the `virtual-time-budget` wait (15-20s per run) is mostly that font fetch
+- **Automated pass cadence**: run the measure pass once per workbench, and again only after structural changes (card slots added/removed, template change, export-size change). Content and in-block CSS fixes need only screenshot verification
+- **First QA round is one parallel batch**: run the automated pass, full-workbench screenshot, and targeted close-ups together; read all images, fix every finding in one pass, then re-shoot only the cards that changed
+- **One full-workbench screenshot at reduced scale** (device-scale ~0.5) is the primary pass — it catches overflow, overlap, dead zones and missing renders in one read
+- **Phone-width check**: render the card at 375px wide (or the equivalent `device-scale` on the full-size card) and confirm body text is readable — the percentage floor in `skeletons.md` §2 is the measurable form of this check
+- **Close-ups only for the 2-3 densest or darkest cards** (spec sheets, dark tickets, tall closing pages); a full-workbench pass plus targeted close-ups is complete QA
+- **Close-ups use the built-in `#qa=<card-id>` URL mode**: the workbench renders that one card alone, statically (other slots hidden, no pan/zoom transform); never build temporary QA scripts per run
+- **Persistent Chrome profile for headless runs**: pass a fixed `--user-data-dir=<qa-cache-dir>` so Google Fonts stay cached across runs
 
 ## Delivery
 
 - [ ] Click "Download PNG" in the browser; confirm the export size = card size × scale
 - [ ] Exported PNG has no missing glyphs (snapdom falls back when personality fonts have not loaded; after export, zoom in and spot-check 3 text locations)
 - [ ] Cards containing image assets (brand logos, photos): verify the **exported** PNG actually contains them — a pixel-sample check on the export (colored pixels inside the asset's box) catches the `file://` silent drop; assets must be inlined as `data:` URIs, never referenced by path
-- [ ] First export after opening can race snapdom's font-embedding pipeline: layout drift isolated to font-metric-sensitive regions (inline-block highlight blocks, giant Latin text in CJK lines) with the page render being correct is the signature. **Re-export once before debugging** — the second run reuses the warmed resource cache and is the trustworthy result; only investigate if the drift reproduces across exports
+- [ ] If the first export shows layout drift isolated to font-metric-sensitive regions (inline-block highlight blocks, giant Latin text in CJK lines) while the page render is correct, re-export once before debugging — the second run reuses the warmed resource cache; investigate only if the drift reproduces across exports

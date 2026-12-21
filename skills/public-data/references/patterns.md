@@ -34,7 +34,7 @@ const UA = { "User-Agent": "public-data-skill/0.1 (+https://github.com/wang1212/
 
 - Always set a timeout: `signal: AbortSignal.timeout(15000)`
 - Network error (`fetch failed` / `UND_ERR_CONNECT_TIMEOUT` / `ECONNRESET`): retry **once**; if it fails again on a documented-good endpoint, classify as *restricted egress* and report — see below
-- HTTP 429/503: honor `Retry-After` when present; otherwise back off (2 s, 8 s) and stop after two retries — a throttled endpoint is a finding, not an enemy
+- HTTP 429/503: honor `Retry-After` when present; otherwise back off (2 s, 8 s) and stop after two retries — record a throttled endpoint as a finding and stop
 - GitHub: check `x-ratelimit-remaining` on every response; when it hits single digits, stop batch reads and say how many calls are left
 
 ## Pagination shapes
@@ -65,6 +65,6 @@ const UA = { "User-Agent": "public-data-skill/0.1 (+https://github.com/wang1212/
 
 ## What not to do
 
-- No speculative bulk calls "while we're at it" — every call burns a shared anonymous budget (GitHub: 60/h across the whole IP)
+- No speculative bulk calls — every call burns a shared anonymous budget (GitHub: 60/h per IP)
 - No scraping HTML when an API exists; no retry storms against 429/403
 - No silent caching of results across tasks without a timestamp — stale data presented as live is fabrication

@@ -69,4 +69,4 @@ Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.
 
 ## Density
 
-Mid-high. The reference's keynote is "an editorial desk that shouts": giant type owns the page, block faces alternate, dense mono small text as substrate; example workbenches must place the material's full number and narrative layers into the layout, leaving no unbounded whitespace inside blocks.
+Mid-high. The keynote is "an editorial desk that shouts": giant type owns the page, block faces alternate, dense mono small text as substrate; example workbenches must place the material's full number and narrative layers into the layout, leaving no unbounded whitespace inside blocks.

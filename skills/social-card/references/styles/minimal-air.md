@@ -16,13 +16,13 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature �
 ## Component language
 
 - **Light-black contrast title** (first signature): within one line, 300-weight light text + 900 black-heavy keywords (`<strong>`), isomorphic across CJK and Latin (Inter / Noto Sans SC 300 + 900) — one black-heavy word inside a light sentence
-- **micro-caps meta**: Inconsolata caps, 0.22-0.28em letter-spacing, 16-22px; numbered format `01 — LABEL`, em-dash meta lines at both ends (`— OPENROUTER · 2026 —`)
+- **micro-caps meta** (optional): Inconsolata caps, 0.22-0.28em letter-spacing, 16-22px; numbered format `01 — LABEL`, em-dash meta lines at both ends (`— OPENROUTER · 2026 —`); only when it carries new information and never duplicated in a footer
 - **Hairline dividers**: 1px `rgba(12,12,9,0.16)`; zones are separated by lines, not containers — **zero panels, zero bordered boxes, zero shadows**
 - **Stat cells**: horizontal hairline column splits (adjacent cells `border-left`), Inter 900 big numbers + caps microlabel below; no cell background
 - **Row lists**: hairline rows; numbered rows = Inconsolata gray number + 500 main line + gray subnote; number rows = Inter 900 number + main line + right-end caps note
 - **Pull quote**: 300-weight large quotation + 900-weight emphasized phrase, mono source line below; optional small indigo mark
 - **Black pill**: ink reversed pill (`border-radius: 999px`), ≤1 per card, action-pointing only
-- **Four-edge closure**: top meta row + bottom footer row close the edges; **large central whitespace is the signature (bounded whitespace · hero field) — never stuff decorative elements into it**
+- **Four-edge closure**: the subject (giant title / giant number / hairline structure) reaches the edges; top meta row and bottom footer are optional chrome and never added just to close edges; **large central whitespace is the signature (bounded whitespace · hero field) — never stuff decorative elements into it**
 
 ## Forbidden
 
@@ -33,6 +33,7 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature �
 - Dense list stacking: **≤3 information groups per card** (meta / footer excluded); material must be cut until it can "breathe"; if it cannot be cut further, switch styles
 - **Single-frame dead zone**: a card is a single frame, not a webpage — web whitespace is scroll rhythm, card whitespace must serve the single frame's information; continuous empty space beyond half the card's short side, or an L-shaped dead zone (the no-man's-land boxed by title + bottom bar) means an unfinished composition. Fill priority: **giant-ize the typography (type as composition)** > add one real information component (quote / number row)
 - Two 900-heavy accent words on one card (the accent must be unique to exist)
+- Chrome rules: meta rows and footers are optional; never repeat masthead/source/section label across top and bottom; no decorative or slogan lines
 
 ## Font stack
 
@@ -45,7 +46,7 @@ Minimal air: Swiss minimalism on warm-white paper. Whitespace is the signature �
 
 ## Type scale
 
-Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
+Follow the global readability floor (`references/composition-grammar.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
 - Hero number: 14–20% of card width (Inter 900)
 - Large title: 7–12% (300-weight base, 900 accent words)

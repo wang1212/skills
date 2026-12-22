@@ -78,7 +78,7 @@
       }
       .dl:hover { background: #10B981; border-color: #10B981; }
 
-      /* Cards: each .card is one asset; sizes follow the presets in references/ratios.md as inline styles.
+      /* Cards: each .card is one asset; sizes follow the presets in references/output-specs.md as inline styles.
          Pan/zoom transforms apply only to #world (an ancestor of card elements), never to .card itself —
          snapdom captures element-level transforms and the export would shrink with them. */
       .card {
@@ -252,7 +252,7 @@
         });
       });
     </script>
-    <!-- snapdom.js lives in the same directory: copy it here from the skill's assets/ before publishing -->
+    <!-- snapdom.js lives in the same directory: copy it here from the skill's assets/vendor/ before publishing -->
     <script src="./snapdom.js"></script>
   </body>
 </html>

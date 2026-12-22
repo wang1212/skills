@@ -59,10 +59,10 @@
       .statband .n { font-family: "Archivo Black", sans-serif; color: #009866; line-height: 0.92; letter-spacing: -0.02em; }
       .statband .n.b { color: #0077BC; }
       .statband .k { font: 700 48px "JetBrains Mono", monospace; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.82); }
-      .foot { display: flex; justify-content: space-between; font: 400 48px "JetBrains Mono", monospace; letter-spacing: 0.08em; white-space: nowrap; }
+      .foot { display: none; }
 
       /* ============ 3:4 · proportion (mega lines + kblock) ============ */
-      #card-34 { padding: 40px 48px 32px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 20px; }
+      #card-34 { padding: 40px 48px 32px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 20px; }
       #card-34 .kickrow { display: flex; justify-content: space-between; align-items: center; }
       #card-34 .mega { font-size: 122px; }
       #card-34 .kblock { padding: 34px 40px 38px; display: grid; gap: 16px; align-content: space-between; }
@@ -77,7 +77,7 @@
       #card-34 .statband .n { font-size: 76px; }
 
       /* ============ 1:1 · comparison (mega lines + black slab with bars) ============ */
-      #card-11 { padding: 48px 56px 36px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 22px; }
+      #card-11 { padding: 48px 56px 36px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 22px; }
       #card-11 .kickrow { display: flex; justify-content: space-between; align-items: center; }
       #card-11 .mega { font-size: 128px; }
       #card-11 .kblock { padding: 34px 42px 38px; display: grid; gap: 18px; align-content: space-between; }
@@ -157,7 +157,6 @@
               <div class="cell"><span class="n">3.13Q</span><span class="k">TOKENS / YEAR</span></div>
               <div class="cell"><span class="n b">21%</span><span class="k">HUMANS</span></div>
             </div>
-            <div class="foot"><span>● OPENROUTER · 2026</span><span>MAKE IT BIG</span></div>
           </main>
         </section>
 
@@ -184,7 +183,6 @@
               <div class="cell"><span class="n">$0.88 → $0.14</span><span class="k">AVG PRICE / MILLION TOKENS</span></div>
               <div class="cell"><span class="n b">2×</span><span class="k">HALVED TWICE IN A YEAR</span></div>
             </div>
-            <div class="foot"><span>● OPENROUTER · 2026</span><span>MAKE IT BIG</span></div>
           </main>
         </section>
 
@@ -310,7 +308,7 @@
         });
       });
     </script>
-    <script src="../../../assets/snapdom.js"></script>
+    <script src="../../assets/vendor/snapdom.js"></script>
     <script>
       if (location.hash === '#selftest') {
         window.addEventListener('load', async function () {

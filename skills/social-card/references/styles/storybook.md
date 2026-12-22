@@ -26,7 +26,7 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 - **Cream CTA block**: cream-base block with 3px ink outline and 24px radius, the picture-book "tonight's story" closing slot — quote / three actions + pill buttons
 - **White wcard**: white-base block with 3px ink outline, 16px radius — itinerary rows, stat blocks
 - **Stat strip**: white cards ×4 (big number + caps microlabel below)
-- **Italic wave footer**: `~ OPENROUTER · STATE OF AI 2026 ~` in teal, the closing signature line
+- **Italic wave footer** (optional): `~ OPENROUTER · STATE OF AI 2026 ~` in teal, only as a source/attribution line when the source appears nowhere else on the card; never a decorative signature line, never repeating the top marker. Omit on covers by default
 - **Centered section marker + centered title**: the composition axis of a picture-book chapter page (distinct from other styles' left-aligned axis)
 
 ## Forbidden
@@ -37,6 +37,7 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 - More than 2 highlight chips per card; chips carry keywords, never whole sentences
 - Fake UI buttons (a button must carry real information: an action name, data — or just leave it out)
 - Unbounded whitespace (same global single-frame dead-zone red line): color-cap cards, CTA blocks, itinerary rows are the fill elements; never fabricate data
+- Chrome rules: section markers and wave footers are optional; never repeat masthead/source/section label across top and bottom; no decorative signature lines
 
 ## Font stack
 
@@ -50,7 +51,7 @@ Storybook: "a printed picture-book page" on cream paper. The signature is **stor
 
 ## Type scale
 
-Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
+Follow the global readability floor (`references/composition-grammar.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
 - Giant number: 12–18% of card width (Cossette)
 - Large title: 6–10% (ZCOOL KuaiLe)

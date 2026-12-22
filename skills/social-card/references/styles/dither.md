@@ -21,7 +21,7 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 - **Hard right angles** (second signature): global `border-radius: 0` (small pills may use 2px) — every card, button, and block is square
 - **Thin printing frame**: white cards with 1-2px `#111827` square borders, no shadow or extremely faint (flat printing)
 - **Blue accent**: blue keyword in titles, blue big numbers (on white cards), blue solid square buttons, blue status pills
-- **Black marquee bar**: black base, white mono caps (`DOT BY DOT · PIXEL BY PIXEL · SHADE BY SHADE` style) — the rhythm divider for wide and tall cards
+- **Black marquee bar** (optional): black base, white mono caps — the rhythm divider for wide and tall cards; it must carry real content, source or section information, never a decorative slogan (`DOT BY DOT · PIXEL BY PIXEL · SHADE BY SHADE` style is forbidden)
 - **Dark halftone ticket card**: halftone-dark base + mono head (`REPORT #2026 · …`) + status pill + row list (mono white key + white main line + right-aligned blue value pill)
 - **Spec two-column table**: key (mono) ↔ value (right-aligned, Space Grotesk 700) rows inside a thin-framed white card, 1px row rules
 - **Stats white-card row**: white thin-frame cards ×N, blue big numbers + caps note below
@@ -36,6 +36,7 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 - Large mono body text (mono only on caps / keys / value labels / statuses)
 - Shadows, glow, gradients (printing is flat)
 - Unbounded whitespace (same global single-frame dead-zone red line): ticket rows, spec rows, stat cells are the fill elements; every remaining metric gets listed — never fabricate
+- Chrome rules: section markers and marquee bars are optional; never repeat masthead/source/section label across top and bottom; no decorative slogans or style labels in chrome
 
 ## Font stack
 
@@ -48,7 +49,7 @@ Dither: a "halftone print workshop" on warm-white printing paper. The signatures
 
 ## Type scale
 
-Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
+Follow the global readability floor (`references/composition-grammar.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
 - Giant number: 12–18% of card width (Space Grotesk 700)
 - Large title: 6–10% (Noto 700)
@@ -59,7 +60,7 @@ Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.
 ## Composition grammar
 
 - **Print-workshop grammar**: thin 1–2px ink frames on white cards, radius 0, blue as the only accent, flat printing (no shadows / glow / gradients)
-- **Halftone dot texture** on the hero block, ticket card or CTA block — ≤ 2 spots per card; a black marquee bar closes wide and tall cards
+- **Halftone dot texture** on the hero block, ticket card or CTA block — ≤ 2 spots per card; an optional black marquee bar (carrying real content/source) may close wide and tall cards
 - **The encoded relation is drawn with print components**: proportion = filled dot/halftone field or bar, comparison = two-bar length pair or spec-table values, sequence = ticket rows with keys + value pills
 - **Centered section marker** (`▪ LABEL — SUB`) opens the card; the axis is centered or left-aligned, chosen per card
 - **Variation axes**: focal element (dark halftone ticket block / spec table / giant blue number), axis (centered / left), marquee placement, dot-texture spot

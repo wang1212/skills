@@ -58,10 +58,10 @@
       .strip .v { font-size: 56px; font-weight: 700; }
       .strip .v.am { color: #CC8800; }
       .strip .k { font: 700 48px "JetBrains Mono", monospace; letter-spacing: 0.08em; color: rgba(28, 23, 20, 0.72); }
-      .foot { display: flex; justify-content: space-between; font: 400 48px "JetBrains Mono", monospace; letter-spacing: 0.08em; white-space: nowrap; }
+      .foot { display: none; }
 
       /* ============ 3:4 · proportion ============ */
-      #card-34 { padding: 44px 48px 34px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 24px; }
+      #card-34 { padding: 44px 48px 34px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 24px; }
       #card-34 .title { font-size: 110px; }
       #card-34 .slab { padding: 38px 44px 40px; display: grid; gap: 18px; align-content: space-between; }
       #card-34 .slab .num { font-size: 420px; }
@@ -71,10 +71,9 @@
       #card-34 .bar .rest { background: rgba(239, 233, 220, 0.22); }
       #card-34 .leg { display: flex; justify-content: space-between; font: 700 44px "JetBrains Mono", monospace; }
       #card-34 .strip { grid-template-columns: 1.35fr 0.65fr; }
-      #card-34 .foot { margin-top: 2px; }
 
       /* ============ 1:1 · comparison ============ */
-      #card-11 { padding: 52px 60px 40px; display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 24px; }
+      #card-11 { padding: 52px 60px 40px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 24px; }
       #card-11 .title { font-size: 122px; }
       #card-11 .slab { padding: 34px 44px; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
       #card-11 .slab .num { font-size: 320px; color: #CC8800; }
@@ -146,7 +145,6 @@
               <div class="cell"><span class="v am">3.13Q tokens / year</span><span class="k">SERVED · 2026</span></div>
               <div class="cell"><span class="v">21%</span><span class="k">HUMANS</span></div>
             </div>
-            <div class="foot"><span>© 2026 OPENROUTER</span><span>STATE OF AI 2026</span></div>
           </main>
         </section>
 
@@ -173,7 +171,6 @@
               <div class="cell"><span class="v am">$0.88 → $0.14</span><span class="k">AVG PRICE / MILLION TOKENS</span></div>
               <div class="cell"><span class="v">2×</span><span class="k">HALVED TWICE IN A YEAR</span></div>
             </div>
-            <div class="foot"><span>© 2026 OPENROUTER</span><span>STATE OF AI 2026</span></div>
           </main>
         </section>
 
@@ -295,7 +292,7 @@
         });
       });
     </script>
-    <script src="../../../assets/snapdom.js"></script>
+    <script src="../../assets/vendor/snapdom.js"></script>
     <script>
       if (location.hash === '#selftest') {
         window.addEventListener('load', async function () {

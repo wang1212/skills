@@ -29,9 +29,9 @@ Type-as-image impact posters: Archivo Black ultra-black giant type as the protag
 7. **Manifesto numbered grid** (second signature): an N-cell grid (2px black grid rules), cell bases alternating white/blue/black; each cell: mono numbering `01 // CAPS` + bold title + mono body (+ optional data line); blue/black cells reversed.
 8. **Black-base work-row list**: black band, multiple rows — mono row number + white bold title + gray mono sub (+ mono data line) + status chip right (green base / blue base / white outline), 1px white dividers between rows.
 9. **Large-quote-mark quote card**: white card, thin rule frame, giant Archivo quote mark (blue or green) + bold quote + mono attribution; never editorial's full-width black-base quote band.
-10. **Green chip kicker**: section marker = green-base chip (mono black text `01 · CAPS`) + gray mono side note.
+10. **Green chip kicker** (optional): section marker = green-base chip (mono black text `01 · CAPS`) + gray mono side note; only when it carries new information, never duplicated in a footer.
 11. **Blue CTA block**: full-width blue base, white Archivo giant type (hollow + solid may mix) + white mono sub + black-base white-text button `↗`.
-12. **Mono footer**: `● XXX · EST. 2026` left, `MAKE IT BIG OR GO HOME` right.
+12. **Mono footer** (optional): a single source/attribution line (`● XXX · EST. 2026`), only when that source appears nowhere else on the card; no slogan right-hand copy (`MAKE IT BIG OR GO HOME` is forbidden). Omit on covers by default.
 
 ## Forbidden
 
@@ -43,6 +43,7 @@ Type-as-image impact posters: Archivo Black ultra-black giant type as the protag
 - Isomorphic triptych cards, black-white quote bands, pricing triptych, white-base thin-frame stat strips are forbidden (editorial-poster exclusive).
 - Rotation/tilt/stacking are forbidden (neo-brutalism exclusive) — bold-impact is entirely grid-aligned.
 - Unbounded whitespace: large blocks (kblock/bblock/ctab) must fill their interiors (giant number + title/body + checklist + buttons tiered and spread, space-evenly); all remaining material gets listed; grid-cell and list-row spacing is rhythm, not dead zone.
+- Chrome rules: kicker and footer are optional; never repeat masthead/source/section label across top and bottom rows; never use slogans or style labels as footer copy.
 
 ## Font stack
 
@@ -52,7 +53,7 @@ Type-as-image impact posters: Archivo Black ultra-black giant type as the protag
 
 ## Type scale
 
-Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
+Follow the global readability floor (`references/composition-grammar.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
 - Mega type: 8–14% of card width (Archivo Black); CTA mega type: 7–10%
 - Giant numbers: 8–18%

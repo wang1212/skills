@@ -1,17 +1,21 @@
 # Visual QA checklist
 
-The Agent opens the workbench page (`<slug>.html`) in a browser and checks item by item; failing items are fixed in the order skeleton → font size → spacing — never start from style micro-tuning. Re-check after fixes; all items pass before delivery.
+The Agent opens the workbench page (`<slug>.html`) in a browser and checks item by item; failing items are fixed in the order composition → font size → spacing — never start from style micro-tuning. Re-check after fixes; all items pass before delivery.
 
 ## General (both registers)
 
 - [ ] All elements inside the card: `margin` reset to zero then assigned explicitly (UA default `1em` scales with font size and pushes elements into adjacent layers at giant sizes)
-- [ ] No brand elements inside the card, unless it is a user-requested brand slot (account name / logo)
+- [ ] No brand elements inside the card, unless it is a user-requested brand slot (account name / logo); article tags / community hashtags are not cover content
+- [ ] **Subject dominance**: the subject (title / claim / encoded field) owns the frame; deleting every top meta row, kicker, footer and status bar loses no information — if it does, remove them
+- [ ] **No chrome repetition**: masthead, source, section label or number appears at most once per card; a footer never restates the kicker, title or hero
+- [ ] **No decorative chrome**: no slogans, style labels or signature lines (`MAKE IT BIG`, `WARM CREAM · BURNT ORANGE`, `~ REPORT ~`)
+- [ ] **Edge closure by subject**: edges are closed by the subject/blocks, not by meta rows or footer bars added to fill a band
 - [ ] Every number and factual claim on the card has a source in the user's content
 - [ ] Every visible text is content, source or brand: no template names, placeholders, empty footers, beat/page counters, or composition-relation labels (`PROPORTION`, `COMPARISON`, `SEQUENCE`); real content step numbers and section numbers are allowed
 - [ ] Every number is understandable **without reading the source**: thesis numbers and labeled comparisons stand alone; worked-example numbers sit inside a block that names the case — no naked case arithmetic in hero or stat slots
 - [ ] No text is clipped (check every block's edges)
 - [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
-- [ ] **Readability floor**: body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12% (table in `references/skeletons.md` §2); at 375px wide the body text is still ≥ 11px; hierarchy ≤ 3 levels; body text is never light gray
+- [ ] **Readability floor**: body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12% (table in `references/composition-grammar.md` §2); at 375px wide the body text is still ≥ 11px; hierarchy ≤ 3 levels; body text is never light gray
 - [ ] **Fill**: outer margin ≤ 5% of card width; gaps between blocks ≤ 1.5 × body line-height; no single empty band > 8% of card area
 - [ ] **Not a landing page**: no pill button rows, rounded card grids, hero → features → CTA flow, gray captions, wide section padding
 - [ ] **Composition varies**: differs from the other cards in the workbench in at least one of focal position / primary encoding / block geometry
@@ -51,7 +55,7 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - **Automated pass cadence**: run the measure pass once per workbench, and again only after structural changes (card slots added/removed, template change, export-size change). Content and in-block CSS fixes need only screenshot verification
 - **First QA round is one parallel batch**: run the automated pass, full-workbench screenshot, and targeted close-ups together; read all images, fix every finding in one pass, then re-shoot only the cards that changed
 - **One full-workbench screenshot at reduced scale** (device-scale ~0.5) is the primary pass — it catches overflow, overlap, dead zones and missing renders in one read
-- **Phone-width check**: render the card at 375px wide (or the equivalent `device-scale` on the full-size card) and confirm body text is readable — the percentage floor in `skeletons.md` §2 is the measurable form of this check
+- **Phone-width check**: render the card at 375px wide (or the equivalent `device-scale` on the full-size card) and confirm body text is readable — the percentage floor in `composition-grammar.md` §2 is the measurable form of this check
 - **Close-ups only for the 2-3 densest or darkest cards** (spec sheets, dark tickets, tall closing pages); a full-workbench pass plus targeted close-ups is complete QA
 - **Close-ups use the built-in `#qa=<card-id>` URL mode**: the workbench renders that one card alone, statically (other slots hidden, no pan/zoom transform); never build temporary QA scripts per run
 - **Persistent Chrome profile for headless runs**: pass a fixed `--user-data-dir=<qa-cache-dir>` so Google Fonts stay cached across runs

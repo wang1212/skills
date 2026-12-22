@@ -58,7 +58,7 @@
       .foot { display: flex; justify-content: space-between; font: 400 40px "IBM Plex Mono", monospace; letter-spacing: 0.08em; }
 
       /* ============ 3:4 · proportion (halftone hero) ============ */
-      #card-34 { padding: 44px 48px 36px; display: grid; grid-template-rows: auto auto 1fr auto auto auto; gap: 22px; justify-items: center; text-align: center; }
+      #card-34 { padding: 44px 48px 36px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 22px; justify-items: center; text-align: center; }
       #card-34 .title { font-size: 112px; }
       #card-34 .hero { width: 100%; padding: 34px 40px 36px; display: grid; gap: 18px; justify-items: center; align-content: space-between; }
       #card-34 .hero .num { font-size: 400px; color: #FFFFFF; }
@@ -70,11 +70,9 @@
       #card-34 .stat { padding: 18px 22px; display: grid; gap: 4px; text-align: left; }
       #card-34 .stat .v { font-size: 56px; font-weight: 700; }
       #card-34 .stat .k { font: 700 40px "IBM Plex Mono", monospace; letter-spacing: 0.08em; color: #3B82F6; }
-      #card-34 .marquee { width: 100%; height: 84px; font-size: 48px; }
-      #card-34 .foot { width: 100%; }
 
       /* ============ 1:1 · comparison (ticket card) ============ */
-      #card-11 { padding: 52px 60px 40px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 24px; justify-items: center; text-align: center; }
+      #card-11 { padding: 52px 60px 40px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 24px; justify-items: center; text-align: center; }
       #card-11 .title { font-size: 122px; }
       #card-11 .ticket { width: 100%; padding: 28px 36px 32px; display: grid; gap: 20px; text-align: left; }
       #card-11 .thead { display: flex; justify-content: space-between; align-items: center; font: 700 48px "IBM Plex Mono", monospace; letter-spacing: 0.08em; }
@@ -89,10 +87,9 @@
       #card-11 .spec { width: 100%; padding: 20px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; text-align: left; }
       #card-11 .spec .k { font: 700 48px "IBM Plex Mono", monospace; color: #3B82F6; }
       #card-11 .spec .v { font-size: 54px; font-weight: 700; }
-      #card-11 .marquee { width: 100%; height: 88px; font-size: 48px; }
 
       /* ============ 16:9 · sequence (ticket rows) ============ */
-      #card-169 { padding: 38px 52px 30px; display: grid; grid-template-rows: auto 1fr auto auto; gap: 18px; }
+      #card-169 { padding: 38px 52px 30px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
       #card-169 .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
       #card-169 .title { font-size: 118px; }
       #card-169 .ticket { padding: 18px 30px; display: grid; grid-template-rows: repeat(3, 1fr); }
@@ -106,7 +103,6 @@
       #card-169 .stat { padding: 12px 20px; display: flex; align-items: baseline; gap: 12px; }
       #card-169 .stat .v { font-size: 52px; font-weight: 700; color: #3B82F6; }
       #card-169 .stat .k { font: 700 52px "IBM Plex Mono", monospace; letter-spacing: 0.06em; }
-      #card-169 .marquee { height: 80px; font-size: 52px; }
     </style>
   </head>
   <body>
@@ -150,8 +146,6 @@
               <div class="stat wcard"><span class="v">3.13Q tokens / year</span><span class="k">SERVED · 2026</span></div>
               <div class="stat wcard"><span class="v">21%</span><span class="k">HUMANS</span></div>
             </div>
-            <div class="marquee">DOT BY DOT · PIXEL BY PIXEL</div>
-            <div class="foot"><span>OPENROUTER · 2026</span><span>STATE OF AI</span></div>
           </main>
         </section>
 
@@ -176,7 +170,6 @@
               <div><div class="k">AVG PRICE</div><div class="v">$0.88 → $0.14</div></div>
               <div><div class="k">CHANGE</div><div class="v">halved twice in a year</div></div>
             </div>
-            <div class="marquee">SHADE BY SHADE · 2026</div>
           </main>
         </section>
 
@@ -203,7 +196,6 @@
               <div class="stat wcard"><span class="v">3.13Q</span><span class="k">TOKENS</span></div>
               <div class="stat wcard"><span class="v">82%</span><span class="k">NEW MODELS</span></div>
             </div>
-            <div class="marquee">DOT BY DOT · PIXEL BY PIXEL</div>
           </main>
         </section>
       </div>
@@ -305,7 +297,7 @@
         });
       });
     </script>
-    <script src="../../../assets/snapdom.js"></script>
+    <script src="../../assets/vendor/snapdom.js"></script>
     <script>
       if (location.hash === '#selftest') {
         window.addEventListener('load', async function () {

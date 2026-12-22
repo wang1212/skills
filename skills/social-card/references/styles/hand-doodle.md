@@ -40,6 +40,7 @@ Hand-doodle: "notebook annotations" on grid paper. The signature is **highlighti
 - Grid opacity > 0.14; never swap the grid paper for another texture
 - Downgrading hand-drawn into "random doodling": annotations must be real judgments, sticky notes must carry real information — **every decorative element is an information element**
 - Unbounded whitespace (same global single-frame dead-zone red line): fill gaps first with annotations, sticky notes, real data rows; never fabricate rows
+- Chrome rules: no decorative header/footer rows; source pills and key caps are optional and carry new information only — never repeat the masthead/source or use them as pure decoration
 
 ## Font stack
 
@@ -53,7 +54,7 @@ Hand-doodle: "notebook annotations" on grid paper. The signature is **highlighti
 
 ## Type scale
 
-Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
+Follow the global readability floor (`references/composition-grammar.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
 - Giant number: 12–18% of card width (Delius)
 - Large title: 7–11% (Long Cang)

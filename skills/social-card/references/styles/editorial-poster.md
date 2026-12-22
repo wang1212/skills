@@ -20,7 +20,7 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 
 1. **Black-box reversed word** (first signature): a title keyword pressed onto a black block, white text (`background:var(--ink); color:var(--paper); padding:0 .2em`); ≤2 per title.
 2. **Amber accent word**: another keyword in the title set directly in amber; sharing a title with the black-box word creates the "two-color accent" rhythm.
-3. **Kicker marker**: `– CAPS LABEL –` (mono, dashes on both ends) opens a section, followed by the large title (with orange word / black-box word), with a mono side note at the line's right end (e.g. `FEATURED · 03`, `24 STEPS`).
+3. **Kicker marker** (optional): `– CAPS LABEL –` (mono, dashes on both ends) opens a section when it adds section context not already in the title; the mono side note at the line's right end must carry new information (e.g. `FEATURED · 03`, `24 STEPS`), never repeat the source shown elsewhere. Skip the kicker on covers unless the masthead/series name is essential.
 4. **Isomorphic triptych cards** (second signature): three isomorphic cards, three bases — white card (thin frame) / burnt-orange card reversed / black card reversed; mono numbering in the card head (`POSTER 01`), large card name, mono small body; all-white card groups are forbidden.
 5. **Stat strip**: one row of 4 cells, separated by thin black frames (adjacent-cell borders), each cell a gray mono label + large value (amber or warm black).
 6. **Step card**: 01-04 large amber numbers (Chakra) + warm-black title + mono body, white base with thin frame.
@@ -29,7 +29,7 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 9. **FAQ**: mono numbering `Q/01` (amber) + warm-black bold question + gray mono answer, thin dividers between rows.
 10. **Black CTA slab**: black-base reversed large title (amber word) + mono sub + burnt-orange solid button (mono copy).
 11. **Solid buttons**: square, burnt-orange or warm-black base, reversed mono copy; no ghost buttons (poster grammar has no outlined buttons).
-12. **Mono footer**: `© 2026 XXX · YYY` left, `WARM CREAM · BURNT ORANGE` right.
+12. **Mono footer** (optional): a single source/attribution line (`© 2026 XXX · YYY`), only when that source appears nowhere else on the card; never repeat the kicker/masthead, never add style labels (`WARM CREAM · BURNT ORANGE` is forbidden). Omit on covers by default.
 
 ## Forbidden
 
@@ -39,6 +39,7 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 - Triptych cards must be isomorphic with three colors; making the triptych all-white or all-black is forbidden.
 - ≤2 black-box reversed words per title; pressing the entire title into a black block is forbidden.
 - Unbounded whitespace: any 1fr-tall large block (slabs, cards, quote bands) must fill its interior (space-evenly / tiered content spread); all remaining material gets listed — faking composition with whitespace is forbidden.
+- Chrome rules: kicker and footer are optional; never repeat masthead/source/section label across top and bottom rows; never use style labels or slogans as footer copy.
 
 ## Font stack
 
@@ -48,7 +49,7 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 
 ## Type scale
 
-Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
+Follow the global readability floor (`references/composition-grammar.md` §2): body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12%. On this style:
 
 - Giant word/number: 12–19% of card width (Chakra Petch)
 - Large title: 6–10%
@@ -59,7 +60,7 @@ Follow the global readability floor (`references/skeletons.md` §2): body ≥ 3.
 ## Composition grammar
 
 - **Warm cream paper**; burnt-orange slabs and black blocks are the heavy carriers; amber is the only accent color (never a full-block base)
-- **Title rhythm**: black-box reversed keyword + amber accent word (≤ 2 black-box words per title); a kicker marker with a mono side note opens the card
+- **Title rhythm**: black-box reversed keyword + amber accent word (≤ 2 black-box words per title); a kicker marker with a mono side note may open the card only when it carries new information (see component 3)
 - **Isomorphic triptych cards** (white / orange / black) only when the content is genuinely three parallel items; a stat strip, black quote band, step cards or a black CTA slab carry other relations
 - **The encoded relation** (proportion field, comparison pair, sequence steps) is drawn in the largest block — a burnt-orange slab or black band — and fills its interior (space-evenly / tiered spread)
 - **Variation axes**: focal element (reversed giant number slab / triptych / quote band / step cards), title position (left cluster / full-width), column structure (two-column / full-width stack), band placement

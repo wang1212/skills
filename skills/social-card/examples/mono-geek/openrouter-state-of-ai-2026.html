@@ -55,7 +55,7 @@
       .prompt { color: #37F712; }
 
       /* ============ 3:4 · proportion (terminal) ============ */
-      #card-34 { display: grid; grid-template-rows: auto auto 1fr auto auto; }
+      #card-34 { display: grid; grid-template-rows: auto auto 1fr auto; }
       #card-34 .cmd { padding: 28px 44px 0; font: 700 44px "JetBrains Mono", monospace; }
       #card-34 .body { padding: 30px 44px 36px; display: grid; grid-template-rows: auto 1fr; gap: 22px; }
       #card-34 .title { font: 700 104px/1.14 "Space Mono", "Noto Sans SC", monospace; letter-spacing: -0.02em; color: #FFFFFF; }
@@ -69,7 +69,6 @@
       #card-34 .leg .r { color: #FFFFFF; }
       #card-34 .out { padding: 0 44px 30px; display: grid; gap: 10px; font: 700 46px "JetBrains Mono", "Noto Sans SC", monospace; color: #E7E5E4; }
       #card-34 .out .k { color: #00A6F4; }
-      #card-34 .statusbar { height: 104px; font-size: 40px; }
 
       /* ============ 1:1 · comparison (paper document) ============ */
       #card-11 { display: grid; grid-template-rows: auto 1fr auto auto; gap: 26px; }
@@ -146,7 +145,6 @@
               <span><span class="k">✓</span> 3.13Q tokens served / year</span>
               <span><span class="k">✓</span> the caller is no longer human</span>
             </div>
-            <div class="statusbar"><span>OPENROUTER · 2026</span><span>AGENT TRAFFIC</span></div>
           </main>
         </section>
 
@@ -169,7 +167,7 @@
               <div class="barrow row new"><span class="k">$0.14</span><div class="track"><div class="fill"></div><span class="out">2026</span></div></div>
             </div>
             <div class="note">Avg price per million tokens — halved twice in a year.</div>
-            <div class="statusbar"><span>PRICE COLLAPSE · -84%</span><span>OPENROUTER · 2026</span></div>
+            <div class="statusbar"><span>OPENROUTER · 2026</span></div>
           </main>
         </section>
 
@@ -195,7 +193,7 @@
                 <div class="row"><span class="n">03</span><div><div class="t">MULTI-MODEL ROUTING</div><div class="d">44 models tried per quarter</div></div></div>
               </div>
             </div>
-            <div class="statusbar"><span>22% ZDR SHARE · ROUTING IS THE MOAT</span><span>OPENROUTER · 2026</span></div>
+            <div class="statusbar"><span>22% ZDR SHARE · ROUTING IS THE MOAT</span></div>
           </main>
         </section>
       </div>
@@ -297,7 +295,7 @@
         });
       });
     </script>
-    <script src="../../../assets/snapdom.js"></script>
+    <script src="../../assets/vendor/snapdom.js"></script>
     <script>
       if (location.hash === '#selftest') {
         window.addEventListener('load', async function () {

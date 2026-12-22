@@ -1,6 +1,6 @@
 # Composition grammar
 
-How a card is composed: the content decides the relation, the relation decides the visual encoding, the style pack decides the visual language. There is no per-ratio slot template — two cards of the same ratio with different content should not share a skeleton, and the same content in two style packs should not share a composition.
+How a card is composed: the content decides the relation, the relation decides the visual encoding, the style pack decides the visual language. There is no per-ratio slot template — two cards of the same ratio with different content should not share a composition, and the same content in two style packs should not share a composition.
 
 ## 1. Generation model: relation → encoding → style
 
@@ -43,6 +43,7 @@ Measured against the card **width** — that is what scales when the card is fit
 - Gaps between blocks are separation, not section padding: ≤ 1.5 × the adjacent body line-height.
 - A single empty band larger than 8% of the card area is a failure. Bounded whitespace is allowed only when it is the hero field around the anchor (e.g. giant type); an empty corner, a hollow panel or a bare band is unfinished. A card that deliberately uses hero-field whitespace declares `data-whitespace="hero-field"` on the `.card` element so the measurement script does not flag it.
 - Content must reach the frame: blocks or bands close all four edges; there is no page-like margin around the composition.
+- Edge closure is the subject's job: the title, encoded field or content blocks reach the edges. Never add a top meta row or footer bar just to close an edge or fill an empty band.
 
 ## 4. Landing-page tells (banned)
 
@@ -57,8 +58,8 @@ A card that reads like a web page section fails regardless of how clean it looks
 ## 5. Anti-homogeneity
 
 - One workbench (one request) never repeats a composition operation. For each card change at least one of: **focal position** (center / corner / edge / split), **primary encoding** (see §1), **block geometry** (full-bleed band / overlap / stepped / split / nested / scatter).
-- The default web three-band skeleton — title on top, stats in the middle, list at the bottom, footer bar — is banned unless the content itself is a sequence.
-- Before writing HTML, deal 3 candidate composition moves with `node scripts/deal.mjs` (16-move deck, rolling history in `.social-card/deal-history.json` so consecutive cards avoid the same operation); pick the move that fits the relation, or combine two — the deal is a starting point, not a substitute for content fit.
+- The default web three-band layout — title on top, stats in the middle, list at the bottom, footer bar — is banned unless the content itself is a sequence. A card wrapped in top meta row + bottom footer chrome is the same failure.
+- Before writing HTML, pick 3 candidate composition moves with `node scripts/pick-composition.mjs` (16-move set, rolling history in `.social-card/composition-history.json` so consecutive cards avoid the same operation); pick the move that fits the relation, or combine two — the pick is a starting point, not a substitute for content fit.
 - `examples/` are finished references, not templates: never copy an example's layout 1:1.
 
 ## 6. Technique vocabulary (optional)
@@ -79,5 +80,9 @@ A card that reads like a web page section fails regardless of how clean it looks
 - Edge closure on all four sides: the layout must reach all four card edges (something closes top / bottom / left / right); large bare base-color areas at any ratio mean a failing layout
 - One hero per card: the single visual anchor (giant number / large title / encoded field); every other element's font size ≤ 40% of the hero's
 - Background texture layers: opacity ≤ 0.35, must not interfere with foreground readability
-- **Content-only copy**: top meta rows, section markers, footers, status bars and page counters must carry real content, source or brand information. Never use them for process or template labels (`TEMPLATE`, `YOUR BRAND`, `PROPORTION`, `COMPARISON`, `SEQUENCE`, `01 / 03` beat counters, empty placeholders). Real step numbers, section numbers, rankings and content sequences are allowed when they come from the material
+- **Subject first; chrome is optional**: the subject (title / claim / encoded field) owns the visual anchor and the frame's area. Top meta rows, kickers, footers and status bars are optional chrome, not default card components — a cover or any card without them is complete. Edge closure comes from the subject, not from chrome
+- **Chrome must earn its place**: a meta row or footer exists only when it carries non-redundant information (source, attribution, date) that appears nowhere else on the card. If deleting it loses no information, delete it
+- **No chrome repetition**: a masthead, source name, section label or number appears at most once per card — never in both a top row and a footer, and never restating the title or hero
+- **No slogan or style labels in chrome**: decorative signature lines (`MAKE IT BIG`, `WARM CREAM · BURNT ORANGE`, `~ REPORT ~`) are banned; chrome is not a place for voice
+- **Content-only copy**: top meta rows, section markers, footers, status bars and page counters must carry real content, source or brand information, and only under the chrome rules above. Never use them for process or template labels (`TEMPLATE`, `YOUR BRAND`, `PROPORTION`, `COMPARISON`, `SEQUENCE`, `01 / 03` beat counters, empty placeholders). Real step numbers, section numbers, rankings and content sequences are allowed when they come from the material
 - **Examples are deliverables**: `examples/` must read as finished cards; keep any teaching notes about relation or style in the reference docs, not in the card copy

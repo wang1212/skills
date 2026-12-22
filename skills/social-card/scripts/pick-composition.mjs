@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Deals composition moves for a card and keeps a rolling history so consecutive cards
+// Picks composition moves for a card and keeps a rolling history so consecutive cards
 // do not repeat the same composition operation.
-// Usage: node scripts/deal.mjs [--n 3] [--reset] [--seed <n>] [--history <file>]
+// Usage: node scripts/pick-composition.mjs [--n 3] [--reset] [--seed <n>] [--history <file>]
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -30,7 +30,7 @@ const flag = (name) => args.includes(name);
 const value = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 
 const count = Math.max(1, Math.min(MOVES.length, parseInt(value('--n', '3'), 10) || 3));
-const historyFile = value('--history', join(process.cwd(), '.social-card', 'deal-history.json'));
+const historyFile = value('--history', join(process.cwd(), '.social-card', 'composition-history.json'));
 const seedArg = value('--seed', null);
 
 if (flag('--reset') && existsSync(historyFile)) {
@@ -62,12 +62,12 @@ for (let i = pool.length - 1; i > 0; i--) {
   const j = Math.floor(random() * (i + 1));
   [pool[i], pool[j]] = [pool[j], pool[i]];
 }
-const dealt = pool.slice(0, count);
+const picked = pool.slice(0, count);
 
-history.recent = [...history.recent, ...dealt.map((m) => m.id)].slice(-9);
+history.recent = [...history.recent, ...picked.map((m) => m.id)].slice(-9);
 mkdirSync(dirname(historyFile), { recursive: true });
 writeFileSync(historyFile, JSON.stringify(history, null, 2));
 
-console.log('social-card deal — ' + dealt.length + ' composition move(s) (avoiding the last 9 dealt)');
-dealt.forEach((m, i) => console.log('  ' + (i + 1) + '. ' + m.text));
-console.log('Pick the move that fits the content\'s relation (or combine two). The deal is a provocation, not a rule.');
+console.log('social-card pick — ' + picked.length + ' composition move(s) (avoiding the last 9 picked)');
+picked.forEach((m, i) => console.log('  ' + (i + 1) + '. ' + m.text));
+console.log('Pick the move that fits the content\'s relation (or combine two). The pick is a starting point, not a rule.');

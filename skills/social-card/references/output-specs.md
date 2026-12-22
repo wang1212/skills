@@ -1,4 +1,4 @@
-# Ratios
+# Output specs
 
 ## Size derivation
 
@@ -21,7 +21,7 @@ Size = platform official spec × 2 (retina clarity headroom). The table below is
 
 ## Ratio families
 
-Families only group ratios by display and crop behavior — **composition is never chosen by ratio family**: it comes from the content's relation plus the style pack's composition grammar (`references/skeletons.md`), and the readability floor is a percentage of card width, so the same type scale holds at every ratio.
+Families only group ratios by display and crop behavior — **composition is never chosen by ratio family**: it comes from the content's relation plus the style pack's composition grammar (`references/composition-grammar.md`), and the readability floor is a percentage of card width, so the same type scale holds at every ratio.
 
 | Family | Members | Display note |
 | --- | --- | --- |

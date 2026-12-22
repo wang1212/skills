@@ -45,7 +45,7 @@ CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、Ope
 - **[public-data](skills/public-data/)** — 从免费公开 API 抓实时数据，每个数字带出处
 - **[content-repurpose](skills/content-repurpose/)** — 一篇成稿改写为 X、小红书、公众号贴图和即刻动态（依赖 social-card、humanizer-voice）
 - **[humanizer-voice](skills/humanizer-voice/)** — 中文去 AI 味与个人声线层
-- **[motion-video](skills/motion-video/)** — 用 HTML 做动态短视频（数据动画、终端演示、UI 操作演示、图片/视频素材、形状变形、粒子/物理模拟、产品流程讲解、AI 配音口播、音频驱动字幕），逐帧渲染成 MP4
+- **[motion-video](skills/motion-video/)** — 用 HTML 做动态短视频（数据动画、终端演示、UI 操作演示、图片/视频素材、镜头语言、转场特效、形状变形、粒子/物理模拟、产品流程讲解、AI 配音口播、音频驱动字幕），逐帧渲染成 MP4
 
 每个技能的完整流程、规则与示例见其 `SKILL.md`。
 

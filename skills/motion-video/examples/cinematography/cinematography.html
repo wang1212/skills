@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motion-video · example · cinematography</title>
+<!--
+  Reference: cinematography (9:16, 16s).
+  Push-in, parallax, rack focus, impact shake, 3D tilt, whip pan, zoom-through and pull-out.
+  Every transform is a pure function of t in seek(t); first and last frames are complete stills.
+  Render: node scripts/render.mjs cinematography.html -o cinematography.mp4 --poster cinematography-poster.png
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070C; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1080px; height: 1920px;
+    background: #0B1020; color: #F8FAFC;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .beat { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform-origin: 50% 45%; will-change: transform, opacity; }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  .inner { position: absolute; left: 90px; right: 90px; top: 192px; bottom: 346px; }
+  .main {
+    position: absolute; inset: 0 0 76px 0;
+    display: flex; flex-direction: column; justify-content: center; gap: 26px;
+  }
+  .main.narrow { padding-right: 440px; }
+  .main.narrow .desc { max-width: 450px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
+    font: 700 28px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7DB4FF;
+  }
+  .kicker::before { content: ""; width: 40px; height: 4px; background: #7DB4FF; border-radius: 2px; }
+  .title { margin: 0; font-size: 92px; font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
+  .title em { font-style: normal; color: #7DB4FF; }
+  .hero { display: flex; align-items: baseline; gap: 8px; line-height: 0.9; }
+  .hero b { font-size: 250px; font-weight: 900; letter-spacing: -0.05em; color: #7DB4FF; }
+  .hero span { font-size: 110px; font-weight: 900; color: #7DB4FF; }
+  .hero.small b { font-size: 210px; }
+  .desc { margin: 0; font-size: 38px; line-height: 1.45; color: #CBD5E1; max-width: 760px; }
+  .foot {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    font: 600 28px/1.35 Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #94A3B8;
+  }
+
+  /* beat 0 */
+  .grid {
+    position: absolute; inset: -60px;
+    background-image:
+      linear-gradient(rgba(125,180,255,0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,180,255,0.10) 1px, transparent 1px);
+    background-size: 90px 90px;
+  }
+  .glow {
+    position: absolute; left: -120px; top: 620px; width: 1100px; height: 1100px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(22,119,255,0.34), rgba(22,119,255,0) 68%);
+  }
+  .ghost {
+    position: absolute; left: 300px; top: 1080px;
+    font: 900 360px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.06em;
+    color: transparent; -webkit-text-stroke: 2px rgba(125,180,255,0.18);
+  }
+
+  /* beat 1 */
+  .chart {
+    position: absolute; right: 0; top: 880px; width: 340px; height: 400px;
+    display: flex; align-items: flex-end; gap: 18px;
+  }
+  .chart i { display: block; flex: 1; border-radius: 12px 12px 4px 4px; background: #25324D; }
+  .chart i:nth-child(1) { height: 52%; }
+  .chart i:nth-child(2) { height: 68%; }
+  .chart i:nth-child(3) { height: 60%; }
+  .chart i:nth-child(4) { height: 44%; }
+  .chart i:nth-child(5) { height: 34%; background: #FF6A00; }
+  .chart-label {
+    position: absolute; right: 0; top: 1300px; width: 340px;
+    font: 600 26px/1.3 Menlo, Consolas, monospace; color: #94A3B8;
+  }
+
+  /* beat 2 */
+  .orbit {
+    position: absolute; right: 0; top: 790px; width: 390px; height: 540px;
+    perspective: 1500px;
+  }
+  .card3d {
+    position: absolute; inset: 0; border-radius: 28px;
+    background: #141D33; border: 2px solid #2B3A55;
+    padding: 34px 32px; display: flex; flex-direction: column; gap: 26px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.4);
+    transform-style: preserve-3d;
+  }
+  .card3d h3 { margin: 0; font-size: 34px; font-weight: 800; color: #E2E8F0; }
+  .card3d .bars { flex: 1; display: flex; align-items: flex-end; gap: 16px; }
+  .card3d .bars i { display: block; flex: 1; border-radius: 10px 10px 4px 4px; background: #7DB4FF; }
+  .card3d .bars i:nth-child(1) { height: 34%; }
+  .card3d .bars i:nth-child(2) { height: 48%; }
+  .card3d .bars i:nth-child(3) { height: 62%; }
+  .card3d .bars i:nth-child(4) { height: 80%; background: #FF6A00; }
+  .card3d b { font-size: 46px; font-weight: 900; color: #FFFFFF; }
+  .card3d b span { font-size: 28px; font-weight: 600; color: #94A3B8; }
+
+  /* beat 3 */
+  .panel {
+    position: relative; overflow: hidden;
+    margin-top: 8px; padding: 38px 40px; border-radius: 26px;
+    background: #141D33; border: 2px solid #2B3A55;
+    display: grid; gap: 22px;
+  }
+  .action { display: flex; align-items: center; gap: 22px; font-size: 40px; font-weight: 800; color: #F8FAFC; }
+  .action i {
+    display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 auto;
+    border-radius: 50%; background: #1677FF; color: #FFFFFF; font: 900 30px/1 Arial, sans-serif; font-style: normal;
+  }
+  .sweep {
+    position: absolute; top: -20%; left: 0; width: 42%; height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+    mix-blend-mode: screen; pointer-events: none; opacity: 0;
+  }
+  .flash { position: absolute; inset: 0; background: #1677FF; opacity: 0; pointer-events: none; }
+
+  .hud {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    color: #E5E7EB; font: 13px Menlo, Consolas, monospace;
+  }
+  .hud button { font: inherit; color: #FFFFFF; background: #1677FF; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .hud input[type="range"] { flex: 1; accent-color: #1677FF; }
+</style>
+</head>
+<body>
+<div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="16">
+
+  <section class="beat" id="b0">
+    <div class="cam" id="b0cam">
+      <div class="grid" id="b0grid"></div>
+      <div class="glow" id="b0glow"></div>
+      <div class="ghost" id="b0ghost">42%</div>
+      <div class="inner">
+        <div class="main" id="b0copy">
+          <div class="kicker">Q2 增长复盘</div>
+          <h1 class="title">自然搜索<br><em>贡献最大增量</em></h1>
+          <div class="hero"><b>42</b><span>%</span></div>
+          <p class="desc">新增用户 1,240 人，自然搜索占比 42%。</p>
+        </div>
+        <div class="foot">数据周期 · 4 月 1 日 – 6 月 30 日</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="beat" id="b1">
+    <div class="inner">
+      <div class="chart" id="b1chart" data-avoid>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="chart-label" id="b1chartlabel">获客成本 · 近 5 周</div>
+      <div class="main narrow">
+        <div class="kicker">获客成本</div>
+        <h1 class="title">获客成本<br><em>下降 18%</em></h1>
+        <div class="hero" id="b1hero"><b>¥38</b></div>
+        <p class="desc">较 Q1 下降 18%，自然搜索是主要来源。</p>
+      </div>
+      <div class="foot">Q2 增长复盘 · 获客</div>
+    </div>
+  </section>
+
+  <section class="beat" id="b2">
+    <div class="inner">
+      <div class="orbit" data-avoid>
+        <div class="card3d" id="b2card">
+          <h3>复购趋势</h3>
+          <div class="bars"><i></i><i></i><i></i><i></i></div>
+          <b>4.2 <span>次 / 人</span></b>
+        </div>
+      </div>
+      <div class="main narrow">
+        <div class="kicker">老客复购</div>
+        <h1 class="title">复购率<br><em>稳步提升</em></h1>
+        <div class="hero"><b>31</b><span>%</span></div>
+        <p class="desc">老客人均下单 4.2 次，复购贡献 38% 营收。</p>
+      </div>
+      <div class="foot">Q2 增长复盘 · 复购</div>
+    </div>
+  </section>
+
+  <section class="beat" id="b3">
+    <div class="cam" id="b3cam">
+      <div class="inner">
+        <div class="main">
+          <div class="kicker">下一步</div>
+          <h1 class="title">把预算<br><em>加在自然搜索</em></h1>
+          <div class="panel">
+            <div class="action"><i>1</i><span>加码自然搜索</span></div>
+            <div class="action"><i>2</i><span>测试内容推荐位</span></div>
+            <div class="sweep" id="b3sweep"></div>
+          </div>
+          <p class="desc">先跑 2 周小流量测试，再按获客成本放量。</p>
+        </div>
+        <div class="foot">Q2 增长复盘 · 下一步</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flash" id="zoomflash"></div>
+
+</div>
+
+<div class="hud" data-render-hide>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="16" step="0.01" value="0" />
+  <span id="clock">0.00s</span>
+</div>
+
+<script>
+  var DURATION = 16;
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function ramp(t, start, dur) { return clamp01((t - start) / dur); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function easeOutCubic(v) { return 1 - Math.pow(1 - v, 3); }
+  function easeInOutCubic(v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  function impact(t, start, dur, amp) {
+    var x = ramp(t, start, dur || 0.4);
+    if (x <= 0 || x >= 1) return 0;
+    return Math.sin(x * Math.PI * 8) * Math.exp(-x * 5) * (amp || 12);
+  }
+
+  var b0 = document.getElementById('b0'), b1 = document.getElementById('b1');
+  var b2 = document.getElementById('b2'), b3 = document.getElementById('b3');
+  var b0cam = document.getElementById('b0cam'), b3cam = document.getElementById('b3cam');
+  var b0grid = document.getElementById('b0grid'), b0glow = document.getElementById('b0glow');
+  var b0ghost = document.getElementById('b0ghost'), b0copy = document.getElementById('b0copy');
+  var b1chart = document.getElementById('b1chart'), b1chartlabel = document.getElementById('b1chartlabel');
+  var b1hero = document.getElementById('b1hero');
+  var b2card = document.getElementById('b2card');
+  var b3sweep = document.getElementById('b3sweep');
+  var zoomflash = document.getElementById('zoomflash');
+
+  function setBeat(el, o) {
+    var opacity = o.opacity === undefined ? 1 : o.opacity;
+    el.style.opacity = opacity.toFixed(3);
+    el.style.visibility = opacity <= 0.001 ? 'hidden' : 'visible';
+    if (opacity <= 0.001) {
+      el.style.transform = 'none';
+      el.style.filter = 'none';
+      return;
+    }
+    el.style.transform =
+      'translate3d(' + (o.x || 0).toFixed(2) + 'px,' + (o.y || 0).toFixed(2) + 'px,0)' +
+      ' scale(' + (o.scale || 1).toFixed(4) + ')' +
+      ' skewX(' + (o.skew || 0).toFixed(2) + 'deg)';
+    el.style.filter = o.blur ? 'blur(' + o.blur.toFixed(2) + 'px)' : 'none';
+  }
+
+  function seek(t) {
+    var s = Math.max(0, Math.min(DURATION - 0.001, t));
+
+    // beat 0: push-in + parallax + rack focus -> whip pan out
+    if (s < 4.1) {
+      var out0 = easeInOutCubic(ramp(s, 3.7, 0.4));
+      setBeat(b0, {
+        opacity: 1,
+        x: -1080 * out0,
+        skew: -8 * out0,
+        blur: 12 * Math.sin(Math.PI * out0)
+      });
+      var p0 = easeInOutCubic(ramp(s, 0, 4.0));
+      b0cam.style.transform = 'scale(' + (1 + 0.06 * p0).toFixed(4) + ')';
+      b0grid.style.transform = 'translate3d(0,' + (-12 * p0).toFixed(2) + 'px,0) scale(1.06)';
+      b0glow.style.transform = 'translate3d(0,' + (-28 * p0).toFixed(2) + 'px,0)';
+      b0ghost.style.transform = 'translate3d(0,' + (18 * p0).toFixed(2) + 'px,0)';
+      b0copy.style.transform = 'translate3d(0,' + (-6 * p0).toFixed(2) + 'px,0)';
+      var focus = easeOutCubic(ramp(s, 0, 0.9));
+      b0ghost.style.filter = 'blur(' + ((1 - focus) * 8).toFixed(2) + 'px)';
+    } else {
+      setBeat(b0, { opacity: 0 });
+    }
+
+    // beat 1: whip pan in + rack focus + impact -> zoom-through out
+    if (s >= 3.7 && s < 8.22) {
+      var in1 = easeInOutCubic(ramp(s, 3.7, 0.4));
+      var out1 = easeInOutCubic(ramp(s, 7.78, 0.44));
+      var op1 = 1 - clamp01((out1 - 0.28) / 0.3);
+      setBeat(b1, {
+        opacity: op1,
+        x: 1080 * (1 - in1),
+        skew: 8 * (1 - in1),
+        blur: 12 * Math.sin(Math.PI * in1),
+        scale: 1 + 0.7 * out1
+      });
+      var focus1 = easeInOutCubic(ramp(s, 4.05, 0.8));
+      var chartBlur = (1 - focus1) * 12;
+      b1chart.style.filter = 'blur(' + chartBlur.toFixed(2) + 'px)';
+      b1chartlabel.style.filter = 'blur(' + chartBlur.toFixed(2) + 'px)';
+      var sh = impact(s, 4.45, 0.45, 12);
+      b1hero.style.transform = 'translate3d(' + (sh * 0.6).toFixed(2) + 'px,' + sh.toFixed(2) + 'px,0)';
+    } else {
+      setBeat(b1, { opacity: 0 });
+    }
+
+    // beat 2: zoom-through in + 3D tilt -> pull-out out
+    if (s >= 7.78 && s < 11.95) {
+      var in2 = easeInOutCubic(ramp(s, 7.78, 0.44));
+      var out2 = easeInOutCubic(ramp(s, 11.7, 0.25));
+      var op2 = clamp01((in2 - 0.5) / 0.35) * (1 - out2);
+      setBeat(b2, {
+        opacity: op2,
+        scale: (0.88 + 0.12 * in2) * (1 - 0.06 * out2)
+      });
+      var orbit = easeInOutCubic(ramp(s, 8.0, 3.4));
+      b2card.style.transform =
+        'rotateX(' + (10 - 5 * orbit).toFixed(2) + 'deg) ' +
+        'rotateY(' + (-18 + 10 * orbit).toFixed(2) + 'deg) ' +
+        'translateZ(40px)';
+    } else {
+      setBeat(b2, { opacity: 0 });
+    }
+
+    var flashP = ramp(s, 7.78, 0.44);
+    zoomflash.style.opacity = (Math.sin(Math.PI * clamp01((flashP - 0.25) / 0.5)) * 0.96).toFixed(3);
+
+    // beat 3: pull-out in + light sweep, hold clean
+    if (s >= 11.95) {
+      var in3 = easeInOutCubic(ramp(s, 11.95, 0.5));
+      setBeat(b3, {
+        opacity: 1,
+        scale: 1.08 - 0.08 * in3
+      });
+      var sw = easeInOutCubic(ramp(s, 13.0, 1.2));
+      b3sweep.style.transform = 'translateX(' + (-140 + 280 * sw).toFixed(2) + '%) skewX(-18deg)';
+      b3sweep.style.opacity = sw > 0 && sw < 1 ? '0.9' : '0';
+    } else {
+      setBeat(b3, { opacity: 0 });
+    }
+  }
+
+  window.seek = seek;
+  seek(0);
+
+  var root = document.querySelector('[data-video]');
+  function fitPreview() {
+    if (window.__MOTION_RENDER__) return;
+    var s = Math.min(1, window.innerWidth / 1080, window.innerHeight / 1920);
+    root.style.transformOrigin = 'top left';
+    root.style.transform = 'scale(' + s + ')';
+    document.body.style.width = (1080 * s) + 'px';
+    document.body.style.height = (1920 * s) + 'px';
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+
+  var scrub = document.getElementById('scrub');
+  var clock = document.getElementById('clock');
+  var playBtn = document.getElementById('play');
+  var playing = false;
+  var raf = 0;
+  var startedAt = 0;
+  function renderPreview(t) {
+    seek(t);
+    scrub.value = String(t);
+    clock.textContent = t.toFixed(2) + 's';
+  }
+  function tick(now) {
+    if (!playing) return;
+    renderPreview(((now - startedAt) / 1000) % DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) {
+      startedAt = performance.now() - Number(scrub.value) * 1000;
+      raf = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    cancelAnimationFrame(raf);
+    renderPreview(Number(scrub.value));
+  });
+</script>
+</body>
+</html>

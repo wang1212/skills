@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motion-video · example · organic transitions</title>
+<!--
+  Reference: transitions (16:9, 16s).
+  Liquid/ink blob reveal, torn-paper wipe and diagonal mask wipe.
+  All clip paths are pure functions of t in seek(t); first and last frames are complete stills.
+  Render: node scripts/render.mjs organic-transitions.html -o organic-transitions.mp4 --poster organic-transitions-poster.png
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0B0D10; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1920px; height: 1080px;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .beat { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+  .b0 { background: #0E1B14; color: #F4F1E8; }
+  .b1 { background: #F2EFE6; color: #17231B; }
+  .b2 { background: #E7E1D2; color: #1D2A22; }
+  .b3 { background: #241A14; color: #F7EFE6; }
+  .page-inner { position: absolute; inset: 0; padding: 56px 96px 52px; }
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em;
+  }
+  .b0 .top, .b3 .top { color: #B9C6B6; }
+  .b1 .top, .b2 .top { color: #4E5B52; }
+  .top b { color: #E0A458; }
+  .b1 .top b, .b2 .top b { color: #3F6B4F; }
+  .copy { position: absolute; left: 120px; top: 230px; width: 820px; display: grid; gap: 26px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em;
+  }
+  .kicker::before { content: ""; width: 40px; height: 4px; border-radius: 2px; background: currentColor; }
+  .b0 .kicker, .b3 .kicker { color: #D8E8C8; }
+  .b1 .kicker, .b2 .kicker { color: #3F6B4F; }
+  .title { margin: 0; font-size: 104px; font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; }
+  .title em { font-style: normal; color: #E0A458; }
+  .b1 .title em, .b2 .title em { color: #B85C38; }
+  .desc { margin: 0; font-size: 36px; line-height: 1.45; }
+  .b0 .desc, .b3 .desc { color: #C9D3C4; }
+  .b1 .desc, .b2 .desc { color: #4E5B52; }
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 48px;
+    font: 600 24px/1.35 Menlo, Consolas, monospace; letter-spacing: 0.03em;
+  }
+  .b0 .foot, .b3 .foot { color: #9DAA99; }
+  .b1 .foot, .b2 .foot { color: #5C675E; }
+
+  /* b0 art */
+  .art { position: absolute; right: 110px; top: 150px; width: 760px; height: 760px; }
+  .art .blob { position: absolute; border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%; }
+  .art .a { left: 60px; top: 120px; width: 430px; height: 470px; background: #3F6B4F; transform: rotate(-8deg); }
+  .art .b { left: 300px; top: 230px; width: 360px; height: 400px; background: #B85C38; transform: rotate(14deg); opacity: 0.94; }
+  .art .c { left: 220px; top: 60px; width: 250px; height: 250px; background: #D8E8C8; border-radius: 50%; opacity: 0.9; }
+  .art .ring { position: absolute; left: 20px; top: 20px; width: 700px; height: 700px; border: 2px solid rgba(244,241,232,0.22); border-radius: 50%; }
+  .art .caption {
+    position: absolute; left: 280px; bottom: 36px;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #D8E8C8;
+  }
+
+  /* b1 swatches */
+  .swatches { position: absolute; right: 110px; top: 250px; display: flex; gap: 24px; }
+  .swatch {
+    width: 216px; height: 460px; border-radius: 28px; padding: 34px 28px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+    box-shadow: 0 24px 50px rgba(23,35,27,0.14);
+  }
+  .swatch span { font-size: 44px; font-weight: 900; letter-spacing: -0.02em; }
+  .swatch small { font: 700 24px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; opacity: 0.7; }
+  .swatch.green { background: #3F6B4F; color: #F4F1E8; }
+  .swatch.stone { background: #C9CEC7; color: #17231B; }
+  .swatch.clay { background: #C97B54; color: #2A1710; }
+
+  /* b2 spec card */
+  .spec-card {
+    position: absolute; right: 120px; top: 230px; width: 700px; height: 580px;
+    background: #F4F0E4; border: 2px solid #D3CBB8; border-radius: 30px;
+    box-shadow: 0 26px 60px rgba(29,42,34,0.14); padding: 50px 54px;
+    display: grid; align-content: center; gap: 34px;
+  }
+  .spec { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 22px; border-bottom: 2px solid #E0D9C8; }
+  .spec:last-child { border-bottom: 0; padding-bottom: 0; }
+  .spec span { font-size: 38px; font-weight: 700; color: #4E5B52; }
+  .spec b { font-size: 64px; font-weight: 900; letter-spacing: -0.03em; color: #1D2A22; }
+
+  /* b3 final */
+  .b3 .center { position: absolute; left: 96px; right: 96px; top: 180px; bottom: 140px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 28px; }
+  .b3 .date { font-size: 210px; font-weight: 900; line-height: 0.95; letter-spacing: -0.05em; color: #E8B79B; }
+  .b3 .sub { font-size: 60px; font-weight: 800; color: #F7EFE6; }
+  .b3 .note { font-size: 34px; color: #C9BDB2; }
+  .sweep {
+    position: absolute; top: -20%; left: 0; width: 42%; height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    mix-blend-mode: screen; pointer-events: none; opacity: 0;
+  }
+
+  .hud {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30;
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    color: #E5E7EB; font: 13px Menlo, Consolas, monospace;
+  }
+  .hud button { font: inherit; color: #FFFFFF; background: #1677FF; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .hud input[type="range"] { flex: 1; accent-color: #1677FF; }
+</style>
+</head>
+<body>
+<div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="16">
+
+  <section class="beat b0" id="b0">
+    <div class="page-inner">
+      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>轻装出发</span></div>
+      <div class="copy">
+        <div class="kicker">2026 春季系列</div>
+        <h1 class="title">山野之间<br><em>轻装出发</em></h1>
+        <p class="desc">三款自然配色，4 月 12 日全渠道上线。</p>
+      </div>
+      <div class="art">
+        <div class="ring"></div>
+        <div class="blob a"></div>
+        <div class="blob b"></div>
+        <div class="blob c"></div>
+        <div class="caption">FIELD NOTES · 2026</div>
+      </div>
+      <div class="foot">山野系列 · 2026 春季</div>
+    </div>
+  </section>
+
+  <section class="beat b1" id="b1">
+    <div class="page-inner">
+      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>三款配色</span></div>
+      <div class="copy">
+        <div class="kicker">三款配色</div>
+        <h1 class="title">松绿 · 岩灰<br><em>陶土</em></h1>
+        <p class="desc">从林地、岩石和土壤里取色，耐看也耐脏。</p>
+      </div>
+      <div class="swatches">
+        <div class="swatch green"><span>松绿</span><small>PINE</small></div>
+        <div class="swatch stone"><span>岩灰</span><small>STONE</small></div>
+        <div class="swatch clay"><span>陶土</span><small>CLAY</small></div>
+      </div>
+      <div class="foot">山野系列 · 三款配色</div>
+    </div>
+  </section>
+
+  <section class="beat b2" id="b2">
+    <div class="page-inner">
+      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>细节</span></div>
+      <div class="copy">
+        <div class="kicker">细节</div>
+        <h1 class="title">为日常<br><em>轻装</em></h1>
+        <p class="desc">防泼水面料、轻量包身、可折叠收纳，通勤和周末都能背。</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec"><span>防泼水面料</span><b>3 级</b></div>
+        <div class="spec"><span>整包重量</span><b>420g</b></div>
+        <div class="spec"><span>折叠收纳</span><b>1/3</b></div>
+      </div>
+      <div class="foot">山野系列 · 细节</div>
+    </div>
+  </section>
+
+  <section class="beat b3" id="b3">
+    <div class="page-inner">
+      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>上线</span></div>
+      <div class="center">
+        <div class="kicker">全渠道上线</div>
+        <div class="date">4 月 12 日</div>
+        <div class="sub">山野系列 2026 春季</div>
+        <div class="note">松绿 · 岩灰 · 陶土，三款配色同步发售</div>
+      </div>
+      <div class="sweep" id="b3sweep"></div>
+      <div class="foot">山野系列 · 2026 春季</div>
+    </div>
+  </section>
+
+</div>
+
+<div class="hud" data-render-hide>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="16" step="0.01" value="0" />
+  <span id="clock">0.00s</span>
+</div>
+
+<script>
+  var DURATION = 16;
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function ramp(t, start, dur) { return clamp01((t - start) / dur); }
+  function easeInOutCubic(v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+
+  var b0 = document.getElementById('b0'), b1 = document.getElementById('b1');
+  var b2 = document.getElementById('b2'), b3 = document.getElementById('b3');
+  var b3sweep = document.getElementById('b3sweep');
+
+  function show(el, on) { el.style.visibility = on ? 'visible' : 'hidden'; }
+
+  // 不规则液态遮罩：固定角采样 + 正弦扰动，半径随 p 扩大
+  function blobPath(cx, cy, r, phase) {
+    var N = 64, pts = [];
+    for (var i = 0; i <= N; i++) {
+      var a = (i / N) * Math.PI * 2;
+      var wobble = 1 + 0.16 * Math.sin(a * 3 + phase) + 0.08 * Math.sin(a * 7 - phase * 1.7);
+      var rr = r * wobble;
+      var x = cx + Math.cos(a) * rr;
+      var y = cy + Math.sin(a) * rr;
+      pts.push((i === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1));
+    }
+    return pts.join(' ') + ' Z';
+  }
+
+  // 撕纸边：固定锯齿函数，边缘随 p 从左扫到右
+  function tornPath(p) {
+    var edge = -140 + p * 2200;
+    var pts = ['0px 0px', edge.toFixed(1) + 'px 0px'];
+    var steps = 26;
+    for (var i = 1; i < steps; i++) {
+      var y = (i / steps) * 1080;
+      var jag = 20 * Math.sin(i * 3.7 + p * 10) + 10 * Math.sin(i * 7.3 - p * 6);
+      pts.push((edge + jag).toFixed(1) + 'px ' + y.toFixed(1) + 'px');
+    }
+    pts.push(edge.toFixed(1) + 'px 1080px', '0px 1080px');
+    return 'polygon(' + pts.join(', ') + ')';
+  }
+
+  function diagPath(p) {
+    var x = -18 + p * 136;
+    return 'polygon(0% 0%, ' + x.toFixed(2) + '% 0%, ' + (x - 12).toFixed(2) + '% 100%, 0% 100%)';
+  }
+
+  function seek(t) {
+    var s = Math.max(0, Math.min(DURATION - 0.001, t));
+
+    var inkP = easeInOutCubic(ramp(s, 3.6, 0.7));
+    var tornP = easeInOutCubic(ramp(s, 7.6, 0.7));
+    var diagP = easeInOutCubic(ramp(s, 11.6, 0.7));
+
+    // b0: under ink reveal, then hidden once b1 fully covers
+    show(b0, s < 4.3);
+
+    // b1: liquid/ink blob reveal, then under torn paper
+    var b1On = s >= 3.6 && s < 8.3;
+    show(b1, b1On);
+    if (b1On) {
+      if (inkP < 1) {
+        var r = inkP * 1500;
+        b1.style.clipPath = 'path("' + blobPath(1280, 520, Math.max(1, r), inkP * 2.2) + '")';
+      } else {
+        b1.style.clipPath = 'none';
+      }
+    }
+
+    // b2: torn-paper wipe, then under diagonal mask
+    var b2On = s >= 7.6 && s < 12.3;
+    show(b2, b2On);
+    if (b2On) {
+      b2.style.clipPath = tornP < 1 ? tornPath(tornP) : 'none';
+    }
+
+    // b3: diagonal mask wipe + light sweep, hold clean
+    var b3On = s >= 11.6;
+    show(b3, b3On);
+    if (b3On) {
+      b3.style.clipPath = diagP < 1 ? diagPath(diagP) : 'none';
+      var sw = easeInOutCubic(ramp(s, 13.2, 1.1));
+      b3sweep.style.transform = 'translateX(' + (-140 + 280 * sw).toFixed(2) + '%) skewX(-18deg)';
+      b3sweep.style.opacity = sw > 0 && sw < 1 ? '0.9' : '0';
+    }
+  }
+
+  window.seek = seek;
+  seek(0);
+
+  var root = document.querySelector('[data-video]');
+  function fitPreview() {
+    if (window.__MOTION_RENDER__) return;
+    var s = Math.min(1, window.innerWidth / 1920, window.innerHeight / 1080);
+    root.style.transformOrigin = 'top left';
+    root.style.transform = 'scale(' + s + ')';
+    document.body.style.width = (1920 * s) + 'px';
+    document.body.style.height = (1080 * s) + 'px';
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+
+  var scrub = document.getElementById('scrub');
+  var clock = document.getElementById('clock');
+  var playBtn = document.getElementById('play');
+  var playing = false;
+  var raf = 0;
+  var startedAt = 0;
+  function renderPreview(t) {
+    seek(t);
+    scrub.value = String(t);
+    clock.textContent = t.toFixed(2) + 's';
+  }
+  function tick(now) {
+    if (!playing) return;
+    renderPreview(((now - startedAt) / 1000) % DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) {
+      startedAt = performance.now() - Number(scrub.value) * 1000;
+      raf = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    cancelAnimationFrame(raf);
+    renderPreview(Number(scrub.value));
+  });
+</script>
+</body>
+</html>

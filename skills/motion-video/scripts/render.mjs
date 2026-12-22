@@ -403,9 +403,9 @@ async function main() {
       if (sizes.some((s) => s < 4000)) issues.push('some sampled frames look blank (tiny screenshot payload)');
       if (hashes.size === 1) issues.push('all sampled frames are identical (video is static)');
 
-      const auditAt = async (t) => {
+      const auditAt = async (t, overlapOnly) => {
         const { result: auditRes, exceptionDetails: auditEx } = await cdp.send('Runtime.evaluate', {
-          expression: `(async (t) => {
+          expression: `(async (t, overlapOnly) => {
             if (window.__motionSeek) window.__motionSeek(t);
             await new Promise((r) => requestAnimationFrame(() => r()));
             const root = document.querySelector('[data-video]');
@@ -431,20 +431,34 @@ async function main() {
               }
               return null;
             };
+            const shown = (el) => {
+              const own = getComputedStyle(el);
+              if (own.visibility === 'hidden') return false;
+              let n = el;
+              while (n && n.nodeType === 1) {
+                const c = getComputedStyle(n);
+                if (c.display === 'none' || parseFloat(c.opacity) < 0.05) return false;
+                n = n.parentElement;
+              }
+              return true;
+            };
             const found = [];
+            const textRects = [];
             let minY = Infinity, maxY = -Infinity;
             for (const el of Array.from(root.querySelectorAll('*'))) {
               const text = (el.textContent || '').trim();
               if (!text || el.children.length > 0) continue;
               const cs = getComputedStyle(el);
-              if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) continue;
+              if (!shown(el)) continue;
               const r = el.getBoundingClientRect();
               if (r.width < 1 || r.height < 1) continue;
-              if (r.top < minY) minY = r.top;
-              if (r.bottom > maxY) maxY = r.bottom;
               const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '';
               const tag = el.tagName.toLowerCase() + cls;
               const snippet = text.replace(/\\s+/g, ' ').slice(0, 24);
+              textRects.push({ el: el, r: r, snippet: snippet, tag: tag });
+              if (overlapOnly) continue;
+              if (r.top < minY) minY = r.top;
+              if (r.bottom > maxY) maxY = r.bottom;
               const clipped = ['hidden', 'clip', 'auto', 'scroll'];
               if (clipped.includes(cs.overflow) || clipped.includes(cs.overflowX) || clipped.includes(cs.overflowY)) {
                 if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) {
@@ -462,7 +476,22 @@ async function main() {
                 if (ratio < 3) found.push({ type: 'contrast', detail: tag + ' "' + snippet + '" contrast ' + ratio.toFixed(1) + ':1' });
               }
             }
-            if (maxY > minY && rootRect.height > rootRect.width) {
+            const avoidEls = Array.from(root.querySelectorAll('[data-avoid]')).filter(shown);
+            for (const avoid of avoidEls) {
+              const ar = avoid.getBoundingClientRect();
+              if (ar.width < 1 || ar.height < 1) continue;
+              const acls = typeof avoid.className === 'string' && avoid.className.trim() ? '.' + avoid.className.trim().split(/\\s+/).join('.') : '';
+              const atag = avoid.tagName.toLowerCase() + acls;
+              for (const item of textRects) {
+                if (avoid === item.el || avoid.contains(item.el) || item.el.contains(avoid)) continue;
+                const ix = Math.min(item.r.right, ar.right) - Math.max(item.r.left, ar.left);
+                const iy = Math.min(item.r.bottom, ar.bottom) - Math.max(item.r.top, ar.top);
+                if (ix > 4 && iy > 4) {
+                  found.push({ type: 'overlap', detail: item.tag + ' "' + item.snippet + '" overlaps [data-avoid] ' + atag });
+                }
+              }
+            }
+            if (!overlapOnly && maxY > minY && rootRect.height > rootRect.width) {
               const bottomGap = (rootRect.bottom - maxY) / rootRect.height;
               const center = ((minY + maxY) / 2 - rootRect.top) / rootRect.height;
               if (bottomGap > 0.21) {
@@ -470,7 +499,7 @@ async function main() {
               }
             }
             return found;
-          })(${Number(t)})`,
+          })(${Number(t)}, ${overlapOnly ? 'true' : 'false'})`,
           awaitPromise: true,
           returnByValue: true,
         });
@@ -480,7 +509,13 @@ async function main() {
 
       const audited = new Map();
       for (const t of [0, Math.max(0, duration - 1 / fps)]) {
-        for (const item of await auditAt(t)) {
+        for (const item of await auditAt(t, false)) {
+          if (!audited.has(item.detail)) audited.set(item.detail, item);
+        }
+      }
+      for (let t = 0.5; t < duration; t += 0.5) {
+        const tt = Math.min(t, duration - 1 / fps);
+        for (const item of await auditAt(tt, true)) {
           if (!audited.has(item.detail)) audited.set(item.detail, item);
         }
       }

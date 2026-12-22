@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motion-video · example · data story</title>
+<!--
+  Reference: data-visualization (16:9, 18s).
+  2.5D isometric bars, bar race with rank reordering, hub-network fly-in and final summary.
+  All canvas and DOM states are pure functions of t in seek(t).
+  Render: node scripts/render.mjs data-story.html -o data-story.mp4 --poster data-story-poster.png
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070C; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1920px; height: 1080px;
+    background: #0B1020; color: #F8FAFC;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  .beat { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+  .b0, .b2 { background: #0B1020; }
+  .b1 { background: #F5F3EC; color: #101828; }
+  .b3 { background: #0B1020; color: #F8FAFC; }
+  canvas { position: absolute; inset: 0; display: block; width: 1920px; height: 1080px; }
+  .page-inner { position: absolute; inset: 0; padding: 56px 96px 52px; }
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #94A3B8;
+  }
+  .top b { color: #7DB4FF; }
+  .b1 .top { color: #475467; }
+  .b1 .top b { color: #1677FF; }
+  .copy { position: absolute; left: 120px; top: 230px; width: 720px; display: grid; gap: 24px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
+    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7DB4FF;
+  }
+  .kicker::before { content: ""; width: 40px; height: 4px; border-radius: 2px; background: currentColor; }
+  .b1 .kicker { color: #1677FF; }
+  .b3 .kicker { color: #FF8A3D; }
+  .title { margin: 0; font-size: 96px; font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; }
+  .title em { font-style: normal; color: #7DB4FF; }
+  .b1 .title em { color: #1677FF; }
+  .b3 .title em { color: #FF8A3D; }
+  .hero { display: flex; align-items: baseline; gap: 12px; line-height: 0.92; }
+  .hero b { font-size: 220px; font-weight: 900; letter-spacing: -0.05em; color: #7DB4FF; }
+  .hero span { font-size: 64px; font-weight: 800; color: #CBD5E1; }
+  .desc { margin: 0; font-size: 34px; line-height: 1.45; color: #CBD5E1; }
+  .b1 .desc { color: #475467; }
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 48px;
+    font: 600 24px/1.35 Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #94A3B8;
+  }
+  .b1 .foot { color: #475467; }
+
+  /* b1 bar race */
+  .race-head { position: absolute; left: 120px; top: 190px; display: grid; gap: 18px; }
+  .race-head .title { font-size: 88px; }
+  .month-wrap { position: absolute; right: 120px; top: 190px; display: grid; gap: 8px; justify-items: end; }
+  .month-label { font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #475467; }
+  .month-box { height: 120px; overflow: hidden; }
+  .month-track span {
+    display: block; height: 120px; line-height: 120px;
+    font-size: 100px; font-weight: 900; letter-spacing: -0.03em; color: #1677FF; text-align: right;
+  }
+  .race-rows { position: absolute; left: 120px; right: 120px; top: 370px; height: 560px; }
+  .race-row {
+    position: absolute; left: 0; right: 0; height: 92px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .race-row .name { width: 150px; font-size: 40px; font-weight: 900; color: #101828; }
+  .race-row .track { flex: 1; height: 64px; border-radius: 14px; background: #E3E8EF; overflow: hidden; }
+  .race-row .fill { display: block; height: 100%; width: 0; border-radius: 14px; background: #1677FF; }
+  .race-row .val { width: 140px; text-align: right; font-size: 44px; font-weight: 900; font-variant-numeric: tabular-nums; color: #101828; }
+  .race-note { position: absolute; left: 120px; bottom: 120px; font-size: 30px; color: #475467; }
+
+  /* b2 map copy */
+  .b2 .copy { top: 250px; }
+  .b2 .title { font-size: 108px; }
+
+  /* b3 final */
+  .b3 .center {
+    position: absolute; left: 120px; right: 120px; top: 170px; bottom: 130px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 22px;
+  }
+  .b3 .big { display: flex; align-items: baseline; gap: 18px; line-height: 0.9; }
+  .b3 .big b { font-size: 270px; font-weight: 900; letter-spacing: -0.06em; color: #7DB4FF; }
+  .b3 .big span { font-size: 110px; font-weight: 900; color: #F8FAFC; }
+  .b3 .sub { font-size: 64px; font-weight: 800; color: #F8FAFC; }
+  .b3 .stats { display: flex; gap: 24px; margin-top: 10px; }
+  .b3 .stat {
+    padding: 18px 30px; border-radius: 999px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16); font-size: 32px; font-weight: 700; color: #E2E8F0;
+  }
+  .sweep {
+    position: absolute; top: -20%; left: 0; width: 42%; height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.26), transparent);
+    mix-blend-mode: screen; pointer-events: none; opacity: 0;
+  }
+  .wipe {
+    position: absolute; top: -10%; left: -10%; width: 120%; height: 120%;
+    background: #1677FF; transform: translateX(-120%) skewX(-12deg);
+    visibility: hidden; z-index: 20; pointer-events: none;
+  }
+
+  .hud {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30;
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    color: #E5E7EB; font: 13px Menlo, Consolas, monospace;
+  }
+  .hud button { font: inherit; color: #FFFFFF; background: #1677FF; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .hud input[type="range"] { flex: 1; accent-color: #1677FF; }
+</style>
+</head>
+<body>
+<div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="18">
+
+  <section class="beat b0" id="b0">
+    <canvas id="isoCanvas" width="1920" height="1080"></canvas>
+    <div class="page-inner">
+      <div class="top"><span><b>Q2 区域营收</b> · 4–6 月</span><span>6 月快照</span></div>
+      <div class="copy">
+        <div class="kicker">Q2 区域营收</div>
+        <h1 class="title">华东<br><em>继续领跑</em></h1>
+        <div class="hero"><b>588</b><span>万元</span></div>
+        <p class="desc">6 月 5 大区域合计营收，华东贡献最高。</p>
+      </div>
+      <div class="foot">Q2 区域营收 · 单位：万元</div>
+    </div>
+  </section>
+
+  <section class="beat b1" id="b1">
+    <div class="page-inner">
+      <div class="top"><span><b>Q2 区域营收</b> · 4–6 月</span><span>月度排名</span></div>
+      <div class="race-head">
+        <div class="kicker">4–6 月变化</div>
+        <h1 class="title">区域营收排名</h1>
+      </div>
+      <div class="month-wrap">
+        <div class="month-label">月份</div>
+        <div class="month-box">
+          <div class="month-track" id="monthTrack"><span>4 月</span><span>5 月</span><span>6 月</span></div>
+        </div>
+      </div>
+      <div class="race-rows" id="raceRows"></div>
+      <div class="race-note">月度营收 · 单位：万元</div>
+      <div class="foot">Q2 区域营收 · 4–6 月</div>
+    </div>
+  </section>
+
+  <section class="beat b2" id="b2">
+    <canvas id="mapCanvas" width="1920" height="1080"></canvas>
+    <div class="page-inner">
+      <div class="top"><span><b>Q2 区域营收</b> · 仓配网络</span><span>6 大枢纽</span></div>
+      <div class="copy">
+        <div class="kicker">仓配网络</div>
+        <h1 class="title">24 城<br><em>次日达</em></h1>
+        <p class="desc">6 大枢纽连接 24 城，92% 订单次日送达。</p>
+      </div>
+      <div class="foot">Q2 区域营收 · 仓配网络</div>
+    </div>
+  </section>
+
+  <section class="beat b3" id="b3">
+    <div class="page-inner">
+      <div class="top"><span><b>Q2 区域营收</b> · 4–6 月</span><span>结论</span></div>
+      <div class="center">
+        <div class="kicker">Q2 区域营收</div>
+        <div class="big"><b>24</b><span>城次日达</span></div>
+        <div class="sub">华东领跑，仓配网络继续加密</div>
+        <div class="stats">
+          <span class="stat">6 大枢纽</span>
+          <span class="stat">24 城覆盖</span>
+          <span class="stat">92% 次日达</span>
+        </div>
+      </div>
+      <div class="sweep" id="b3sweep"></div>
+      <div class="foot">Q2 区域营收 · 4–6 月</div>
+    </div>
+  </section>
+
+  <div class="wipe" id="wipe"></div>
+
+</div>
+
+<div class="hud" data-render-hide>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="18" step="0.01" value="0" />
+  <span id="clock">0.00s</span>
+</div>
+
+<script>
+  var DURATION = 18;
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function ramp(t, start, dur) { return clamp01((t - start) / dur); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function easeOutCubic(v) { return 1 - Math.pow(1 - v, 3); }
+  function easeInOutCubic(v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+
+  var b0 = document.getElementById('b0'), b1 = document.getElementById('b1');
+  var b2 = document.getElementById('b2'), b3 = document.getElementById('b3');
+  var isoCanvas = document.getElementById('isoCanvas');
+  var mapCanvas = document.getElementById('mapCanvas');
+  var isoCtx = isoCanvas.getContext('2d');
+  var mapCtx = mapCanvas.getContext('2d');
+  var wipe = document.getElementById('wipe');
+  var b3sweep = document.getElementById('b3sweep');
+  var monthTrack = document.getElementById('monthTrack');
+
+  var W = 1920, H = 1080;
+
+  // ---------- b0: 2.5D isometric bars ----------
+  var REGIONS = ['华东', '华南', '华北', '西南', '华中'];
+  var JUNE = [155, 125, 110, 108, 90];
+  var MONTHS = [
+    [120, 95, 88, 72, 60],
+    [145, 112, 96, 91, 74],
+    [155, 125, 110, 108, 90]
+  ];
+  var ISO = { cx: 1280, cy: 650, sx: 180, sy: 90, sz: 140 };
+
+  function isoPoint(x, y, z) {
+    return { x: ISO.cx + (x - y) * ISO.sx, y: ISO.cy + (x + y) * ISO.sy - z * ISO.sz };
+  }
+  function poly(ctx, pts, fill) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function drawIso(s) {
+    var ctx = isoCtx;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0B1020';
+    ctx.fillRect(0, 0, W, H);
+
+    var p = 0.45 + 0.55 * easeOutCubic(ramp(s, 0.1, 1.5));
+    var cam = 1 + 0.035 * easeInOutCubic(ramp(s, 0, 4.0));
+
+    // background glow
+    var g = ctx.createRadialGradient(1320, 560, 0, 1320, 560, 760);
+    g.addColorStop(0, 'rgba(22,119,255,0.18)');
+    g.addColorStop(1, 'rgba(22,119,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(ISO.cx, ISO.cy);
+    ctx.scale(cam, cam);
+    ctx.translate(-ISO.cx, -ISO.cy);
+
+    // floor grid
+    ctx.strokeStyle = 'rgba(125,180,255,0.13)';
+    ctx.lineWidth = 2;
+    for (var gx = -3; gx <= 3; gx++) {
+      var a = isoPoint(gx, -2, 0), b = isoPoint(gx, 2, 0);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    for (var gy = -2; gy <= 2; gy++) {
+      var c = isoPoint(-3, gy, 0), d = isoPoint(3, gy, 0);
+      ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+    }
+
+    // bars
+    for (var i = 0; i < REGIONS.length; i++) {
+      var cx = (i - 2) * 1.15;
+      var h = (JUNE[i] / 155) * 2.3 * p;
+      var w = 0.32, dep = 0.32;
+      var leader = i === 0;
+      var topCol = leader ? '#FF9A4D' : '#7DB4FF';
+      var sideCol = leader ? '#C25A1C' : '#3B6FBF';
+      var darkCol = leader ? '#8C3D12' : '#274C8A';
+
+      var p0 = isoPoint(cx - w, dep, 0), p1 = isoPoint(cx + w, dep, 0);
+      var p2 = isoPoint(cx + w, dep, h), p3 = isoPoint(cx - w, dep, h);
+      poly(ctx, [p0, p1, p2, p3], darkCol);
+
+      var q0 = isoPoint(cx + w, -dep, 0), q1 = isoPoint(cx + w, dep, 0);
+      var q2 = isoPoint(cx + w, dep, h), q3 = isoPoint(cx + w, -dep, h);
+      poly(ctx, [q0, q1, q2, q3], sideCol);
+
+      var t0 = isoPoint(cx - w, -dep, h), t1 = isoPoint(cx + w, -dep, h);
+      var t2 = isoPoint(cx + w, dep, h), t3 = isoPoint(cx - w, dep, h);
+      poly(ctx, [t0, t1, t2, t3], topCol);
+
+      // value + region label
+      var topPt = isoPoint(cx, 0, h);
+      var basePt = isoPoint(cx, 0, 0);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = '900 32px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = leader ? '#FF9A4D' : '#F8FAFC';
+      ctx.fillText(String(JUNE[i]), topPt.x, topPt.y - 20);
+      ctx.font = '700 28px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText(REGIONS[i], basePt.x, basePt.y + 54);
+    }
+    ctx.restore();
+  }
+
+  // ---------- b1: bar race ----------
+  var raceRowsEl = document.getElementById('raceRows');
+  var rowEls = {};
+  REGIONS.forEach(function (name) {
+    var row = document.createElement('div');
+    row.className = 'race-row';
+    row.innerHTML = '<span class="name">' + name + '</span>' +
+      '<div class="track"><i class="fill"></i></div>' +
+      '<span class="val">0</span>';
+    raceRowsEl.appendChild(row);
+    rowEls[name] = row;
+  });
+
+  function monthPos(s) {
+    if (s < 6.0) return 0;
+    if (s < 6.5) return easeInOutCubic(ramp(s, 6.0, 0.5));
+    if (s < 7.2) return 1;
+    if (s < 7.7) return 1 + easeInOutCubic(ramp(s, 7.2, 0.5));
+    return 2;
+  }
+  function rankMap(values) {
+    var order = values.map(function (v, i) { return { i: i, v: v }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    var ranks = [];
+    order.forEach(function (o, r) { ranks[o.i] = r; });
+    return ranks;
+  }
+
+  function drawRace(s) {
+    var mp = monthPos(s);
+    var m0 = Math.min(1, Math.floor(mp));
+    var m1 = Math.min(2, m0 + 1);
+    var f = mp - m0;
+    var r0 = rankMap(MONTHS[m0]);
+    var r1 = rankMap(MONTHS[m1]);
+    var rowH = 100;
+    for (var i = 0; i < REGIONS.length; i++) {
+      var name = REGIONS[i];
+      var row = rowEls[name];
+      var val = lerp(MONTHS[m0][i], MONTHS[m1][i], f);
+      var rank = lerp(r0[i], r1[i], f);
+      var leader = Math.round(rank) === 0;
+      row.style.transform = 'translateY(' + (rank * rowH).toFixed(2) + 'px)';
+      row.querySelector('.val').textContent = String(Math.round(val));
+      var fill = row.querySelector('.fill');
+      fill.style.width = ((val / 160) * 100).toFixed(2) + '%';
+      fill.style.background = leader ? '#FF6A00' : '#1677FF';
+      row.querySelector('.name').style.color = leader ? '#C2410C' : '#101828';
+    }
+    monthTrack.style.transform = 'translateY(' + (-mp * 120).toFixed(2) + 'px)';
+  }
+
+  // ---------- b2: hub network fly-in ----------
+  var HUBS = [
+    { name: '北京', x: 0.52, y: 0.20 },
+    { name: '西安', x: 0.40, y: 0.46 },
+    { name: '成都', x: 0.24, y: 0.62 },
+    { name: '武汉', x: 0.58, y: 0.58 },
+    { name: '上海', x: 0.80, y: 0.48 },
+    { name: '广州', x: 0.66, y: 0.82 }
+  ];
+  var ARCS = [[0, 4], [0, 1], [1, 2], [1, 3], [3, 4], [3, 5], [4, 5]];
+  var MAP = { left: 760, top: 160, w: 1000, h: 760 };
+
+  function hubPoint(h) {
+    return { x: MAP.left + h.x * MAP.w, y: MAP.top + h.y * MAP.h };
+  }
+
+  function drawMap(s) {
+    var ctx = mapCtx;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0B1020';
+    ctx.fillRect(0, 0, W, H);
+
+    var fade = easeOutCubic(ramp(s, 9.9, 0.8));
+    var mx = MAP.left + MAP.w * 0.52, my = MAP.top + MAP.h * 0.52;
+
+    // dot field
+    for (var gx = 0; gx <= 1.001; gx += 0.052) {
+      for (var gy = 0; gy <= 1.001; gy += 0.075) {
+        var dx = (gx - 0.52) / 0.49, dy = (gy - 0.52) / 0.44;
+        if (dx * dx + dy * dy > 1) continue;
+        var px = MAP.left + gx * MAP.w, py = MAP.top + gy * MAP.h;
+        ctx.globalAlpha = fade * 0.55;
+        ctx.fillStyle = '#2B3A55';
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // arcs
+    for (var a = 0; a < ARCS.length; a++) {
+      var h1 = hubPoint(HUBS[ARCS[a][0]]), h2 = hubPoint(HUBS[ARCS[a][1]]);
+      var cxp = (h1.x + h2.x) / 2, cyp = (h1.y + h2.y) / 2;
+      var vx = h2.x - h1.x, vy = h2.y - h1.y;
+      var len = Math.hypot(vx, vy) || 1;
+      cxp += -vy / len * 70;
+      cyp += vx / len * 70;
+      var ap = easeInOutCubic(ramp(s, 11.0 + a * 0.08, 0.8));
+      if (ap <= 0) continue;
+      ctx.strokeStyle = 'rgba(125,180,255,0.5)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      var steps = 36;
+      for (var k = 0; k <= steps * ap; k++) {
+        var tt = k / steps;
+        var x = (1 - tt) * (1 - tt) * h1.x + 2 * (1 - tt) * tt * cxp + tt * tt * h2.x;
+        var y = (1 - tt) * (1 - tt) * h1.y + 2 * (1 - tt) * tt * cyp + tt * tt * h2.y;
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (ap < 1) {
+        var tipT = ap;
+        var tx = (1 - tipT) * (1 - tipT) * h1.x + 2 * (1 - tipT) * tipT * cxp + tipT * tipT * h2.x;
+        var ty = (1 - tipT) * (1 - tipT) * h1.y + 2 * (1 - tipT) * tipT * cyp + tipT * tipT * h2.y;
+        ctx.fillStyle = '#FF8A3D';
+        ctx.beginPath();
+        ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // hub nodes fly in from outside
+    for (var i = 0; i < HUBS.length; i++) {
+      var target = hubPoint(HUBS[i]);
+      var fp = easeOutCubic(ramp(s, 10.3 + i * 0.06, 0.8));
+      if (fp <= 0) continue;
+      var ox = target.x - mx, oy = target.y - my;
+      var olen = Math.hypot(ox, oy) || 1;
+      var sx = target.x + ox / olen * 560, sy = target.y + oy / olen * 560;
+      var nx = lerp(sx, target.x, fp), ny = lerp(sy, target.y, fp);
+
+      ctx.fillStyle = 'rgba(125,180,255,0.18)';
+      ctx.beginPath();
+      ctx.arc(nx, ny, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#7DB4FF';
+      ctx.beginPath();
+      ctx.arc(nx, ny, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#F8FAFC';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.font = '800 28px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#0B1020';
+      ctx.strokeText(HUBS[i].name, nx, ny - 26);
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillText(HUBS[i].name, nx, ny - 26);
+    }
+  }
+
+  function show(el, on) { el.style.visibility = on ? 'visible' : 'hidden'; }
+
+  function seek(t) {
+    var s = Math.max(0, Math.min(DURATION - 0.001, t));
+
+    // b0 -> b1 horizontal push
+    var p1 = easeInOutCubic(ramp(s, 3.7, 0.4));
+    var b0On = s < 4.1;
+    var b1On = s >= 3.7 && s < 10.1;
+    show(b0, b0On);
+    show(b1, b1On);
+    if (b0On) {
+      b0.style.transform = 'translateX(' + (-100 * p1).toFixed(2) + '%)';
+      drawIso(s);
+    }
+    if (b1On) {
+      b1.style.transform = 'translateX(' + (100 * (1 - p1)).toFixed(2) + '%)';
+      drawRace(s);
+    }
+
+    // b1 -> b2 vertical push
+    var p2 = easeInOutCubic(ramp(s, 9.7, 0.4));
+    var b2On = s >= 9.7 && s < 14.15;
+    show(b2, b2On);
+    if (b1On) {
+      b1.style.transform = 'translate3d(' + (100 * (1 - p1)).toFixed(2) + '%,' + (-100 * p2).toFixed(2) + '%,0)';
+    }
+    if (b2On) {
+      b2.style.transform = 'translateY(' + (100 * (1 - p2)).toFixed(2) + '%)';
+      drawMap(s);
+    }
+
+    // b2 -> b3 color block wipe
+    var p3 = easeInOutCubic(ramp(s, 13.7, 0.45));
+    var wipeOn = s >= 13.7 && s < 14.15;
+    show(wipe, wipeOn);
+    if (wipeOn) {
+      wipe.style.transform = 'translateX(' + (-120 + 240 * p3).toFixed(2) + '%) skewX(-12deg)';
+    }
+    var b3On = s >= 13.93;
+    show(b3, b3On);
+    if (b3On) {
+      var sw = easeInOutCubic(ramp(s, 15.0, 1.1));
+      b3sweep.style.transform = 'translateX(' + (-140 + 280 * sw).toFixed(2) + '%) skewX(-18deg)';
+      b3sweep.style.opacity = sw > 0 && sw < 1 ? '0.9' : '0';
+    }
+  }
+
+  window.seek = seek;
+  seek(0);
+
+  var root = document.querySelector('[data-video]');
+  function fitPreview() {
+    if (window.__MOTION_RENDER__) return;
+    var s = Math.min(1, window.innerWidth / 1920, window.innerHeight / 1080);
+    root.style.transformOrigin = 'top left';
+    root.style.transform = 'scale(' + s + ')';
+    document.body.style.width = (1920 * s) + 'px';
+    document.body.style.height = (1080 * s) + 'px';
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+
+  var scrub = document.getElementById('scrub');
+  var clock = document.getElementById('clock');
+  var playBtn = document.getElementById('play');
+  var playing = false;
+  var raf = 0;
+  var startedAt = 0;
+  function renderPreview(t) {
+    seek(t);
+    scrub.value = String(t);
+    clock.textContent = t.toFixed(2) + 's';
+  }
+  function tick(now) {
+    if (!playing) return;
+    renderPreview(((now - startedAt) / 1000) % DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) {
+      startedAt = performance.now() - Number(scrub.value) * 1000;
+      raf = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+  scrub.addEventListener('input', function () {
+    playing = false;
+    playBtn.textContent = 'Play';
+    cancelAnimationFrame(raf);
+    renderPreview(Number(scrub.value));
+  });
+</script>
+</body>
+</html>

@@ -44,13 +44,12 @@
     background: #FF6A00;
   }
   .caption {
-    position: absolute; left: 90px; right: 90px; top: 1010px;
-    display: grid; gap: 26px;
+    position: absolute; left: 120px; right: 120px; top: 1040px;
+    display: grid; gap: 20px;
   }
-  .cue-index { font: 700 28px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #7DB4FF; }
   .cue {
-    margin: 0; font-size: 66px; font-weight: 800; line-height: 1.36; letter-spacing: -0.01em;
-    min-height: 270px;
+    margin: 0 auto; max-width: 840px; font-size: 68px; font-weight: 800; line-height: 1.32;
+    letter-spacing: -0.01em; text-align: center; text-wrap: balance;
   }
   .segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
   .segs i { display: block; height: 10px; border-radius: 5px; background: #2B3A55; overflow: hidden; }
@@ -80,7 +79,7 @@
   <div class="wave" id="wave"></div>
   <div class="beat-dot" id="dot"></div>
   <div class="caption">
-    <p class="cue" id="cue">刷到一条视频，你先关声音。</p>
+    <p class="cue" id="cue">刷到视频，你先关声音。</p>
     <div class="segs" id="segs">
       <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
     </div>
@@ -97,7 +96,7 @@
 <script>
   var DURATION = 10;
   var CUES = [
-    { start: 0, end: 2.6, text: '刷到一条视频，你先关声音。' },
+    { start: 0, end: 2.6, text: '刷到视频，你先关声音。' },
     { start: 2.6, end: 5.2, text: '画面没说清，三秒就划走。' },
     { start: 5.2, end: 7.8, text: '关键信息直接烧进画面。' },
     { start: 7.8, end: 10, text: '静音播放，也能看懂重点。' }

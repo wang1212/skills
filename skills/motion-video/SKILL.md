@@ -20,7 +20,7 @@ metadata:
 
 把一段动效写成 HTML，逐帧渲染成 MP4——短片 5-15 秒，多节拍长视频 15-60 秒（横版可到 90 秒）。核心不是录屏，而是**确定性逐帧渲染**：画面是时间 `t` 的纯函数，同一份 HTML 每次渲染结果完全一致。
 
-完整规格见 [references/specs.md](references/specs.md)，分镜与动效规则见 [references/motion.md](references/motion.md)，图形动效与模拟见 [references/graphics.md](references/graphics.md)，内容格式与做法见 [references/formats.md](references/formats.md)，封面设计见 [references/cover.md](references/cover.md)，自动配音与口播见 [references/voiceover.md](references/voiceover.md)。
+交付规格见 [references/delivery-specs.md](references/delivery-specs.md)，分镜与叙事见 [references/storyboard.md](references/storyboard.md)，动效参数与时间函数见 [references/motion-design.md](references/motion-design.md)，镜头语言见 [references/cinematography.md](references/cinematography.md)，转场特效见 [references/transitions.md](references/transitions.md)，图形动效见 [references/motion-graphics.md](references/motion-graphics.md)，数据可视化见 [references/data-visualization.md](references/data-visualization.md)，标题与字幕见 [references/titles-and-captions.md](references/titles-and-captions.md)，内容形态见 [references/content-patterns.md](references/content-patterns.md)，封面设计见 [references/cover.md](references/cover.md)，自动配音与口播见 [references/voiceover.md](references/voiceover.md)。
 
 ## 环境要求
 
@@ -32,12 +32,12 @@ metadata:
 
 ## 工作流
 
-1. **确认输入与规格**：内容来源、目标平台/画幅（9:16、1:1、16:9）、时长、是否静音；按 [references/specs.md](references/specs.md) 定像素尺寸和安全区。
-2. **定格式、视觉主体与分镜**：先按 [references/formats.md](references/formats.md) 选每屏主格式（UI 操作演示、图片/视频素材、数据可视化、动态文字、音频驱动、3D/风格化）；再按节拍确定每屏的主角——排版（文字 / 数据 / 图表）、图形（形状 / 粒子 / 物理模拟）或混合（DOM 文案 + Canvas 图形，产品介绍与流程讲解默认用这种，见 [references/graphics.md](references/graphics.md)）；写 3-5 个节拍（时间、焦点、文案），每个节拍只讲一件事；先把分镜和时长给用户确认，用户已指定或要求直接生成时继续。
+1. **确认输入与交付规格**：内容来源、目标平台/画幅（9:16、1:1、16:9）、时长、是否静音；按 [references/delivery-specs.md](references/delivery-specs.md) 定像素尺寸和安全区。
+2. **定内容形态、视觉主体与分镜**：先按 [references/content-patterns.md](references/content-patterns.md) 选每屏主形态（UI 操作演示、图片/视频素材、数据可视化、标题与字幕、音频驱动、3D/风格化）；再按节拍确定每屏的主角——排版（文字 / 数据 / 图表）、图形（形状 / 粒子 / 物理模拟）或混合（DOM 文案 + Canvas 图形，产品介绍与流程讲解默认用这种，见 [references/motion-graphics.md](references/motion-graphics.md)）；写 3-5 个节拍（时间、焦点、文案），每个节拍只讲一件事，见 [references/storyboard.md](references/storyboard.md)；再按 [references/cinematography.md](references/cinematography.md) 与 [references/transitions.md](references/transitions.md) 为节拍选择匹配的镜头运动和转场（推近、视差、3D 翻页、穿越放大、甩镜、分屏、翻牌、色块擦除等），相邻节拍不重复同一种；先把分镜和时长给用户确认，用户已指定或要求直接生成时继续。
 3. **写 HTML**：单节拍卡片从 [assets/template-video.html](assets/template-video.html) 起手，多节拍长视频从 [assets/template-scenes.html](assets/template-scenes.html) 起手（DOM 文案 + Canvas 图形 + `data-delay` + 首尾帧规则），按下方契约实现 `window.seek(t)`；口播视频从 [assets/template-voiceover.html](assets/template-voiceover.html) 起手（加载 `cues.js`，字幕逐词高亮）；封面单独从 [assets/template-cover.html](assets/template-cover.html) 起手，不直接用视频帧；示例见 `examples/openrouter/openrouter.html`（9:16 数据卡）、`examples/terminal/terminal.html`（16:9 终端演示）和 `examples/shapes/shapes.html`（16:9 Canvas 形状变形 + 物理模拟）。
 4. **自查与预览**：浏览器打开 HTML 预览；跑 `node scripts/render.mjs <file> --check`（校验契约、扫描整条时间轴的 seek 异常、抽 5 帧检测空白/静态，并审计首尾帧文字溢出、越界与低对比度）；用 `--check --at 2.6,7.5,12.6 --at-dir .tmp/<slug>-frames` 按节拍时间点导出 PNG，检查文字、安全区、首尾帧与动效节奏；确认模板/示例中的占位符与过程标签已替换或删除。
 5. **渲染与声音**：`node scripts/render.mjs <file> -o output/<slug>/<slug>.mp4`；纯音乐加 `--bgm track.mp3`；口播先跑 `node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice --voice xiaoxiao` 生成配音与 `cues.js`，再 `--voice voice/voice.m4a --bgm track.mp3`（自动 ducking 与响度标准化）。封面用独立封面页导出：`node scripts/render.mjs <slug>-cover.html --cover output/<slug>/<slug>-cover.png`，规则见 [references/cover.md](references/cover.md)。
-6. **交付**：输出目录含 HTML 源码、MP4 成片、封面 PNG；口播视频附 `voice/cues.srt`；附 [references/specs.md](references/specs.md) 的渲染前检查清单。
+6. **交付**：输出目录含 HTML 源码、MP4 成片、封面 PNG；口播视频附 `voice/cues.srt`；附 [references/delivery-specs.md](references/delivery-specs.md) 的渲染前检查清单。
 
 ## HTML 契约（硬性）
 
@@ -45,18 +45,19 @@ metadata:
 - 画面状态必须是 `t`（秒）的纯函数：实现 `window.seek(t)`，或把 seek 方法挂到 `window.__timelines`（函数或带 `seek(t)` 的对象），或在页面里使用 CSS/WAAPI 动画（渲染器会暂停后逐帧设置 `currentTime`）；优先 `window.seek(t)`。
 - 禁止在画面代码里用 `Date.now()`、`Math.random()`、`setTimeout` / `setInterval`、网络请求；不要用上一帧状态做累加。
 - Canvas 画面：canvas 像素尺寸等于 `data-width` × `data-height`；每帧在 `seek(t)` 内清空后全量重绘；物理/粒子模拟用固定步长在加载阶段预计算轨迹，再按 `t` 查表插值，不在每帧重算历史。
-- 图形为主的节拍以形状和运动为主角，文字只做锚点（标签、一句收束）；混合布局与分工见 [references/graphics.md](references/graphics.md)。
-- 媒体素材只用本地文件：图片用 `<img>`；视频片段用 `<video data-clip data-start="<s>" muted playsinline preload="auto">`，渲染器加载时暂停并静音所有 `<video>` / `<audio>`，每帧按 `currentTime = clamp(t - data-start, 0, duration)` 定位并等待 `seeked`；页面内 `<audio>` 不出声，音轨用 `--audio` / `--voice` / `--bgm` 混流。详见 [references/formats.md](references/formats.md)。
-- 口播视频：`cues.js` 与 HTML 同目录，画面时长由 `window.VOICE_DURATION` 写入 `data-duration`；字幕必须烧录并按 `CUES` 切换，优先逐词高亮；脚本一行一句、首句给钩子；规则见 [references/voiceover.md](references/voiceover.md)。
+- 图形为主的节拍以形状和运动为主角，文字只做锚点（标签、一句收束）；混合布局与分工见 [references/motion-graphics.md](references/motion-graphics.md)。
+- 媒体素材只用本地文件：图片用 `<img>`；视频片段用 `<video data-clip data-start="<s>" muted playsinline preload="auto">`，渲染器加载时暂停并静音所有 `<video>` / `<audio>`，每帧按 `currentTime = clamp(t - data-start, 0, duration)` 定位并等待 `seeked`；页面内 `<audio>` 不出声，音轨用 `--audio` / `--voice` / `--bgm` 混流。详见 [references/content-patterns.md](references/content-patterns.md)。
+- 口播视频：`cues.js` 与 HTML 同目录，画面时长由 `window.VOICE_DURATION` 写入 `data-duration`；字幕必须烧录并按 `CUES` 切换，优先逐词高亮；字幕是紧凑辅助层（默认 `bar` 紧凑条 / `clean` 无底 / `big` 短金句，1-2 行，64-72px，左右各留 120px），不用全宽大卡片；脚本一行一句、首句给钩子；规则见 [references/voiceover.md](references/voiceover.md)。
 - 字体与素材本地化（系统字体或 `assets/` 内文件），不依赖 CDN；避免字体加载失败导致画面漂移。
 - 预览控件（播放按钮、进度条）放在 `[data-video]` 外并加 `data-render-hide`，渲染时自动隐藏。
 - 可读性下限：正文/字幕 ≥ 3.2% 画宽、注释 ≥ 2.6%、标题 6-10%、主数字 ≥ 12%；关键文字放在 80% title-safe 内。
 - 竖版构图：关键文字放在 y 192–1574，构图重心在可用区中心（约 y 883）；背景/图形可延伸到画幅底部，不留整块空白底。
+- 分栏布局：文字与视觉主体分栏，文字容器宽度不超过视觉块左边界减 32–48px；卡片、图表、截图、装饰主体等视觉块加 `data-avoid`，`--check` 会检查文字与 `[data-avoid]` 是否重叠并在重叠时 FAIL。
 - 默认静音可看懂：关键信息烧录在画面里；不做无限循环动画；结尾至少停留 1s。
 - 画面文字只承载内容：每处文案来自用户内容、真实数据、来源或品牌；禁止出现描述作品结构或制作过程的标签（节拍名、节拍进度如 `01 / 03`、格式名、构图关系名如 `PROPORTION`、模板名、占位品牌、空占位页脚）。教程步骤、流程编号、章节号等真实内容编号不受此限。
 - 首帧完整、尾帧干净：第 0 帧就有完整内容（首个节拍不淡入）；最后一帧是完整静止构图（末节拍不淡出，循环粒子在结束前收束或淡出）。
 - 封面独立设计：先按 [references/cover.md](references/cover.md) 选原型（产品卡 / 大字报 / 数据英雄 / 对比等），一个钩子（3-4 行大标题）+ 一个视觉锚 + 高对比，主体放在 3:4 居中裁切安全区内；同系列连续封面不重复版式；不直接用视频帧、不放播放按钮/HUD/免责声明。
-- 多节拍切换保持 0.15-0.25s 过渡，新节拍图形在局部 `t=0` 已有内容，避免中间闪空；详见 [references/graphics.md](references/graphics.md)。
+- 多节拍切换用 [references/cinematography.md](references/cinematography.md) 与 [references/transitions.md](references/transitions.md) 的镜头/转场语法：常规转场 0.2-0.45s，3D 翻页 0.5-0.8s，闪切 0.1-0.2s；新节拍在局部 `t=0` 已有内容，避免中间闪空；转场由内容关系决定，一条视频不超过 2-3 种，相邻节拍不重复同一种。
 - 预览缩放用模板里的 `fitPreview()`（渲染器注入 `window.__MOTION_RENDER__` 时跳过），不要用 CSS 媒体查询缩放整页。
 
 ## 脚本
@@ -67,14 +68,19 @@ metadata:
 | `scripts/render.mjs <cover.html> --cover out.png` | 封面页只导出一张 PNG（默认 t=0，`--cover-at <s>` 可选帧），不需要 ffmpeg；用于独立设计的封面页 |
 | `scripts/voiceover.mjs <script.txt> --out-dir <dir>` | 自动配音：默认用 `edge-tts` 整段合成 + 词级时间戳；支持 `--voice xiaoxiao\|xiaoyi\|yunyang\|yunxi\|cute`、`--rate`、`--pitch`、`--volume`、`--tts` 自定义命令、`--rewrite`、`--list-voices`；输出 `voice.m4a`、`cues.json`、`cues.js`、`cues.srt` |
 | `scripts/edge_tts_words.py` | `voiceover.mjs` 调用的 edge-tts 辅助脚本：整段合成并输出 `WordBoundary` 词级时间戳（需要 `pip install edge-tts`） |
-| `scripts/render.mjs <video.html> --check` | 校验页面契约 + 按 0.25s 扫描整条时间轴（报异常秒数与错误）+ 抽 5 帧检测空白帧、静态视频 + 首尾帧文字溢出/越界/低对比度审计；可配合 `--at`/`--at-dir` 只导出指定帧，不调用 ffmpeg |
+| `scripts/render.mjs <video.html> --check` | 校验页面契约 + 按 0.25s 扫描整条时间轴（报异常秒数与错误）+ 抽 5 帧检测空白帧、静态视频 + 首尾帧文字溢出/越界/低对比度审计 + 0.5s 采样检测文字与 `[data-avoid]` 视觉块重叠；可配合 `--at`/`--at-dir` 只导出指定帧，不调用 ffmpeg |
 
 ## 参考与示例
 
-- [references/specs.md](references/specs.md)：画幅、安全区、可读性下限、编码与交付
-- [references/motion.md](references/motion.md)：分镜结构、动效参数、禁止项
-- [references/graphics.md](references/graphics.md)：图形动效与模拟（形状变形、粒子、物理预积分、确定性随机）
-- [references/formats.md](references/formats.md)：内容格式与做法（UI 演示、图片/视频素材、数据可视化、动态文字、音频驱动、3D/风格化）
+- [references/delivery-specs.md](references/delivery-specs.md)：画幅、安全区、可读性下限、编码与交付
+- [references/storyboard.md](references/storyboard.md)：分镜结构、叙事节奏、视觉规则
+- [references/motion-design.md](references/motion-design.md)：动效参数、缓动、时间函数、禁止项
+- [references/cinematography.md](references/cinematography.md)：镜头语言（推拉、视差、焦点转移、环绕倾斜、轻震、甩镜）
+- [references/transitions.md](references/transitions.md)：转场特效（3D 翻页、穿越放大、形状匹配、遮罩擦除、分屏、卡片翻转、翻牌滚轮、闪切、扫光、液体、glitch）
+- [references/motion-graphics.md](references/motion-graphics.md)：图形动效与模拟（形状变形、粒子、物理预积分、确定性随机）
+- [references/data-visualization.md](references/data-visualization.md)：数据可视化（数字滚动、图表生长、条形竞赛、地图、2.5D）
+- [references/titles-and-captions.md](references/titles-and-captions.md)：标题卡、动态文字、字幕
+- [references/content-patterns.md](references/content-patterns.md)：内容形态与做法（UI 演示、图片/视频素材、音频驱动、3D/风格化）
 - [references/cover.md](references/cover.md)：封面设计（独立封面页、3:4 裁切安全区、钩子 + 视觉锚、导出与检查）
 - [references/voiceover.md](references/voiceover.md)：自动配音与口播（音色预设、TTS 适配、词级字幕、混音响度、检查清单）
 - [assets/template-video.html](assets/template-video.html)：9:16 单节拍起手模板（含预览 HUD）
@@ -94,6 +100,10 @@ metadata:
 - `examples/openrouter/openrouter.html`：9:16 数据卡（数字滚动 + 进度条）
 - `examples/terminal/terminal.html`：16:9 终端打字 + 进度条
 - `examples/shapes/shapes.html`：16:9 Canvas 图形动效（圆 → 方 → 三角变形 + 重力弹跳 + 粒子汇聚）
+- `examples/cinematography/cinematography.html`：9:16 镜头语言（视差推近、焦点转移、轻震、环绕倾斜、甩镜、拉远收束）
+- `examples/transitions/transitions.html`：16:9 转场特效（3D 翻页、卡片翻转、色块擦除、分屏滑移、闪切、翻牌滚轮、圆形匹配揭示、扫光、glitch）
+- `examples/organic-transitions/organic-transitions.html`：16:9 有机转场（液态/墨迹揭示、撕纸擦除、斜切遮罩、扫光）
+- `examples/data-story/data-story.html`：16:9 数据叙事（2.5D 等距柱状、条形竞赛排名、枢纽网络飞入）
 
 ## 常见故障
 
@@ -104,10 +114,13 @@ metadata:
 - `FAIL seek(1.25s): ...`：该时间点的绘制抛异常，按秒数定位并保护半径/模运算（负数取模用 `((x % 1) + 1) % 1`）。
 - `The radius provided (...) is negative`：`arc` / 缩放 / alpha 未用 `Math.max(0, ...)` 或 `clamp01` 保护。
 - `FAIL div.xxx "..." is clipped` / `extends outside [data-video]`：文字被容器裁切或超出画幅，缩短文案、加大容器或调整位置；`WARN ... contrast` 是文字与实色背景对比度低于 3:1，换色或加深遮罩。
+- `FAIL p.desc "..." overlaps [data-avoid] div.xxx`：文字压到视觉块；收窄文字列（给视觉块留 32-48px gutter）或下移/右移视觉块，不要用 z-index 硬盖。
 - `WARN portrait composition sits high`：竖版内容重心偏上、底部文字留白超过画幅 21%；把内容块下移或在可用区内垂直居中，并用背景/图形填充底部，关键文字仍保持在 y 192–1574。
 - `<video>` 片段画面不动或首帧黑：检查 `src` 是否本地路径、`data-start` 是否与节拍对齐、片段是否为 H.264 MP4；`--check` 输出的 `media=N` 表示检测到的媒体元素数量。
 - `voiceover: no TTS adapter`：安装 `edge-tts`（`pip install edge-tts`，虚拟环境用 `--edge-python` 指定）或通过 `--tts` 传入自定义 TTS 命令模板。
 - `voiceover: edge-tts is not installed`：Python 环境里没有 `edge_tts`；换用装有它的解释器或改用 `--tts`。
 - 口播字幕不显示或时长不对：确认 `cues.js` 与 HTML 同目录，且 `voiceover.mjs` 输出的 `VOICE_DURATION` 已写入 `data-duration`。
 - 预览只看到画面一部分：窗口小于画幅，用 `fitPreview()` 缩放（不要用 CSS 媒体查询，渲染时会被误缩放）。
+- 转场中间帧空白、文字越界或双重曝光：`--check` 只审计首尾帧，按转场时间点用 `--check --at t1,t2 --at-dir <dir>` 抽帧检查；甩镜/分屏让旧场景与新场景同时可见，穿越放大/闪切用品牌色覆盖交换瞬间。
+- 3D 翻页露空白或背面错位：下一页作为静态底层在翻页开始时就已可见，当前页绕左边缘翻走，背面放纸张底色；容器设 `transform-style: preserve-3d`，双面设 `backface-visibility: hidden`；不要等翻完再显示下一页。
 - 字体不一致：外部字体没加载完；改用系统字体或把字体文件放进页面同目录。

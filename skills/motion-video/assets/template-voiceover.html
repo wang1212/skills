@@ -7,7 +7,7 @@
   Cue-driven voiceover template (9:16, 1080x1920).
   1. Run scripts/voiceover.mjs to write cues.js next to this HTML.
   2. Replace the sample scenes below; one <section class="scene"> per cue (extra cues reuse the last scene).
-  3. Caption styles: data-caption-style="card" (default) | "bottom" | "big".
+  3. Caption styles: data-caption-style="bar" (default) | "clean" | "big".
   4. data-duration is filled from window.VOICE_DURATION at load time.
   5. Replace placeholder brand/source and sample copy with real content; never ship TEMPLATE labels,
      beat/page counters or empty footer placeholders.
@@ -73,28 +73,39 @@
   .dot.green { background: #0B8A5F; }
   .dot.orange { background: #C2410C; }
   .caption-wrap {
-    position: absolute; left: 70px; right: 70px; top: 1150px;
-    background: #FFFFFF; border: 3px solid #101828; border-radius: 24px;
-    box-shadow: 10px 10px 0 #101828; padding: 28px 34px; min-height: 230px;
-    display: flex; align-items: center;
+    position: absolute; left: 120px; right: 120px; top: 1190px;
+    display: flex; justify-content: center; pointer-events: none;
   }
-  .cue { margin: 0; font-size: 56px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
-  .cue .w { color: #101828; }
-  .cue .w.on { color: #0B4FBF; background: #DCE9FF; border-radius: 8px; padding: 0 4px; }
-  .cue .w.past { color: #475467; }
-  .cue .w.p { color: #101828; }
+  .cue {
+    margin: 0; max-width: 840px; padding: 16px 28px; border-radius: 16px;
+    background: rgba(16,24,40,0.92); color: #F8FAFC;
+    font-size: 64px; font-weight: 800; line-height: 1.32; letter-spacing: -0.01em;
+    text-align: center; text-wrap: balance; box-shadow: 0 10px 24px rgba(16,24,40,0.16);
+  }
+  .cue .w { color: #F8FAFC; }
+  .cue .w.on { color: #0B1020; background: #FFD166; border-radius: 8px; padding: 0 4px; margin: 0 -4px; }
+  .cue .w.past { color: #94A3B8; }
+  .cue .w.p { color: #F8FAFC; }
 
-  /* caption style: bottom (no card, larger dark text on light background) */
-  [data-video][data-caption-style="bottom"] .caption-wrap {
-    top: 1190px; background: transparent; border: 0; box-shadow: none; padding: 0 10px; min-height: 0;
+  /* caption style: clean (no bar, dark text for light backgrounds) */
+  [data-video][data-caption-style="clean"] .cue {
+    background: transparent; color: #101828; padding: 0; border-radius: 0; box-shadow: none;
+    font-size: 68px; text-shadow: 0 2px 0 rgba(245,243,236,0.92), 0 0 18px rgba(245,243,236,0.9);
   }
-  [data-video][data-caption-style="bottom"] .cue { font-size: 62px; text-shadow: 0 2px 0 rgba(245,243,236,0.9); }
+  [data-video][data-caption-style="clean"] .cue .w { color: #101828; }
+  [data-video][data-caption-style="clean"] .cue .w.on { color: #0B4FBF; background: #DCE9FF; }
+  [data-video][data-caption-style="clean"] .cue .w.past { color: #475467; }
+  [data-video][data-caption-style="clean"] .cue .w.p { color: #101828; }
 
-  /* caption style: big (large bold caption, no card) */
-  [data-video][data-caption-style="big"] .caption-wrap {
-    top: 1120px; background: transparent; border: 0; box-shadow: none; padding: 0; min-height: 0;
+  /* caption style: big (short hook/quote, no bar) */
+  [data-video][data-caption-style="big"] .cue {
+    background: transparent; color: #101828; padding: 0; border-radius: 0; box-shadow: none;
+    font-size: 78px; line-height: 1.28; text-shadow: 0 2px 0 rgba(245,243,236,0.92), 0 0 18px rgba(245,243,236,0.9);
   }
-  [data-video][data-caption-style="big"] .cue { font-size: 74px; line-height: 1.32; }
+  [data-video][data-caption-style="big"] .cue .w { color: #101828; }
+  [data-video][data-caption-style="big"] .cue .w.on { color: #0B4FBF; background: #DCE9FF; }
+  [data-video][data-caption-style="big"] .cue .w.past { color: #475467; }
+  [data-video][data-caption-style="big"] .cue .w.p { color: #101828; }
 
   .foot {
     position: absolute; left: 70px; right: 70px; top: 1510px;
@@ -112,7 +123,7 @@
 </style>
 </head>
 <body>
-<div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="1" data-caption-style="card">
+<div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="1" data-caption-style="bar">
   <div class="bg"></div>
   <div class="grid"></div>
   <div class="topbar"><span><b>品牌名</b> · 一句话定位</span><span>栏目名</span></div>

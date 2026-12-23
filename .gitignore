@@ -1,4 +1,6 @@
 .tmp/
+output/
 .agents/
 skills-lock.json
 .nfs*
+.DS_Store

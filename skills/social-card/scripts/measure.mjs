@@ -79,6 +79,28 @@ const MEASURE_SRC = String.raw`(() => {
     }
     return false;
   };
+  const parseColor = (s) => {
+    const m = /rgba?\(([^)]+)\)/.exec(s || '');
+    if (!m) return null;
+    const p = m[1].split(',').map((v) => parseFloat(v));
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  };
+  const lum = (c) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  };
+  const bgOf = (el) => {
+    let node = el;
+    while (node && node.nodeType === 1) {
+      const cs = getComputedStyle(node);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
+      const c = parseColor(cs.backgroundColor);
+      if (c && c.a > 0.9) return c;
+      node = node.parentElement;
+    }
+    return null;
+  };
+  const GENERIC_FONT = /(^|,\s*)(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-serif|ui-sans-serif|ui-monospace)\s*$/i;
 
   return Array.from(document.querySelectorAll('.card')).map((card) => {
     const cr = card.getBoundingClientRect();
@@ -94,6 +116,8 @@ const MEASURE_SRC = String.raw`(() => {
     let minLeft = Infinity, minTop = Infinity, minRight = Infinity, minBottom = Infinity;
     let minFont = Infinity, minFontText = '';
     let textCount = 0, belowBody = 0;
+    const copyTexts = [];
+    const copyRects = [];
 
     for (const el of els) {
       if (!isVisible(el)) continue;
@@ -123,6 +147,8 @@ const MEASURE_SRC = String.raw`(() => {
 
       if (text) {
         textCount++;
+        if (/。$/.test(text)) out.fails.push('trailing full stop on "' + text.slice(0, 24) + '" — on-card copy omits 。');
+        copyTexts.push(text.replace(/\s+/g, ' '));
         if (left < -TOL || top < -TOL || right < -TOL || bottom < -TOL) {
           out.fails.push('text outside card: "' + text.slice(0, 24) + '"');
         }
@@ -133,6 +159,19 @@ const MEASURE_SRC = String.raw`(() => {
           out.fails.push('font ' + fs + 'px = ' + pct(fs, cw) + '% of width (<2.6% note floor) on "' + text.slice(0, 24) + '"');
         }
         if (ratio < 0.032 - 0.0005) belowBody++;
+        copyRects.push({ el, r, text: text.replace(/\s+/g, ' ') });
+        const fg = parseColor(cs.color);
+        const bg = fg ? bgOf(el) : null;
+        if (fg && bg && fg.a > 0.9 && cs.position !== 'absolute') {
+          const l1 = lum(fg), l2 = lum(bg);
+          const contrast = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+          if (contrast < 3) out.warns.push('low contrast ' + contrast.toFixed(1) + ':1 on "' + text.slice(0, 24) + '"');
+          else if (contrast < 4.5 && ratio < 0.04) out.warns.push('contrast ' + contrast.toFixed(1) + ':1 on small text "' + text.slice(0, 24) + '"');
+        }
+        const family = cs.fontFamily || '';
+        if (family && !GENERIC_FONT.test(family.trim())) {
+          out.fails.push('font-family missing generic fallback on "' + text.slice(0, 24) + '": ' + family);
+        }
       } else if (left < -TOL || top < -TOL || right < -TOL || bottom < -TOL) {
         out.warns.push('element extends past card edge (bleed): <' + tag + ' class="' + cls + '">');
       }
@@ -143,6 +182,66 @@ const MEASURE_SRC = String.raw`(() => {
     }
 
     if (textCount === 0) out.fails.push('card has no visible text');
+    const BANNED_COPY = /\bTEMPLATE\b|\bYOUR BRAND\b|\bLOREM IPSUM\b|\bPROPORTION\b|\bCOMPARISON\b|\bSEQUENCE\b|^\s*\d{1,2}\s+\/\s+\d{1,2}\s*$/i;
+    for (const t of copyTexts) {
+      if (BANNED_COPY.test(t)) out.fails.push('process/placeholder copy: "' + t.slice(0, 24) + '"');
+    }
+    const sourceCounts = new Map();
+    for (const t of copyTexts) {
+      if (!/OPENROUTER|STATE OF AI|©|SOURCE\s*:/i.test(t)) continue;
+      const key = t.trim().toLowerCase();
+      sourceCounts.set(key, (sourceCounts.get(key) || 0) + 1);
+    }
+    for (const [key, count] of sourceCounts) {
+      if (count > 1) out.warns.push('duplicate source label "' + key.slice(0, 32) + '" appears ' + count + ' times');
+    }
+    for (let i = 0; i < copyRects.length; i++) {
+      for (let j = i + 1; j < copyRects.length; j++) {
+        const a = copyRects[i], b = copyRects[j];
+        if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+        const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        const minArea = Math.min(a.r.width * a.r.height, b.r.width * b.r.height);
+        if (ix > 8 && iy > 8 && ix * iy > minArea * 0.2) {
+          out.warns.push('text overlap: "' + a.text.slice(0, 18) + '" and "' + b.text.slice(0, 18) + '"');
+        }
+      }
+    }
+    const emptyGroups = new Map();
+    for (const el of els) {
+      if (!isVisible(el) || el.children.length > 0) continue;
+      const directText = Array.from(el.childNodes)
+        .filter((n) => n.nodeType === 3)
+        .map((n) => n.textContent)
+        .join('')
+        .trim();
+      if (directText) continue;
+      if (el.getAttribute('aria-label') || el.getAttribute('title')) continue;
+      if (el.closest('[data-encoding], [data-visual], [role="img"], [aria-label]')) continue;
+      if (!hasPaint(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) continue;
+      const cs = getComputedStyle(el);
+      const bg = cs.backgroundColor;
+      if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') continue;
+      const key = Math.round(r.width) + 'x' + Math.round(r.height) + '|' + bg;
+      const g = emptyGroups.get(key) || {
+        count: 0,
+        cls: typeof el.className === 'string' && el.className ? el.className.split(' ')[0] : '',
+      };
+      g.count++;
+      emptyGroups.set(key, g);
+    }
+    for (const [key, g] of emptyGroups) {
+      if (g.count >= 9) {
+        const [size] = key.split('|');
+        out.fails.push(
+          'unlabeled repeated blocks (' + g.count + '× ' + size + (g.cls ? ' .' + g.cls : '') +
+          ') — decorative tally/grid; label or group each unit, or remove'
+        );
+      }
+    }
+
     out.info.minFontPx = minFont === Infinity ? 0 : Math.round(minFont * cw);
     out.info.minFontPct = minFont === Infinity ? 0 : pct(minFont * cw, cw);
     out.info.minFontText = minFontText;

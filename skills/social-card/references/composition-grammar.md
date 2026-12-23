@@ -16,11 +16,21 @@ How a card is composed: the content decides the relation, the relation decides t
 | Hierarchy | nested blocks, pyramid, ranked stack with size drop |
 | Trend / turn | step path across the frame, big delta sign + two endpoints |
 | List | parallel blocks with a size/color rhythm, numbered rows |
-| Count | dot / icon grid where each cell is one unit |
+| Count | dot / icon grid where each cell is one named unit; label or group the cells and keep the number as the annotation |
 
 3. **Let the style pack execute it** — palette, type stack, texture, border language, prohibited moves. Switching style changes the composition grammar, not just the colors.
 
 If the relation is only stated in a sentence and not drawn in the geometry, the card is a text page — rebuild it.
+
+### Encoding validity (semantic gate)
+
+Before layout, write the encoding contract in one sentence: what the viewer should remember, which visual encoding carries it, what each visual unit represents, and how the geometry changes when the data changes. A visual that cannot answer these is decoration, not an encoding.
+
+- **Every mark has a referent**: each cell, dot, bar or block maps to a named data unit. Identical, unlabeled, interchangeable units are wallpaper; label them, group them, or remove them.
+- **Remove-the-visual test**: if deleting the visual and keeping its number/title loses no information, delete the visual. Do not use geometry to fake fullness.
+- **Count field is not a total badge**: use it only when the count or proportion itself is the thesis; cells need labels, grouping, or a legend. A grid of identical blocks repeating a total is not an encoding.
+- **Change test**: if every data point changes but the visual stays the same, the visual is not encoding the data.
+- **Prefer content over filler**: when the frame feels empty, add a real content layer (subclaim, comparison, evidence, source) or change the composition; never fill space with unlabeled repeated shapes.
 
 ## 2. Readability floor (hard, every style)
 
@@ -81,6 +91,8 @@ A card that reads like a web page section fails regardless of how clean it looks
 - One hero per card: the single visual anchor (giant number / large title / encoded field); every other element's font size ≤ 40% of the hero's
 - Background texture layers: opacity ≤ 0.35, must not interfere with foreground readability
 - **Subject first; chrome is optional**: the subject (title / claim / encoded field) owns the visual anchor and the frame's area. Top meta rows, kickers, footers and status bars are optional chrome, not default card components — a cover or any card without them is complete. Edge closure comes from the subject, not from chrome
+- **No decorative tally**: an unlabeled grid of identical blocks is a filler pattern, not a visual encoding. If a count field is genuinely the thesis, label or group its cells and declare the encoding with `data-encoding` on the container; otherwise remove it.
+- **Designer test**: before shipping, ask whether a designer would deliver this visual, what one unit means, and what the viewer loses if it is removed. A script pass is not an answer to this question.
 - **Chrome must earn its place**: a meta row or footer exists only when it carries non-redundant information (source, attribution, date) that appears nowhere else on the card. If deleting it loses no information, delete it
 - **No chrome repetition**: a masthead, source name, section label or number appears at most once per card — never in both a top row and a footer, and never restating the title or hero
 - **No slogan or style labels in chrome**: decorative signature lines (`MAKE IT BIG`, `WARM CREAM · BURNT ORANGE`, `~ REPORT ~`) are banned; chrome is not a place for voice

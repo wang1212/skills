@@ -75,6 +75,15 @@ CSS 径向渐变直接生成网点，可配合 `mask-image` 做局部渐隐：
 
 用户提供真实照片时，把 `.scene` 换成 `<img>` 并保留同一套 tint/dots；照片需内联为 data URI。
 
+也可以用 `scripts/process-images.mjs` 直接批量处理本地图片：
+
+```bash
+node scripts/process-images.mjs photo1.jpg photo2.jpg --out-dir output/images \
+  --effects duotone,grain --colors "#0B4FBF,#FF6B4A" --grain 0.12 --ratio 1:1 --width 1200
+```
+
+支持 `duotone`、`halftone`（`--paper` / `--ink` 控制配色）、`grain`，以及 `--ratio` 居中裁切和 `--width` 缩放。
+
 ## 渐变网格 / 生成式背景
 
 用多层 `radial-gradient` 叠加，颜色取自卡片主色：

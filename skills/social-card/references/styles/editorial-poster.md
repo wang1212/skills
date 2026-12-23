@@ -39,6 +39,7 @@ Graphic editorial-poster aesthetics: like the website of an independent poster m
 - Triptych cards must be isomorphic with three colors; making the triptych all-white or all-black is forbidden.
 - ≤2 black-box reversed words per title; pressing the entire title into a black block is forbidden.
 - Unbounded whitespace: any 1fr-tall large block (slabs, cards, quote bands) must fill its interior (space-evenly / tiered content spread); all remaining material gets listed — faking composition with whitespace is forbidden.
+- Unlabeled repeated block grids used as filler or total badges; a count field is allowed only when count/proportion is the thesis and its cells are labeled, grouped, or covered by a legend (declare `data-encoding` on the container).
 - Chrome rules: kicker and footer are optional; never repeat masthead/source/section label across top and bottom rows; never use style labels or slogans as footer copy.
 
 ## Font stack

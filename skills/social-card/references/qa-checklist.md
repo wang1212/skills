@@ -12,7 +12,12 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] **Edge closure by subject**: edges are closed by the subject/blocks, not by meta rows or footer bars added to fill a band
 - [ ] Every number and factual claim on the card has a source in the user's content
 - [ ] Every visible text is content, source or brand: no template names, placeholders, empty footers, beat/page counters, or composition-relation labels (`PROPORTION`, `COMPARISON`, `SEQUENCE`); real content step numbers and section numbers are allowed
+- [ ] **Punctuation**: no visible text ends with a full stop (`。`); keep `?`/`!`/`…`; `measure.mjs` fails trailing `。`
 - [ ] Every number is understandable **without reading the source**: thesis numbers and labeled comparisons stand alone; worked-example numbers sit inside a block that names the case — no naked case arithmetic in hero or stat slots
+- [ ] **Encoding validity**: every visual unit has a named referent; you can explain what one cell / dot / bar / block represents without reading the source; changing the data would change the geometry
+- [ ] **Remove-the-visual test**: removing the visual and keeping its number/title loses information; no unlabeled repeated block grid used as filler or total badge
+- [ ] **Count field discipline**: if a count field is used, count/proportion is the thesis and cells are labeled, grouped, or covered by a legend; the container declares `data-encoding`
+- [ ] **Designer test**: a designer would ship this visual, not call it a placeholder pattern; each element earns its area
 - [ ] No text is clipped (check every block's edges)
 - [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
 - [ ] **Readability floor**: body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12% (table in `references/composition-grammar.md` §2); at 375px wide the body text is still ≥ 11px; hierarchy ≤ 3 levels; body text is never light gray
@@ -48,7 +53,7 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 
 - Checks: card content overflow, boxes narrower/shorter than their content, text outside the card, font below the 2.6% note floor, outer margin > 5% of width, largest empty band > 8% of card area, cards with no text
 - A card that deliberately uses hero-field whitespace declares `data-whitespace="hero-field"` on its `.card` element (exempts the empty-band warning only)
-- The script measures geometry only — contrast, style signatures, composition and hierarchy still need the screenshot pass below
+- The script checks geometry, font floor, contrast, text overlap, generic font fallback, duplicate source labels, banned copy, unlabeled repeated block grids, and trailing full stops; style signatures, composition, encoding validity and hierarchy still need the screenshot/designer pass below
 
 ## Screenshot discipline
 

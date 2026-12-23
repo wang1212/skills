@@ -1,0 +1,56 @@
+/* Motion style packs: CSS variables for the 6 packs in references/styles/.
+   Use on [data-video][data-style="<pack>"] and reference var(--*) in the page CSS. */
+[data-style="tech-launch"] {
+  --bg: #070B14; --panel: #121B2E; --ink: #F8FAFC; --muted: #CBD5E1;
+  --accent: #1677FF; --accent-2: #C6FF4A; --border: rgba(125,180,255,0.22);
+  --radius: 22px; --shadow: 0 24px 70px rgba(0,0,0,0.38);
+  --font-display: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-body: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: Menlo, Consolas, monospace;
+  --grain: 0.14; --grid: rgba(125,180,255,0.08); --accent-text: #FFFFFF;
+}
+[data-style="editorial-data"] {
+  --bg: #F5F3EC; --panel: #FFFFFF; --ink: #101828; --muted: #475467;
+  --accent: #B23A1E; --accent-2: #0B4FBF; --border: rgba(16,24,40,0.16);
+  --radius: 4px; --shadow: 0 14px 36px rgba(16,24,40,0.08);
+  --font-display: Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-body: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: Menlo, Consolas, monospace;
+  --grain: 0.18; --grid: rgba(16,24,40,0.06); --accent-text: #FFFFFF;
+}
+[data-style="swiss-grid"] {
+  --bg: #F4F1EA; --panel: #FFFFFF; --ink: #111111; --muted: #555555;
+  --accent: #E03131; --accent-2: #111111; --border: #111111;
+  --radius: 0px; --shadow: none;
+  --font-display: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-body: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: Menlo, Consolas, monospace;
+  --grain: 0.05; --grid: rgba(17,17,17,0.08); --accent-text: #FFFFFF;
+}
+[data-style="neo-brutalist"] {
+  --bg: #FFF8E7; --panel: #FDC800; --ink: #111111; --muted: #333333;
+  --accent: #FF5C39; --accent-2: #432DD7; --border: #111111;
+  --radius: 6px; --shadow: 10px 10px 0 #111111;
+  --font-display: "Arial Black", "Archivo Black", "Noto Sans SC", sans-serif;
+  --font-body: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: Menlo, Consolas, monospace;
+  --grain: 0.08; --grid: rgba(17,17,17,0.06); --accent-text: #FFFFFF;
+}
+[data-style="soft-product"] {
+  --bg: #F7F4EF; --panel: #FFFFFF; --ink: #1F2937; --muted: #64748B;
+  --accent: #7DB4FF; --accent-2: #FFB38A; --border: rgba(31,41,55,0.08);
+  --radius: 32px; --shadow: 0 24px 60px rgba(31,41,55,0.12);
+  --font-display: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-body: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: Menlo, Consolas, monospace;
+  --grain: 0.10; --grid: rgba(31,41,55,0.05); --accent-text: #FFFFFF;
+}
+[data-style="cinematic-doc"] {
+  --bg: #0E1B14; --panel: #141210; --ink: #F4F1E8; --muted: #C9D3C4;
+  --accent: #E0A458; --accent-2: #B85C38; --border: rgba(244,241,232,0.18);
+  --radius: 2px; --shadow: 0 20px 60px rgba(0,0,0,0.45);
+  --font-display: Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-body: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: Menlo, Consolas, monospace;
+  --grain: 0.22; --grid: rgba(244,241,232,0.05); --accent-text: #101828;
+}

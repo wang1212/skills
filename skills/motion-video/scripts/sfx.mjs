@@ -350,7 +350,7 @@ let peak = 0;
 for (let i = 0; i < total; i++) {
   peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
 }
-const master = peak > 0.95 ? 0.95 / peak : 1;
+const master = peak > 0.78 ? 0.78 / peak : 1;
 const fade = Math.max(1, Math.round(0.008 * sr));
 for (let i = 0; i < total; i++) {
   const edge = i < fade ? i / fade : i >= total - fade ? (total - 1 - i) / fade : 1;

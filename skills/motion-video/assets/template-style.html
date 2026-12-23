@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>motion-video · template · style pack</title>
+<!--
+  Style-pack starter (9:16, 1080x1920, 8s).
+  Loads style-packs.css and motion-kit.js; change data-style to one of:
+  tech-launch | editorial-data | swiss-grid | neo-brutalist | soft-product | cinematic-doc.
+  Render: node scripts/render.mjs template-style.html -o style.mp4
+-->
+<link rel="stylesheet" href="style-packs.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070C; }
+  [data-video] {
+    position: relative; overflow: hidden;
+    width: 1080px; height: 1920px;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-body);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 84px 84px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 44%, #000 22%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 50% 44%, #000 22%, transparent 78%);
+  }
+  .glow {
+    position: absolute; right: -160px; top: 120px; width: 760px; height: 760px; border-radius: 50%;
+    background: var(--accent); opacity: 0.18; filter: blur(110px);
+  }
+  .inner {
+    position: absolute; left: 96px; right: 96px; top: 192px; bottom: 346px;
+    display: flex; flex-direction: column; justify-content: center; gap: 36px;
+  }
+  .title {
+    margin: 0; font-family: var(--font-display); font-size: 104px; font-weight: 900;
+    line-height: 1.06; letter-spacing: -0.04em;
+  }
+  .title em { font-style: normal; color: var(--accent); }
+  .desc { margin: 0; font-size: 42px; line-height: 1.42; color: var(--muted); }
+  .panel {
+    padding: 42px 44px; border-radius: var(--radius); background: var(--panel);
+    border: 2px solid var(--border); box-shadow: var(--shadow);
+    display: grid; gap: 26px;
+  }
+  .num { font-family: var(--font-display); font-size: 230px; font-weight: 900; line-height: 0.9; letter-spacing: -0.06em; color: var(--accent); }
+  .num span { font-size: 96px; }
+  .cap { font-family: var(--font-mono); font-size: 34px; letter-spacing: 0.08em; color: var(--muted); }
+  .bar { height: 44px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+  .row b { font-family: var(--font-mono); font-size: 34px; color: var(--muted); }
+  .fx-grain { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; mix-blend-mode: overlay; }
+  .hud {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    color: #E5E7EB; font: 13px Menlo, Consolas, monospace;
+  }
+  .hud button { font: inherit; color: #FFFFFF; background: #1677FF; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .hud input[type="range"] { flex: 1; accent-color: #1677FF; }
+</style>
+</head>
+<body>
+<div data-video data-style="tech-launch" data-width="1080" data-height="1920" data-fps="30" data-duration="8">
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="inner">
+    <h1 class="title" id="title">把复杂流程<br><em>收进一个按钮</em></h1>
+    <p class="desc" id="desc">三步完成配置，平均耗时从 8 分钟降到 90 秒</p>
+    <div class="panel" id="panel">
+      <div class="row"><span class="cap">完成率</span><b>本周 1,240 次</b></div>
+      <div class="num"><span id="num">0</span><span>%</span></div>
+      <div class="bar"><i id="fill"></i></div>
+    </div>
+  </div>
+  <canvas class="fx-grain" id="grain" width="1080" height="1920"></canvas>
+</div>
+
+<div class="hud" data-render-hide>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="8" step="0.01" value="0" />
+  <span id="clock">0.00s</span>
+</div>
+
+<script src="motion-kit.js"></script>
+<script>
+  var DURATION = 8;
+  var MK = window.MotionKit;
+  var title = document.getElementById('title'), desc = document.getElementById('desc'), panel = document.getElementById('panel');
+  var numEl = document.getElementById('num'), fillEl = document.getElementById('fill'), grain = document.getElementById('grain');
+
+  function seek(t) {
+    var s = Math.max(0, Math.min(DURATION - 0.001, t));
+    var titleIn = MK.springAt(s, 0, 1.3, { stiffness: 130, damping: 15 });
+    title.style.transform = 'translateY(' + ((1 - titleIn) * 20).toFixed(2) + 'px)';
+    var descIn = MK.springAt(s, 0.18, 1.1, { stiffness: 140, damping: 16 });
+    desc.style.opacity = '1';
+    desc.style.transform = 'translateY(' + ((1 - descIn) * 14).toFixed(2) + 'px)';
+    var panelIn = MK.springAt(s, 0.4, 1.0, { stiffness: 150, damping: 13 });
+    panel.style.transform = 'translateY(' + ((1 - panelIn) * 36).toFixed(2) + 'px) scale(' + (0.96 + 0.04 * panelIn).toFixed(4) + ')';
+    var p = MK.easeOutExpo(MK.ramp(s, 0.9, 1.6));
+    numEl.textContent = String(Math.round(90 * p));
+    fillEl.style.width = (90 * p).toFixed(2) + '%';
+    MK.paintGrain(grain, s, { seed: 19, alpha: 0.14, blend: 'overlay', opacity: 0.6 });
+  }
+  window.seek = seek;
+  seek(0);
+
+  var root = document.querySelector('[data-video]');
+  function fitPreview() {
+    if (window.__MOTION_RENDER__) return;
+    var sc = Math.min(1, window.innerWidth / 1080, window.innerHeight / 1920);
+    root.style.transformOrigin = 'top left';
+    root.style.transform = 'scale(' + sc + ')';
+    document.body.style.width = (1080 * sc) + 'px';
+    document.body.style.height = (1920 * sc) + 'px';
+    document.body.style.overflow = 'hidden';
+  }
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+
+  var scrub = document.getElementById('scrub'), clock = document.getElementById('clock'), playBtn = document.getElementById('play');
+  var playing = false, raf = 0, startedAt = 0;
+  function renderPreview(t) { seek(t); scrub.value = String(t); clock.textContent = t.toFixed(2) + 's'; }
+  function tick(now) { if (!playing) return; renderPreview(((now - startedAt) / 1000) % DURATION); raf = requestAnimationFrame(tick); }
+  playBtn.addEventListener('click', function () {
+    playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+    if (playing) { startedAt = performance.now() - Number(scrub.value) * 1000; raf = requestAnimationFrame(tick); }
+    else cancelAnimationFrame(raf);
+  });
+  scrub.addEventListener('input', function () { playing = false; playBtn.textContent = 'Play'; cancelAnimationFrame(raf); renderPreview(Number(scrub.value)); });
+</script>
+</body>
+</html>

@@ -35,6 +35,29 @@
 - 首帧保持完整：标题/关键信息不淡入；弹簧只作用于轻微位移或缩放。
 - 挤压拉伸只给“有重量”的元素（圆点、卡片落地、图表柱），文字不挤压。
 
+### Smear / 速度拉伸
+
+`MotionKit.smear(vx, vy, opts)` 根据归一化速度返回 `{ sx, sy, skewX, skewY, dx, dy }`；`smearCSS(vx, vy, opts)` 直接返回 transform 字符串。适合甩镜、卡片翻转、快速位移的 1-2 帧拉伸/残影；静止元素不要用。
+
+```js
+var v = MK.ramp(t, 1.0, 0.18) * (1 - MK.ramp(t, 1.18, 0.12));
+card.style.transform = MK.smearCSS(v * 0.9, 0, { amount: 0.4 }) + ' translateX(' + (v * 120).toFixed(1) + 'px)';
+```
+
+## 程序化背景
+
+`MotionKit` 提供 Canvas 背景绘制函数，确定性、无外部素材：
+
+- `paintMesh(ctx, w, h, { colors, seed, t, alpha })`：渐变网格/辉光底。
+- `paintParticles(ctx, w, h, t, { count, seed, color, size })`：确定性漂浮粒子。
+- `paintHalftone(ctx, w, h, { spacing, color, cx, cy, radius })`：局部半调网点。
+- `paintLines(ctx, w, h, t, { count, seed, color, width })`：生成式曲线场。
+
+```js
+MK.paintMesh(ctx, 1080, 1920, { colors: ['#0B1222', '#1677FF', '#FF6A00'], seed: 5, t: s });
+MK.paintParticles(ctx, 1080, 1920, s, { count: 60, seed: 17, color: '#7DB4FF' });
+```
+
 ## 后期质感
 
 用 CSS/SVG/Canvas 叠加层实现，渲染时同样是 `t` 的纯函数：
@@ -47,8 +70,19 @@
 - **扫描线**：`repeating-linear-gradient` 1px 线，透明度 ≤ 0.06。
 - **半调网点**：`radial-gradient(circle, color 2px, transparent 2.6px)` + `background-size`，配合 `mask-image` 做局部渐隐。
 - **纸纹 / 噪声**：内联 SVG `feTurbulence` data URI 作为背景层，`mix-blend-mode: overlay/multiply`，透明度 0.2-0.35。
+- **运动模糊**：快速位移/粒子可在编码时加 `--motion-blur 2-4`（帧混合）；文字和静止画面不要开，透明视频不支持。
 
 后期层放在内容之上、HUD 之下；不要盖住文字可读性，暗角中心保持透明。
+
+## 声音设计先于音效
+
+先写声音结构，再写 `cues.json`。`sfx.mjs` 是合成器，不是配乐；`audio-check.mjs` 只验证响度/峰值，不验证好不好听。
+
+- **能量曲线**：按节拍划分 intro / build / peak / resolve；开头建立环境，中段逐步加层，高潮前有 riser，结尾回到稳定并淡出。
+- **和声/音色变化**：ambient 的 notes 按段落变化，或至少让主音/低音随段落移动；不要全片一个静态 pad。
+- **cue 地图**：切镜用 whoosh + hit，元素入场用 pop/click，数据落点用 sparkle；同一时间最多 2-3 个事件，不要每个元素都加音。
+- **留白**：不是每一秒都有音效；让画面停顿处只留环境底，重点句/数字出现时再给强调。
+- **时长匹配**：15s 以下做单点 teaser；30-60s 多段内容要有段落变化，不能把 12s 的 cue 循环三遍。
 
 ## 程序化音效
 
@@ -89,9 +123,22 @@ node scripts/render.mjs video.html -o out.mp4 --audio soundtrack.wav
 - 音效只做强调，不要每个元素都加音；同一时间最多 2-3 个事件叠加。
 - 混音后检查峰值（真峰值 ≤ -1.5 dBTP）与整体响度；`render.mjs --audio` 直接编码 AAC 192k/48kHz 立体声。
 
+## 参考分析与对比
+
+```bash
+node scripts/audio-beats.mjs bgm.mp3 -o beats.json      # BPM / 节拍网格 / onset
+node scripts/video-analyze.mjs ref.mp4 -o ref.json      # 主色 / 明暗 / 运动强度 / 镜头切点
+node scripts/frame-diff.mjs a.mp4 b.mp4 --threshold 0.9 # 版本 SSIM 对比
+```
+
+- `audio-beats.mjs`：把 `beats` / `onsets` 写进页面或 `cues.json`，让切镜、pop、转场落在节拍上。
+- `video-analyze.mjs`：参考视频的 `palette` 可直接作为配色输入；`cuts` 给出镜头切换节奏；`motion` 判断参考片是快剪还是慢推。
+- `frame-diff.mjs`：改版前后逐帧 SSIM，输出均值与最差帧时间点；低于阈值时退出码为 1，可接入 CI。
+
 ## 检查清单
 
 - [ ] 主运动有弹簧/过冲，次级元素有错峰或跟随，没有所有元素同一时间一起动
 - [ ] 首帧完整、尾帧干净；后期层不遮挡关键文字，颗粒/暗角不过重
-- [ ] 音效与画面切点/入场对齐，有环境底噪但不喧宾夺主，结尾音频淡出
+- [ ] 声音有能量曲线/段落变化/留白，不是全程静态 pad 或密集 whoosh；切点与画面动作对齐，结尾淡出
 - [ ] `--check` 通过；文案仍遵守“视频画面不是网页”规则，无页眉页脚和过程说明
+- [ ] `audio-check` 通过只作为技术底线；声音设计按上述结构人工复核

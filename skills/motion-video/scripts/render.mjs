@@ -14,10 +14,10 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name, fallback = null) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
-const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--cover', '--cover-at', '--samples', '--audio', '--voice', '--bgm', '--bgm-volume', '--crf', '--ffmpeg', '--chrome', '--width', '--height', '--at', '--at-dir'].includes(args[i - 1]));
+const targetArg = args.find((a, i) => !a.startsWith('--') && !['-o', '--fps', '--duration', '--poster', '--poster-at', '--cover', '--cover-at', '--samples', '--audio', '--voice', '--bgm', '--bgm-volume', '--crf', '--ffmpeg', '--chrome', '--width', '--height', '--at', '--at-dir', '--format', '--motion-blur'].includes(args[i - 1]));
 
 if (!targetArg || flag('--help') || flag('-h')) {
-  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--poster poster.png] [--poster-at 4] [--cover cover.png] [--cover-at 0] [--samples dir] [--at 2.6,7.5] [--at-dir dir] [--audio track.mp3] [--voice voice.m4a] [--bgm bgm.mp3] [--bgm-volume 0.28] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
+  console.error('Usage: node scripts/render.mjs <video.html> [-o out.mp4] [--fps 30] [--duration 8] [--width 1080] [--height 1920] [--format mp4|webm|gif|apng|mov] [--alpha] [--motion-blur 3] [--poster poster.png] [--poster-at 4] [--cover cover.png] [--cover-at 0] [--samples dir] [--at 2.6,7.5] [--at-dir dir] [--audio track.mp3] [--voice voice.m4a] [--bgm bgm.mp3] [--bgm-volume 0.28] [--crf 18] [--png] [--check] [--ffmpeg path] [--chrome path]');
   process.exit(targetArg ? 0 : 2);
 }
 
@@ -27,7 +27,23 @@ if (!existsSync(target)) {
   process.exit(2);
 }
 
-const outArg = opt('-o', opt('--out', target.replace(/\.html?$/i, '.mp4')));
+const formatArg = String(opt('--format', 'mp4') || 'mp4').toLowerCase();
+const FORMATS = ['mp4', 'webm', 'gif', 'apng', 'mov'];
+if (!FORMATS.includes(formatArg)) {
+  console.error('render: unsupported --format "' + formatArg + '" (use mp4, webm, gif, apng or mov).');
+  process.exit(2);
+}
+const alphaMode = flag('--alpha');
+if (alphaMode && !['webm', 'mov'].includes(formatArg)) {
+  console.error('render: --alpha requires --format webm or --format mov.');
+  process.exit(2);
+}
+const motionBlur = Math.max(0, Math.min(8, parseInt(opt('--motion-blur', '0'), 10) || 0));
+if (alphaMode && motionBlur > 0) {
+  console.error('render: --motion-blur is not supported with --alpha.');
+  process.exit(2);
+}
+const outArg = opt('-o', opt('--out', target.replace(/\.html?$/i, '.' + formatArg)));
 const posterArg = opt('--poster');
 const coverArg = opt('--cover');
 const samplesArg = opt('--samples');
@@ -171,16 +187,34 @@ async function main() {
     console.error('render: use either --audio or --voice/--bgm, not both.');
     process.exit(2);
   }
+  if (formatArg === 'gif' && (audioArg || voiceArg || bgmArg)) {
+    console.error('render: gif has no audio track; drop --audio/--voice/--bgm.');
+    process.exit(2);
+  }
+  if (formatArg === 'apng' && (audioArg || voiceArg || bgmArg)) {
+    console.error('render: apng has no audio track; drop --audio/--voice/--bgm.');
+    process.exit(2);
+  }
+  if (alphaMode && (voiceArg || bgmArg)) {
+    console.error('render: --alpha supports --audio only, not --voice/--bgm.');
+    process.exit(2);
+  }
 
   const { proc, profile, port } = await launch(chromePath);
   try {
     const targets = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
-    const page = targets.find((t) => t.type === 'page');
+    let page = targets.find((t) => t.type === 'page');
+    if (!page) {
+      page = await (await fetch('http://127.0.0.1:' + port + '/json/new?about:blank', { method: 'PUT' })).json();
+    }
     if (!page) throw new Error('no page target');
     const cdp = await connect(page.webSocketDebuggerUrl);
 
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
+    if (alphaMode) {
+      await cdp.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
+    }
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
       source: 'window.__MOTION_RENDER__ = true;',
     });
@@ -312,8 +346,7 @@ async function main() {
       const shot = await cdp.send('Page.captureScreenshot', {
         format,
         ...(format === 'jpeg' ? { quality: 92 } : {}),
-        captureBeyondViewport: true,
-        clip,
+        ...(alphaMode ? {} : { captureBeyondViewport: true, clip }),
       });
       return Buffer.from(shot.data, 'base64');
     }
@@ -367,6 +400,21 @@ async function main() {
       mkdirSync(dirname(resolve(posterArg)), { recursive: true });
       writeFileSync(resolve(posterArg), buf);
       console.log('render: poster written to ' + resolve(posterArg));
+      const capRes = await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const el = document.querySelector('.cue, [data-caption], .caption-wrap');
+          if (!el) return '';
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) return '';
+          return (el.textContent || '').trim();
+        })()`,
+        returnByValue: true,
+      });
+      const capText = capRes && capRes.result && capRes.result.value;
+      if (capText) {
+        console.error('  WARN  poster frame shows caption "' + capText.slice(0, 24) + '" — design a standalone cover page and export with --cover');
+      }
+      console.log('render: note: --poster is a video-frame still for platform thumbnails; covers use --cover on a standalone cover page (references/cover.md)');
     }
 
     if (atArg) {
@@ -462,6 +510,9 @@ async function main() {
                 if (typeof n.className === 'string' && CHROME_CLASS.test(n.className)) { chromeClass = true; break; }
               }
               textRects.push({ el: el, r: r, snippet: snippet, tag: tag });
+              if (/。$/.test(text.replace(/\s+$/, ''))) {
+                found.push({ type: 'punct', detail: tag + ' "' + snippet + '" ends with a full stop — omit trailing 。 on captions and on-screen copy' });
+              }
               texts.push({
                 text: text.replace(/\\s+/g, ' '),
                 snippet: snippet,
@@ -472,8 +523,10 @@ async function main() {
                 chrome: chromeClass && !el.closest('[data-allow-chrome]')
               });
               if (overlapOnly) continue;
-              if (r.top < minY) minY = r.top;
-              if (r.bottom > maxY) maxY = r.bottom;
+              if (!el.closest('.caption-wrap, .cue, [data-caption]')) {
+                if (r.top < minY) minY = r.top;
+                if (r.bottom > maxY) maxY = r.bottom;
+              }
               const clipped = ['hidden', 'clip', 'auto', 'scroll'];
               if (clipped.includes(cs.overflow) || clipped.includes(cs.overflowX) || clipped.includes(cs.overflowY)) {
                 if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) {
@@ -506,11 +559,17 @@ async function main() {
                 }
               }
             }
-            if (!overlapOnly && maxY > minY && rootRect.height > rootRect.width) {
-              const bottomGap = (rootRect.bottom - maxY) / rootRect.height;
+            if (!overlapOnly && maxY > minY) {
+              const capEl = root.querySelector('.caption-wrap, .cue, [data-caption]');
+              let availBottom = rootRect.bottom;
+              if (capEl) {
+                const capRect = capEl.getBoundingClientRect();
+                if (capRect.height > 0 && capRect.top > rootRect.top + rootRect.height * 0.75) availBottom = capRect.top;
+              }
+              const bottomGap = (availBottom - maxY) / rootRect.height;
               const center = ((minY + maxY) / 2 - rootRect.top) / rootRect.height;
               if (bottomGap > 0.21) {
-                found.push({ type: 'balance', detail: 'portrait composition sits high: bottom text gap ' + Math.round(bottomGap * 100) + '% (content center at ' + Math.round(center * 100) + '% height)' });
+                found.push({ type: 'balance', detail: 'composition sits high: bottom content gap ' + Math.round(bottomGap * 100) + '% (content center at ' + Math.round(center * 100) + '% height)' });
               }
             }
             return { found: found, texts: texts };
@@ -601,41 +660,72 @@ async function main() {
     mkdirSync(dirname(out), { recursive: true });
     const hasVoice = !!voiceArg;
     const hasBgm = !!bgmArg;
+    const hasAudio = !!(audioArg || hasVoice || hasBgm);
     const durSec = totalFrames / fps;
     const fadeStart = Math.max(0, durSec - 1.2).toFixed(2);
+    const frameFormat = pngMode || alphaMode || formatArg === 'apng' ? 'png' : 'jpeg';
+    const mbFilter = motionBlur > 0 ? ',tmix=frames=' + motionBlur : '';
     const ffArgs = [
       '-y', '-hide_banner', '-loglevel', 'error',
-      '-f', 'image2pipe', '-vcodec', pngMode ? 'png' : 'mjpeg', '-framerate', String(fps), '-i', '-',
+      '-f', 'image2pipe', '-vcodec', frameFormat === 'png' ? 'png' : 'mjpeg', '-framerate', String(fps), '-i', '-',
     ];
-    if (audioArg) ffArgs.push('-i', resolve(audioArg));
-    else if (hasVoice) ffArgs.push('-i', resolve(voiceArg));
-    else if (hasBgm) ffArgs.push('-stream_loop', '-1', '-i', resolve(bgmArg));
-    if (hasVoice && hasBgm) ffArgs.push('-stream_loop', '-1', '-i', resolve(bgmArg));
+    if (formatArg !== 'gif' && formatArg !== 'apng') {
+      if (audioArg) ffArgs.push('-i', resolve(audioArg));
+      else if (hasVoice) ffArgs.push('-i', resolve(voiceArg));
+      else if (hasBgm) ffArgs.push('-stream_loop', '-1', '-i', resolve(bgmArg));
+      if (hasVoice && hasBgm) ffArgs.push('-stream_loop', '-1', '-i', resolve(bgmArg));
+    }
 
-    if (hasVoice && hasBgm) {
+    if (formatArg === 'gif') {
+      const gifFps = Math.min(fps, 20);
+      const fc = `[0:v]fps=${gifFps},split[s0][s1];[s0]palettegen=max_colors=256:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3`;
+      ffArgs.push('-filter_complex', fc, '-loop', '0');
+    } else if (formatArg === 'apng') {
+      ffArgs.push('-vf', 'scale=in_range=full:out_range=full,format=rgba');
+    } else if (alphaMode) {
+      const pix = formatArg === 'mov' ? 'yuva444p10le' : 'yuva420p';
+      ffArgs.push('-vf', `scale=in_range=full:out_range=full,format=${pix}`);
+    } else if (hasVoice && hasBgm) {
       const fc = [
-        '[0:v]scale=in_range=full:out_range=tv,format=yuv420p[vout]',
+        `[0:v]scale=in_range=full:out_range=tv${mbFilter},format=yuv420p[vout]`,
         '[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[v][sc]',
         `[2:a]atrim=0:${durSec},asetpts=PTS-STARTPTS,volume=${bgmVolume},afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeStart}:d=1.2[bg]`,
         '[bg][sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[duck]',
-        '[v][duck]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
+        '[v][duck]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.70:attack=5:release=80:level=disabled,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.80:attack=5:release=50:level=disabled[a]',
       ].join(';');
       ffArgs.push('-filter_complex', fc, '-map', '[vout]', '-map', '[a]');
     } else {
-      ffArgs.push('-vf', 'scale=in_range=full:out_range=tv,format=yuv420p');
+      ffArgs.push('-vf', `scale=in_range=full:out_range=tv${mbFilter},format=yuv420p`);
     }
-    ffArgs.push(
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', String(crf),
-      '-movflags', '+faststart'
-    );
-    if (hasVoice && hasBgm) {
-      ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
-    } else if (hasVoice) {
-      ffArgs.push('-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
-    } else if (hasBgm) {
-      ffArgs.push('-af', `afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeStart}:d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
-    } else if (audioArg) {
-      ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest');
+
+    if (formatArg === 'mp4') {
+      ffArgs.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', String(crf), '-movflags', '+faststart');
+    } else if (formatArg === 'webm') {
+      ffArgs.push('-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', String(crf), '-row-mt', '1');
+      if (alphaMode) ffArgs.push('-pix_fmt', 'yuva420p', '-auto-alt-ref', '0');
+      else ffArgs.push('-pix_fmt', 'yuv420p');
+    } else if (formatArg === 'mov') {
+      ffArgs.push('-c:v', 'prores_ks', '-vendor', 'apl0');
+      if (alphaMode) ffArgs.push('-profile:v', '4444', '-pix_fmt', 'yuva444p10le');
+      else ffArgs.push('-profile:v', '3', '-pix_fmt', 'yuv422p10le');
+    } else if (formatArg === 'gif') {
+      ffArgs.push('-an');
+    } else if (formatArg === 'apng') {
+      ffArgs.push('-c:v', 'apng', '-plays', '0', '-pix_fmt', 'rgba');
+    }
+
+    if (hasAudio && formatArg !== 'gif' && formatArg !== 'apng') {
+      if (hasVoice && hasBgm) {
+        // loudnorm is already in the filter_complex; only codec args remain
+      } else if (hasVoice) {
+        ffArgs.push('-af', 'loudnorm=I=-16:TP=-1.5:LRA=11');
+      } else if (hasBgm) {
+        ffArgs.push('-af', `afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeStart}:d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11`);
+      }
+      if (formatArg === 'webm') ffArgs.push('-c:a', 'libopus', '-b:a', '128k', '-ar', '48000', '-ac', '2');
+      else if (formatArg === 'mov') ffArgs.push('-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2');
+      else ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2');
+      ffArgs.push('-shortest');
     }
     ffArgs.push(out);
 
@@ -648,7 +738,7 @@ async function main() {
     const started = Date.now();
     for (let i = 0; i < totalFrames; i++) {
       const t = i / fps;
-      const buf = await captureAt(t, pngMode ? 'png' : 'jpeg');
+      const buf = await captureAt(t, frameFormat);
       if (!ff.stdin.write(buf)) await once(ff.stdin, 'drain');
       if (i % Math.max(1, Math.round(fps * 2)) === 0 || i === totalFrames - 1) {
         process.stdout.write('\rrender: frame ' + (i + 1) + '/' + totalFrames + ' (' + t.toFixed(1) + 's)');
@@ -658,7 +748,7 @@ async function main() {
     await ffExit;
     process.stdout.write('\n');
     const secs = ((Date.now() - started) / 1000).toFixed(1);
-    console.log('render: ' + out + '  ' + width + 'x' + height + ' @ ' + fps + 'fps, ' + duration + 's (' + totalFrames + ' frames, ' + secs + 's)');
+    console.log('render: ' + out + '  ' + width + 'x' + height + ' @ ' + fps + 'fps, ' + duration + 's (' + totalFrames + ' frames, ' + secs + 's' + (formatArg !== 'mp4' ? ', ' + formatArg + (alphaMode ? '/alpha' : '') : '') + (motionBlur ? ', blur=' + motionBlur : '') + ')');
     cdp.close();
   } finally {
     proc.kill();

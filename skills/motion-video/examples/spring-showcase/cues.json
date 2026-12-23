@@ -3,7 +3,7 @@
   "sampleRate": 48000,
   "seed": 7,
   "ambient": {
-    "gain": 0.14,
+    "gain": 0.18,
     "notes": [
       110,
       164.81,
@@ -25,7 +25,7 @@
       3
     ],
     "hat": "8n",
-    "gain": 0.28
+    "gain": 0.34
   },
   "events": [
     {

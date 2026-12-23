@@ -158,6 +158,11 @@ function writeOutputs(duration, cues, meta) {
   writeFileSync(join(outDir, 'cues.srt'), srt);
 }
 
+function captionText(line) {
+  // TTS 需要标点控制停顿，字幕与画面文案按中文视频惯例省略句末句号（保留问号/感叹号）
+  return line.replace(/[。]+$/, '');
+}
+
 function buildCuesFromWords(lines, text, words, duration) {
   const ranges = [];
   let pos = 0;
@@ -166,7 +171,7 @@ function buildCuesFromWords(lines, text, words, duration) {
     for (let i = 0; i < ranges.length; i++) if (idx >= ranges[i][0] && idx < ranges[i][1]) return i;
     return lines.length - 1;
   };
-  const cues = lines.map((line) => ({ text: line, start: null, end: null, words: [], tokens: [] }));
+  const cues = lines.map((line) => ({ text: captionText(line), start: null, end: null, words: [], tokens: [] }));
   let cursor = 0;
   for (const w of words) {
     let idx = text.indexOf(w.text, cursor);
@@ -188,12 +193,12 @@ function buildCuesFromWords(lines, text, words, duration) {
   for (let i = 0; i < cues.length; i++) {
     const c = cues[i];
     c.display_end = i + 1 < cues.length ? cues[i + 1].start : duration;
-    const line = lines[i];
+    const line = captionText(lines[i]);
     const [a, b] = ranges[i];
     const toks = [];
     let p = 0;
     for (const w of [...c.words].sort((x, y) => x.start - y.start)) {
-      const idx = text.indexOf(w.text, a);
+      const idx = text.indexOf(w.text, a + p);
       if (idx < 0 || idx >= b) { toks.push(w); continue; }
       const cs = idx - a;
       const ce = cs + w.text.length;
@@ -263,7 +268,7 @@ function synthPerLine(lines) {
     const end = start + dur;
     cues.push({
       id: i + 1, start: Number(start.toFixed(3)), end: Number(end.toFixed(3)),
-      text, words: [], tokens: [{ text, start: null, end: null }],
+      text: captionText(text), words: [], tokens: [{ text: captionText(text), start: null, end: null }],
       file: `segments/seg-${idx}.wav`,
     });
     chunks.push(readWavPcm(norm));

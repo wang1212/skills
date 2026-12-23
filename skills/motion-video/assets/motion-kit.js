@@ -143,6 +143,120 @@
     ctx.restore();
   }
 
+  function smear(vx, vy, opts) {
+    opts = opts || {};
+    const amount = opts.amount === undefined ? 0.35 : opts.amount;
+    const ax = clamp01(Math.abs(vx * amount)) * (vx < 0 ? -1 : 1);
+    const ay = clamp01(Math.abs(vy * amount)) * (vy < 0 ? -1 : 1);
+    return {
+      sx: 1 + Math.abs(ax),
+      sy: 1 + Math.abs(ay),
+      skewX: -ay * 0.6,
+      skewY: ax * 0.6,
+      dx: -ax * 18,
+      dy: -ay * 18
+    };
+  }
+  function smearCSS(vx, vy, opts) {
+    const s = smear(vx, vy, opts);
+    return 'translate(' + s.dx.toFixed(2) + 'px,' + s.dy.toFixed(2) + 'px) scale(' +
+      s.sx.toFixed(4) + ',' + s.sy.toFixed(4) + ') skew(' +
+      s.skewX.toFixed(2) + 'deg,' + s.skewY.toFixed(2) + 'deg)';
+  }
+
+  function paintMesh(ctx, w, h, opts) {
+    opts = opts || {};
+    const colors = opts.colors || ['#0B1222', '#1677FF', '#FF6A00'];
+    const seed = opts.seed === undefined ? 5 : opts.seed;
+    const rng = mulberry32(seed);
+    const t = opts.t || 0;
+    ctx.save();
+    ctx.fillStyle = colors[0];
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 1; i < colors.length; i++) {
+      const cx = (0.12 + rng() * 0.76) * w + Math.sin(t * 0.25 + i) * w * 0.02;
+      const cy = (0.12 + rng() * 0.76) * h + Math.cos(t * 0.2 + i) * h * 0.02;
+      const r = (0.35 + rng() * 0.35) * Math.max(w, h);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, colors[i]);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = opts.alpha === undefined ? 0.55 : opts.alpha;
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.restore();
+  }
+
+  function paintParticles(ctx, w, h, t, opts) {
+    opts = opts || {};
+    const count = opts.count === undefined ? 70 : opts.count;
+    const seed = opts.seed === undefined ? 17 : opts.seed;
+    const color = opts.color || '#7DB4FF';
+    const size = opts.size === undefined ? 3 : opts.size;
+    const rng = mulberry32(seed);
+    ctx.save();
+    ctx.fillStyle = color;
+    for (let i = 0; i < count; i++) {
+      const bx = rng() * w, by = rng() * h;
+      const phase = rng() * Math.PI * 2, speed = 0.3 + rng() * 0.9;
+      const amp = 10 + rng() * 36;
+      const x = bx + Math.sin(t * speed + phase) * amp;
+      const y = by + Math.cos(t * speed * 0.8 + phase) * amp * 0.6;
+      const a = 0.18 + 0.5 * (0.5 + 0.5 * Math.sin(t * speed + phase * 2));
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.arc(x, y, size * (0.6 + 0.6 * rng()), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function paintHalftone(ctx, w, h, opts) {
+    opts = opts || {};
+    const spacing = opts.spacing || 18;
+    const color = opts.color || 'rgba(198,255,74,0.55)';
+    const cx = opts.cx === undefined ? w * 0.5 : opts.cx;
+    const cy = opts.cy === undefined ? h * 0.5 : opts.cy;
+    const radius = opts.radius === undefined ? Math.max(w, h) * 0.6 : opts.radius;
+    ctx.save();
+    ctx.fillStyle = color;
+    for (let y = 0; y <= h + spacing; y += spacing) {
+      for (let x = 0; x <= w + spacing; x += spacing) {
+        const d = Math.hypot(x - cx, y - cy) / radius;
+        if (d >= 1) continue;
+        const r = (1 - d) * spacing * 0.34;
+        if (r < 0.5) continue;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function paintLines(ctx, w, h, t, opts) {
+    opts = opts || {};
+    const count = opts.count === undefined ? 12 : opts.count;
+    const seed = opts.seed === undefined ? 31 : opts.seed;
+    const color = opts.color || 'rgba(125,180,255,0.28)';
+    const rng = mulberry32(seed);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = opts.width || 2;
+    for (let i = 0; i < count; i++) {
+      const y = (0.12 + (i / count) * 0.76) * h;
+      const amp = (0.04 + rng() * 0.12) * h;
+      const phase = rng() * Math.PI * 2 + t * (0.3 + rng() * 0.4);
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += Math.max(8, w / 80)) {
+        const yy = y + Math.sin((x / w) * Math.PI * 2 + phase) * amp;
+        if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   global.MotionKit = {
     clamp01: clamp01,
     lerp: lerp,
@@ -159,8 +273,14 @@
     squash: squash,
     stagger: stagger,
     pulse: pulse,
+    smear: smear,
+    smearCSS: smearCSS,
     mulberry32: mulberry32,
     paintGrain: paintGrain,
-    paintVignette: paintVignette
+    paintVignette: paintVignette,
+    paintMesh: paintMesh,
+    paintParticles: paintParticles,
+    paintHalftone: paintHalftone,
+    paintLines: paintLines
   };
 })(window);

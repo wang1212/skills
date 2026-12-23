@@ -20,7 +20,7 @@ metadata:
 
 把一段动效写成 HTML，逐帧渲染成 MP4——短片 5-15 秒，多节拍长视频 15-60 秒（横版可到 90 秒）。核心不是录屏，而是**确定性逐帧渲染**：画面是时间 `t` 的纯函数，同一份 HTML 每次渲染结果完全一致。
 
-交付规格见 [references/delivery-specs.md](references/delivery-specs.md)，分镜与叙事见 [references/storyboard.md](references/storyboard.md)，动效参数与时间函数见 [references/motion-design.md](references/motion-design.md)，镜头语言见 [references/cinematography.md](references/cinematography.md)，转场特效见 [references/transitions.md](references/transitions.md)，图形动效见 [references/motion-graphics.md](references/motion-graphics.md)，数据可视化见 [references/data-visualization.md](references/data-visualization.md)，标题与字幕见 [references/titles-and-captions.md](references/titles-and-captions.md)，内容形态见 [references/content-patterns.md](references/content-patterns.md)，封面设计见 [references/cover.md](references/cover.md)，自动配音与口播见 [references/voiceover.md](references/voiceover.md)。
+交付规格见 [references/delivery-specs.md](references/delivery-specs.md)，分镜与叙事见 [references/storyboard.md](references/storyboard.md)，动效参数与时间函数见 [references/motion-design.md](references/motion-design.md)，镜头语言见 [references/cinematography.md](references/cinematography.md)，转场特效见 [references/transitions.md](references/transitions.md)，图形动效见 [references/motion-graphics.md](references/motion-graphics.md)，数据可视化见 [references/data-visualization.md](references/data-visualization.md)，标题与字幕见 [references/titles-and-captions.md](references/titles-and-captions.md)，内容形态见 [references/content-patterns.md](references/content-patterns.md)，封面设计见 [references/cover.md](references/cover.md)，自动配音与口播见 [references/voiceover.md](references/voiceover.md)，动效质感与程序化音效见 [references/motion-polish.md](references/motion-polish.md)。
 
 ## 环境要求
 
@@ -34,9 +34,9 @@ metadata:
 
 1. **确认输入与交付规格**：内容来源、目标平台/画幅（9:16、1:1、16:9）、时长、是否静音；按 [references/delivery-specs.md](references/delivery-specs.md) 定像素尺寸和安全区。
 2. **定内容形态、视觉主体与分镜**：先按 [references/content-patterns.md](references/content-patterns.md) 选每屏主形态（UI 操作演示、图片/视频素材、数据可视化、标题与字幕、音频驱动、3D/风格化）；再按节拍确定每屏的主角——排版（文字 / 数据 / 图表）、图形（形状 / 粒子 / 物理模拟）或混合（DOM 文案 + Canvas 图形，产品介绍与流程讲解默认用这种，见 [references/motion-graphics.md](references/motion-graphics.md)）；写 3-5 个节拍（时间、焦点、文案），每个节拍只讲一件事，见 [references/storyboard.md](references/storyboard.md)；再按 [references/cinematography.md](references/cinematography.md) 与 [references/transitions.md](references/transitions.md) 为节拍选择匹配的镜头运动和转场（推近、视差、3D 翻页、穿越放大、甩镜、分屏、翻牌、色块擦除等），相邻节拍不重复同一种；先把分镜和时长给用户确认，用户已指定或要求直接生成时继续。
-3. **写 HTML**：单节拍卡片从 [assets/template-video.html](assets/template-video.html) 起手，多节拍长视频从 [assets/template-scenes.html](assets/template-scenes.html) 起手（DOM 文案 + Canvas 图形 + `data-delay` + 首尾帧规则），按下方契约实现 `window.seek(t)`；口播视频从 [assets/template-voiceover.html](assets/template-voiceover.html) 起手（加载 `cues.js`，字幕逐词高亮）；封面单独从 [assets/template-cover.html](assets/template-cover.html) 起手，不直接用视频帧；示例见 `examples/openrouter/openrouter.html`（9:16 数据卡）、`examples/terminal/terminal.html`（16:9 终端演示）和 `examples/shapes/shapes.html`（16:9 Canvas 形状变形 + 物理模拟）。
+3. **写 HTML**：单节拍卡片从 [assets/template-video.html](assets/template-video.html) 起手，多节拍长视频从 [assets/template-scenes.html](assets/template-scenes.html) 起手（DOM 文案 + Canvas 图形 + `data-delay` + 首尾帧规则），按下方契约实现 `window.seek(t)`；需要弹簧、过冲、挤压拉伸、颗粒/暗角等质感时加载 [assets/motion-kit.js](assets/motion-kit.js)（见 [references/motion-polish.md](references/motion-polish.md)）；口播视频从 [assets/template-voiceover.html](assets/template-voiceover.html) 起手（加载 `cues.js`，字幕逐词高亮）；封面单独从 [assets/template-cover.html](assets/template-cover.html) 起手，不直接用视频帧；示例见 `examples/openrouter/openrouter.html`（9:16 数据卡）、`examples/terminal/terminal.html`（16:9 终端演示）和 `examples/shapes/shapes.html`（16:9 Canvas 形状变形 + 物理模拟）。
 4. **自查与预览**：浏览器打开 HTML 预览；跑 `node scripts/render.mjs <file> --check`（校验契约、扫描整条时间轴的 seek 异常、抽 5 帧检测空白/静态，并审计首尾帧文字溢出、越界与低对比度）；用 `--check --at 2.6,7.5,12.6 --at-dir .tmp/<slug>-frames` 按节拍时间点导出 PNG，检查文字、安全区、首尾帧与动效节奏；确认模板/示例中的占位符与过程标签已替换或删除。
-5. **渲染与声音**：`node scripts/render.mjs <file> -o output/<slug>/<slug>.mp4`；纯音乐加 `--bgm track.mp3`；口播先跑 `node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice --voice xiaoxiao` 生成配音与 `cues.js`，再 `--voice voice/voice.m4a --bgm track.mp3`（自动 ducking 与响度标准化）。封面用独立封面页导出：`node scripts/render.mjs <slug>-cover.html --cover output/<slug>/<slug>-cover.png`，规则见 [references/cover.md](references/cover.md)。
+5. **渲染与声音**：`node scripts/render.mjs <file> -o output/<slug>/<slug>.mp4`；纯音乐加 `--bgm track.mp3`；需要程序化音效/卡点时写 `cues.json`，跑 `node scripts/sfx.mjs cues.json -o output/<slug>/soundtrack.wav` 再 `--audio soundtrack.wav`（见 [references/motion-polish.md](references/motion-polish.md)）；口播先跑 `node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice --voice xiaoxiao` 生成配音与 `cues.js`，再 `--voice voice/voice.m4a --bgm track.mp3`（自动 ducking 与响度标准化）。封面用独立封面页导出：`node scripts/render.mjs <slug>-cover.html --cover output/<slug>/<slug>-cover.png`，规则见 [references/cover.md](references/cover.md)。
 6. **交付**：输出目录含 HTML 源码、MP4 成片、封面 PNG；口播视频附 `voice/cues.srt`；附 [references/delivery-specs.md](references/delivery-specs.md) 的渲染前检查清单。
 
 ## HTML 契约（硬性）
@@ -68,6 +68,7 @@ metadata:
 | `scripts/render.mjs <cover.html> --cover out.png` | 封面页只导出一张 PNG（默认 t=0，`--cover-at <s>` 可选帧），不需要 ffmpeg；用于独立设计的封面页 |
 | `scripts/voiceover.mjs <script.txt> --out-dir <dir>` | 自动配音：默认用 `edge-tts` 整段合成 + 词级时间戳；支持 `--voice xiaoxiao\|xiaoyi\|yunyang\|yunxi\|cute`、`--rate`、`--pitch`、`--volume`、`--tts` 自定义命令、`--rewrite`、`--list-voices`；输出 `voice.m4a`、`cues.json`、`cues.js`、`cues.srt` |
 | `scripts/edge_tts_words.py` | `voiceover.mjs` 调用的 edge-tts 辅助脚本：整段合成并输出 `WordBoundary` 词级时间戳（需要 `pip install edge-tts`） |
+| `scripts/sfx.mjs <cues.json> -o soundtrack.wav` | 程序化音效合成：whoosh、riser、hit、impact、click、pop、sparkle、kick/snare/hat、环境 pad，支持 BPM 节拍网格与声道定位；零依赖、确定性 WAV；与 `render.mjs --audio` 配合做卡点音轨 |
 | `scripts/render.mjs <video.html> --check` | 校验页面契约 + 按 0.25s 扫描整条时间轴（报异常秒数与错误）+ 抽 5 帧检测空白帧、静态视频 + 首尾帧文字溢出/越界/低对比度审计 + 0.5s 采样检测文字与 `[data-avoid]` 视觉块重叠 + 文案审计（常驻顶栏/页脚、制作过程说明、模板占位与节拍进度）；可配合 `--at`/`--at-dir` 只导出指定帧，不调用 ffmpeg |
 
 ## 参考与示例
@@ -83,6 +84,8 @@ metadata:
 - [references/content-patterns.md](references/content-patterns.md)：内容形态与做法（UI 演示、图片/视频素材、音频驱动、3D/风格化）
 - [references/cover.md](references/cover.md)：封面设计（独立封面页、3:4 裁切安全区、钩子 + 视觉锚、导出与检查）
 - [references/voiceover.md](references/voiceover.md)：自动配音与口播（音色预设、TTS 适配、词级字幕、混音响度、检查清单）
+- [references/motion-polish.md](references/motion-polish.md)：动效质感与程序化音效（弹簧/过冲/挤压拉伸、颗粒/暗角/辉光/漏光/半调、音效合成与卡点）
+- [assets/motion-kit.js](assets/motion-kit.js)：确定性动效工具（spring、overshoot、squash、stagger、颗粒/暗角绘制）
 - [assets/template-video.html](assets/template-video.html)：9:16 单节拍起手模板（含预览 HUD）
 - [assets/template-scenes.html](assets/template-scenes.html)：16:9 多节拍起手模板（DOM 文案 + Canvas 图形 + 首尾帧规则 + 预览自适应缩放）
 - [assets/template-voiceover.html](assets/template-voiceover.html)：9:16 口播模板（加载 `cues.js`、逐词高亮字幕、按句切场景、3 种字幕样式）
@@ -104,6 +107,7 @@ metadata:
 - `examples/transitions/transitions.html`：16:9 转场特效（3D 翻页、卡片翻转、色块擦除、分屏滑移、闪切、翻牌滚轮、圆形匹配揭示、扫光、glitch）
 - `examples/organic-transitions/organic-transitions.html`：16:9 有机转场（液态/墨迹揭示、撕纸擦除、斜切遮罩、扫光）
 - `examples/data-story/data-story.html`：16:9 数据叙事（2.5D 等距柱状、条形竞赛排名、枢纽网络飞入）
+- `examples/spring-showcase/spring-showcase.html`：16:9 动效质感综合（弹簧/过冲/次级运动、颗粒/暗角/漏光/色散、节拍卡点与程序化音效；配 `cues.json`）
 
 ## 常见故障
 

@@ -3,16 +3,14 @@ name: content-repurpose
 description: >-
   将一篇成稿（公众号文章、博客、长文草稿）按平台语感改写为多平台内容：
   X 推文线程、小红书笔记（含评论区自答策略）、公众号贴图（图卡 + 短文案）、即刻动态。
-  配图风格按内容气质选型（不写死、不默认 mono-geek）；图卡生产调用 social-card，
-  文字改写遵循 humanizer-voice（依赖技能，未安装时提示补装）。
+  配图风格按内容气质选型（不写死、不默认 mono-geek）。
   触发词：拆推文、发小红书、发贴图、发即刻、一鱼多吃、内容分发、多平台改写、笔记改写。
   EN: Repurpose a finished article into platform-native X thread, Xiaohongshu note,
   WeChat 贴图 and Jike post drafts, with per-content-type style selection and a
   pre-publish checklist.
   Triggers: repurpose, content distribution, thread, cross-post, multi-platform rewrite,
   WeChat image post, Jike post.
-  不适用于：从零创作新文章、公众号排版（用 wechat-article-formatting）、
-  图卡样式定义（用 social-card）。
+  不适用于：从零创作新文章。
 metadata:
   version: 0.1.0
 ---

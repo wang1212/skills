@@ -41,11 +41,12 @@ The CLI detects your installed agents (Claude Code, Codex, Cursor, OpenCode, etc
 ## Skills
 
 - **[wechat-article-formatting](skills/wechat-article-formatting/)** — WeChat article HTML, ready to paste into the MP editor (optional dependency: humanizer-voice)
-- **[social-card](skills/social-card/)** — Social graphics as HTML (covers, posters, info cards) for WeChat, Xiaohongshu, X, Instagram and more ratios; export PNG in one click
+- **[social-card](skills/social-card/)** — Social graphics as HTML (covers, posters, info cards) for WeChat, Xiaohongshu, X, Instagram and more ratios; procedural grain/halftone/duotone treatments, reference palette extraction, brand tokens, batch PNG/PDF/ZIP export
 - **[public-data](skills/public-data/)** — Live data from free public APIs, every number with a source
 - **[content-repurpose](skills/content-repurpose/)** — Turn one article into X, Xiaohongshu, WeChat 贴图 and Jike posts (requires social-card, humanizer-voice)
 - **[humanizer-voice](skills/humanizer-voice/)** — Chinese de-AI rewriting and personal voice layer
-- **[motion-video](skills/motion-video/)** — Short motion videos from HTML (data animations, terminal demos, UI walkthroughs, image/video clips, camera moves, transitions, shape morphs, particle/physics simulations, product walkthroughs, automated TTS voiceover, audio-synced captions), rendered frame by frame to MP4
+- **[creative-direction](skills/creative-direction/)** — Turn raw material into a content and creative brief (core message, audience, creative concept, narrative structure, carrier principles, execution brief)
+- **[motion-video](skills/motion-video/)** — Short motion videos from HTML (data animations, terminal demos, UI walkthroughs, image/video clips, camera moves, transitions, shape morphs, particle/physics simulations, product walkthroughs, automated TTS voiceover, audio-synced captions, spring/overshoot motion, procedural sound design, motion style packs), rendered frame by frame to MP4/WebM/GIF/APNG with optional alpha
 
 Full workflows, rules and examples live in each skill's `SKILL.md`.
 

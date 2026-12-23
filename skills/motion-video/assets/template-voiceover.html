@@ -9,8 +9,8 @@
   2. Replace the sample scenes below; one <section class="scene"> per cue (extra cues reuse the last scene).
   3. Caption styles: data-caption-style="bar" (default) | "clean" | "big".
   4. data-duration is filled from window.VOICE_DURATION at load time.
-  5. Replace placeholder brand/source and sample copy with real content; never ship TEMPLATE labels,
-     beat/page counters or empty footer placeholders.
+  5. Replace the sample copy with real content; never ship TEMPLATE labels, running headers/footers,
+     beat/page counters, format names or process notes in the frame.
   Render: node scripts/render.mjs <slug>.html -o <slug>.mp4 --voice voice/voice.m4a --bgm bgm.mp3
 -->
 <style>
@@ -35,19 +35,8 @@
       linear-gradient(90deg, rgba(16,24,40,0.055) 1px, transparent 1px);
     background-size: 72px 72px;
   }
-  .topbar {
-    position: absolute; left: 70px; right: 70px; top: 100px;
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #475467;
-  }
-  .topbar b { color: #1677FF; }
   .stage { position: absolute; left: 70px; right: 70px; top: 200px; height: 900px; }
   .scene { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
-    font: 700 27px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #1677FF;
-  }
-  .kicker::before { content: ""; width: 40px; height: 4px; background: #1677FF; border-radius: 2px; }
   .h1 { margin: 0; font-size: 104px; font-weight: 900; line-height: 1.08; letter-spacing: -0.04em; }
   .h1 em { font-style: normal; color: #1677FF; }
   .h1 .hot { color: #C2410C; }
@@ -107,11 +96,6 @@
   [data-video][data-caption-style="big"] .cue .w.past { color: #475467; }
   [data-video][data-caption-style="big"] .cue .w.p { color: #101828; }
 
-  .foot {
-    position: absolute; left: 70px; right: 70px; top: 1510px;
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 25px/1.4 Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #475467;
-  }
   .hud {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
     display: flex; align-items: center; gap: 12px; padding: 10px 14px;
@@ -126,40 +110,35 @@
 <div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="1" data-caption-style="bar">
   <div class="bg"></div>
   <div class="grid"></div>
-  <div class="topbar"><span><b>品牌名</b> · 一句话定位</span><span>栏目名</span></div>
   <div class="stage">
     <section class="scene">
-      <div class="kicker">开场</div>
-      <h1 class="h1">一句话钩子，<br />把<span class="hot">结果</span>说在前面</h1>
+      <h1 class="h1">把预算花在<br />能复购的<span class="hot">老客</span>上</h1>
       <div class="card">
-        <div class="row"><span class="muted">核心信息</span><span class="big-num">¥9.9</span></div>
-        <div class="btn-blue" style="margin-top:24px">核心动作 <span>立即开始 →</span></div>
+        <div class="row"><span class="muted">老客复购贡献</span><span class="big-num">38%</span></div>
+        <div class="btn-blue" style="margin-top:24px">查看复购方案 <span>立即开始 →</span></div>
       </div>
     </section>
 
     <section class="scene">
-      <div class="kicker">要点</div>
-      <h2 class="h2">用画面配合口播，<br /><em>一句一个要点</em></h2>
+      <h2 class="h2">三步把复购<br /><em>做成固定动作</em></h2>
       <div class="card" style="display:grid;gap:24px">
-        <div class="item"><span class="dot">1</span>要点一：替换成真实内容</div>
-        <div class="item"><span class="dot orange">2</span>要点二：给出具体做法</div>
-        <div class="item"><span class="dot green">3</span>要点三：说明结果或证据</div>
+        <div class="item"><span class="dot">1</span>下单后 3 天发使用提醒</div>
+        <div class="item"><span class="dot orange">2</span>第二次下单送专属权益</div>
+        <div class="item"><span class="dot green">3</span>每月复盘一次复购率</div>
       </div>
     </section>
 
     <section class="scene">
-      <div class="kicker">结尾</div>
-      <h1 class="h1" style="text-align:center;margin-top:160px">一句收束<br /><em>+ 轻 CTA</em></h1>
+      <h1 class="h1" style="text-align:center;margin-top:160px">先跑 2 周<br /><em>小流量测试</em></h1>
       <div style="display:flex;justify-content:center;gap:16px;margin-top:20px">
-        <span class="chip">要点一</span>
-        <span class="chip orange">要点二</span>
-        <span class="chip green">要点三</span>
+        <span class="chip">复购提醒</span>
+        <span class="chip orange">专属权益</span>
+        <span class="chip green">月度复盘</span>
       </div>
     </section>
   </div>
 
   <div class="caption-wrap"><p class="cue" id="cue"></p></div>
-  <div class="foot"><span>来源：填写数据或信息来源</span><span>品牌名</span></div>
 </div>
 
 <div class="hud" data-render-hide>
@@ -170,9 +149,9 @@
 <script src="cues.js"></script>
 <script>
   var CUES = window.CUES || [
-    { start: 0, end: 1.8, text: '第一句字幕。', words: [], tokens: [{ text: '第一句字幕。', start: null, end: null }] },
-    { start: 2, end: 3.8, text: '第二句字幕。', words: [], tokens: [{ text: '第二句字幕。', start: null, end: null }] },
-    { start: 4, end: 5.8, text: '第三句字幕。', words: [], tokens: [{ text: '第三句字幕。', start: null, end: null }] }
+    { start: 0, end: 1.8, text: '老客复购，贡献了 38% 的营收。', words: [], tokens: [{ text: '老客复购，贡献了 38% 的营收。', start: null, end: null }] },
+    { start: 2, end: 3.8, text: '三步把复购做成固定动作。', words: [], tokens: [{ text: '三步把复购做成固定动作。', start: null, end: null }] },
+    { start: 4, end: 5.8, text: '先跑 2 周小流量测试。', words: [], tokens: [{ text: '先跑 2 周小流量测试。', start: null, end: null }] }
   ];
   var DURATION = window.VOICE_DURATION || 6;
   var root = document.querySelector('[data-video]');

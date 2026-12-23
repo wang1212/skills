@@ -28,11 +28,6 @@
     position: absolute; left: 120px; top: 190px; width: 640px;
     display: grid; gap: 28px;
   }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 16px;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7DB4FF;
-  }
-  .kicker::before { content: ""; width: 44px; height: 4px; background: #7DB4FF; border-radius: 2px; }
   .title { margin: 0; font-size: 104px; font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
   .title em { font-style: normal; color: #7DB4FF; }
   .desc { margin: 0; font-size: 40px; line-height: 1.5; color: #CBD5E1; }
@@ -87,18 +82,17 @@
 <div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="8">
   <div class="bg"></div>
   <div class="copy">
-    <div class="kicker">视觉短片 · 山海</div>
     <h1 class="title">山与海<br /><em>之间</em></h1>
-    <p class="desc">从静止的画面，到流动的光影，三秒片段与封面交替呈现。</p>
+    <p class="desc">山脊在晨雾里醒来，海面把最后一束光留在潮线上。</p>
     <div class="chips">
-      <span class="chip">山景静帧</span>
-      <span class="chip">海面片段</span>
+      <span class="chip">晨雾山脊</span>
+      <span class="chip">海面光影</span>
     </div>
   </div>
   <div class="phase">
-    <div class="phase-row" id="p0"><i></i>开场 · 山海静帧</div>
-    <div class="phase-row" id="p1"><i></i>正片 · 流动光影</div>
-    <div class="phase-row" id="p2"><i></i>尾声 · 日落余晖</div>
+    <div class="phase-row" id="p0"><i></i>晨雾里的山脊</div>
+    <div class="phase-row" id="p1"><i></i>海面上的光</div>
+    <div class="phase-row" id="p2"><i></i>日落前的余晖</div>
   </div>
   <div class="clip-wrap" id="clipWrap">
     <video data-clip data-start="1" src="assets/clip.mp4" muted playsinline preload="auto"></video>

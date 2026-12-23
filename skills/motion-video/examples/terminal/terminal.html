@@ -19,11 +19,8 @@
   }
   .frame {
     position: absolute; left: 120px; right: 120px; top: 96px; bottom: 96px;
-    display: grid; grid-template-rows: auto auto 1fr; gap: 40px;
+    display: grid; grid-template-rows: auto 1fr; gap: 40px;
   }
-  .head { display: flex; justify-content: space-between; align-items: baseline; }
-  .kicker { font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.14em; color: #10B981; }
-  .spec { font: 400 24px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #6B7280; }
   .title { margin: 0; font: 900 92px/1.02 "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.03em; color: #F3F4F6; }
   .title em { font-style: normal; color: #10B981; }
   .term {
@@ -80,10 +77,6 @@
 <div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="7">
   <div class="glow"></div>
   <div class="frame">
-    <div class="head">
-      <span class="kicker">终端渲染</span>
-      <span class="spec">render.mjs</span>
-    </div>
     <h1 class="title" id="title">Write HTML. <em>Render video.</em></h1>
     <div class="term" id="term">
       <div class="termbar">

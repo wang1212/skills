@@ -10,8 +10,8 @@
   - Every visual state is a pure function of t (seconds) inside window.seek(t).
   - No Date.now(), Math.random(), timers or network in visual code.
   - Keep key text inside the 80% title-safe box; elements with data-render-hide are not rendered.
-  - Replace the placeholder brand, source and sample copy with real content before delivery;
-    never ship TEMPLATE labels, timecode/resolution chrome or beat counters in the frame.
+  - Replace the sample copy with real content before delivery; never ship TEMPLATE labels,
+    timecode/resolution chrome, running headers/footers or beat counters in the frame.
 -->
 <style>
   * { box-sizing: border-box; }
@@ -30,11 +30,7 @@
   }
   .safe {
     position: absolute; left: 108px; right: 108px; top: 192px; bottom: 360px;
-    display: grid; grid-template-rows: auto 1fr auto; gap: 48px;
-  }
-  .meta {
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 34px/1 Menlo, Consolas, monospace; letter-spacing: 0.14em; color: #10B981;
+    display: grid; align-content: center;
   }
   .main { display: grid; align-content: center; gap: 36px; }
   .title { margin: 0; font-size: 112px; font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; }
@@ -47,11 +43,6 @@
   .bar { height: 64px; border-radius: 10px; background: rgba(255,255,255,0.1); overflow: hidden; }
   .bar > i { display: block; height: 100%; width: 0; background: #10B981; }
   .note { margin: 0; font-size: 44px; line-height: 1.4; color: #9CA3AF; }
-  .foot {
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 30px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #6B7280;
-    border-top: 2px solid rgba(255,255,255,0.12); padding-top: 32px;
-  }
   .hud {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
     display: flex; align-items: center; gap: 12px; padding: 10px 14px;
@@ -69,14 +60,12 @@
 <div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="6">
   <div class="grid"></div>
   <div class="safe">
-    <div class="meta"><span>品牌名</span><span>内容主题</span></div>
     <div class="main">
-      <p class="title" id="title">把一句话<br />做成<em>动态卡片</em></p>
+      <p class="title" id="title">自然搜索<br />贡献<em>主要增量</em></p>
       <div class="hero"><span id="num">0</span><span class="unit">%</span></div>
       <div class="bar"><i id="fill"></i></div>
-      <p class="note" id="note">数字滚动、进度条、字幕，全部由 seek(t) 驱动。</p>
+      <p class="note" id="note">新增用户 1,240 人，自然搜索占比 42%。</p>
     </div>
-    <div class="foot"><span>来源：填写数据来源</span><span>品牌名</span></div>
   </div>
 </div>
 
@@ -100,8 +89,8 @@
 
   function seek(t) {
     var p = easeOutCubic(ramp(t, 0.4, 2.2));
-    numEl.textContent = String(Math.round(79 * p));
-    fillEl.style.width = (79 * p).toFixed(2) + '%';
+    numEl.textContent = String(Math.round(42 * p));
+    fillEl.style.width = (42 * p).toFixed(2) + '%';
 
     var inTitle = easeOutCubic(ramp(t, 0.0, 0.7));
     titleEl.style.opacity = '1';

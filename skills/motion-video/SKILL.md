@@ -54,7 +54,7 @@ metadata:
 - 竖版构图：关键文字放在 y 192–1574，构图重心在可用区中心（约 y 883）；背景/图形可延伸到画幅底部，不留整块空白底。
 - 分栏布局：文字与视觉主体分栏，文字容器宽度不超过视觉块左边界减 32–48px；卡片、图表、截图、装饰主体等视觉块加 `data-avoid`，`--check` 会检查文字与 `[data-avoid]` 是否重叠并在重叠时 FAIL。
 - 默认静音可看懂：关键信息烧录在画面里；不做无限循环动画；结尾至少停留 1s。
-- 画面文字只承载内容：每处文案来自用户内容、真实数据、来源或品牌；禁止出现描述作品结构或制作过程的标签（节拍名、节拍进度如 `01 / 03`、格式名、构图关系名如 `PROPORTION`、模板名、占位品牌、空占位页脚）。教程步骤、流程编号、章节号等真实内容编号不受此限。
+- 视频画面不是网页：禁止常驻页眉、页脚、顶栏、栏目名和主题复述（同一主题、品牌名或章节名不在每帧顶部或底部重复）；禁止把制作过程、工具能力或格式说明写进画面（如“静音可读”“渲染可复现”“直接烧录”“确定性逐帧”“CSS 3D 空间旋转”）。每处文案只承载内容：来自用户内容、真实数据、来源或品牌；来源、单位、日期只在需要时出现一次，不重复。教程步骤、流程编号、章节号等真实内容编号不受此限。UI 演示里模拟应用自身的顶栏属于内容，给该容器加 `data-allow-chrome` 可跳过常驻 chrome 检查。
 - 首帧完整、尾帧干净：第 0 帧就有完整内容（首个节拍不淡入）；最后一帧是完整静止构图（末节拍不淡出，循环粒子在结束前收束或淡出）。
 - 封面独立设计：先按 [references/cover.md](references/cover.md) 选原型（产品卡 / 大字报 / 数据英雄 / 对比等），一个钩子（3-4 行大标题）+ 一个视觉锚 + 高对比，主体放在 3:4 居中裁切安全区内；同系列连续封面不重复版式；不直接用视频帧、不放播放按钮/HUD/免责声明。
 - 多节拍切换用 [references/cinematography.md](references/cinematography.md) 与 [references/transitions.md](references/transitions.md) 的镜头/转场语法：常规转场 0.2-0.45s，3D 翻页 0.5-0.8s，闪切 0.1-0.2s；新节拍在局部 `t=0` 已有内容，避免中间闪空；转场由内容关系决定，一条视频不超过 2-3 种，相邻节拍不重复同一种。
@@ -68,7 +68,7 @@ metadata:
 | `scripts/render.mjs <cover.html> --cover out.png` | 封面页只导出一张 PNG（默认 t=0，`--cover-at <s>` 可选帧），不需要 ffmpeg；用于独立设计的封面页 |
 | `scripts/voiceover.mjs <script.txt> --out-dir <dir>` | 自动配音：默认用 `edge-tts` 整段合成 + 词级时间戳；支持 `--voice xiaoxiao\|xiaoyi\|yunyang\|yunxi\|cute`、`--rate`、`--pitch`、`--volume`、`--tts` 自定义命令、`--rewrite`、`--list-voices`；输出 `voice.m4a`、`cues.json`、`cues.js`、`cues.srt` |
 | `scripts/edge_tts_words.py` | `voiceover.mjs` 调用的 edge-tts 辅助脚本：整段合成并输出 `WordBoundary` 词级时间戳（需要 `pip install edge-tts`） |
-| `scripts/render.mjs <video.html> --check` | 校验页面契约 + 按 0.25s 扫描整条时间轴（报异常秒数与错误）+ 抽 5 帧检测空白帧、静态视频 + 首尾帧文字溢出/越界/低对比度审计 + 0.5s 采样检测文字与 `[data-avoid]` 视觉块重叠；可配合 `--at`/`--at-dir` 只导出指定帧，不调用 ffmpeg |
+| `scripts/render.mjs <video.html> --check` | 校验页面契约 + 按 0.25s 扫描整条时间轴（报异常秒数与错误）+ 抽 5 帧检测空白帧、静态视频 + 首尾帧文字溢出/越界/低对比度审计 + 0.5s 采样检测文字与 `[data-avoid]` 视觉块重叠 + 文案审计（常驻顶栏/页脚、制作过程说明、模板占位与节拍进度）；可配合 `--at`/`--at-dir` 只导出指定帧，不调用 ffmpeg |
 
 ## 参考与示例
 

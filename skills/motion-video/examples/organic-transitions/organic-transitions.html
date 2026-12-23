@@ -23,34 +23,13 @@
   .b2 { background: #E7E1D2; color: #1D2A22; }
   .b3 { background: #241A14; color: #F7EFE6; }
   .page-inner { position: absolute; inset: 0; padding: 56px 96px 52px; }
-  .top {
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em;
-  }
-  .b0 .top, .b3 .top { color: #B9C6B6; }
-  .b1 .top, .b2 .top { color: #4E5B52; }
-  .top b { color: #E0A458; }
-  .b1 .top b, .b2 .top b { color: #3F6B4F; }
   .copy { position: absolute; left: 120px; top: 230px; width: 820px; display: grid; gap: 26px; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em;
-  }
-  .kicker::before { content: ""; width: 40px; height: 4px; border-radius: 2px; background: currentColor; }
-  .b0 .kicker, .b3 .kicker { color: #D8E8C8; }
-  .b1 .kicker, .b2 .kicker { color: #3F6B4F; }
   .title { margin: 0; font-size: 104px; font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; }
   .title em { font-style: normal; color: #E0A458; }
   .b1 .title em, .b2 .title em { color: #B85C38; }
   .desc { margin: 0; font-size: 36px; line-height: 1.45; }
   .b0 .desc, .b3 .desc { color: #C9D3C4; }
   .b1 .desc, .b2 .desc { color: #4E5B52; }
-  .foot {
-    position: absolute; left: 96px; right: 96px; bottom: 48px;
-    font: 600 24px/1.35 Menlo, Consolas, monospace; letter-spacing: 0.03em;
-  }
-  .b0 .foot, .b3 .foot { color: #9DAA99; }
-  .b1 .foot, .b2 .foot { color: #5C675E; }
 
   /* b0 art */
   .art { position: absolute; right: 110px; top: 150px; width: 760px; height: 760px; }
@@ -59,10 +38,6 @@
   .art .b { left: 300px; top: 230px; width: 360px; height: 400px; background: #B85C38; transform: rotate(14deg); opacity: 0.94; }
   .art .c { left: 220px; top: 60px; width: 250px; height: 250px; background: #D8E8C8; border-radius: 50%; opacity: 0.9; }
   .art .ring { position: absolute; left: 20px; top: 20px; width: 700px; height: 700px; border: 2px solid rgba(244,241,232,0.22); border-radius: 50%; }
-  .art .caption {
-    position: absolute; left: 280px; bottom: 36px;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #D8E8C8;
-  }
 
   /* b1 swatches */
   .swatches { position: absolute; right: 110px; top: 250px; display: flex; gap: 24px; }
@@ -115,9 +90,7 @@
 
   <section class="beat b0" id="b0">
     <div class="page-inner">
-      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>轻装出发</span></div>
       <div class="copy">
-        <div class="kicker">2026 春季系列</div>
         <h1 class="title">山野之间<br><em>轻装出发</em></h1>
         <p class="desc">三款自然配色，4 月 12 日全渠道上线。</p>
       </div>
@@ -126,17 +99,13 @@
         <div class="blob a"></div>
         <div class="blob b"></div>
         <div class="blob c"></div>
-        <div class="caption">FIELD NOTES · 2026</div>
       </div>
-      <div class="foot">山野系列 · 2026 春季</div>
     </div>
   </section>
 
   <section class="beat b1" id="b1">
     <div class="page-inner">
-      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>三款配色</span></div>
       <div class="copy">
-        <div class="kicker">三款配色</div>
         <h1 class="title">松绿 · 岩灰<br><em>陶土</em></h1>
         <p class="desc">从林地、岩石和土壤里取色，耐看也耐脏。</p>
       </div>
@@ -145,15 +114,12 @@
         <div class="swatch stone"><span>岩灰</span><small>STONE</small></div>
         <div class="swatch clay"><span>陶土</span><small>CLAY</small></div>
       </div>
-      <div class="foot">山野系列 · 三款配色</div>
     </div>
   </section>
 
   <section class="beat b2" id="b2">
     <div class="page-inner">
-      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>细节</span></div>
       <div class="copy">
-        <div class="kicker">细节</div>
         <h1 class="title">为日常<br><em>轻装</em></h1>
         <p class="desc">防泼水面料、轻量包身、可折叠收纳，通勤和周末都能背。</p>
       </div>
@@ -162,21 +128,17 @@
         <div class="spec"><span>整包重量</span><b>420g</b></div>
         <div class="spec"><span>折叠收纳</span><b>1/3</b></div>
       </div>
-      <div class="foot">山野系列 · 细节</div>
     </div>
   </section>
 
   <section class="beat b3" id="b3">
     <div class="page-inner">
-      <div class="top"><span><b>山野系列</b> · 2026 春季</span><span>上线</span></div>
       <div class="center">
-        <div class="kicker">全渠道上线</div>
         <div class="date">4 月 12 日</div>
         <div class="sub">山野系列 2026 春季</div>
         <div class="note">松绿 · 岩灰 · 陶土，三款配色同步发售</div>
       </div>
       <div class="sweep" id="b3sweep"></div>
-      <div class="foot">山野系列 · 2026 春季</div>
     </div>
   </section>
 

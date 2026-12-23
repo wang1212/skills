@@ -15,27 +15,11 @@
   canvas { display: block; width: 1920px; height: 1080px; }
   .frame {
     position: absolute; inset: 0; padding: 96px 120px 84px;
-    display: flex; flex-direction: column; justify-content: space-between;
+    display: flex; flex-direction: column; justify-content: flex-end;
     pointer-events: none;
   }
-  .top {
-    display: flex; justify-content: space-between; align-items: baseline;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.14em;
-  }
-  .top .k { color: #2DD4BF; }
-  .top .s { color: #6B7280; }
   .bottom { display: flex; justify-content: space-between; align-items: flex-end; }
   .title { margin: 0; font-size: 88px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
-  .sub {
-    margin-top: 20px;
-    font: 700 24px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #9CA3AF;
-  }
-  .beat {
-    text-align: right;
-    font: 700 30px/1.2 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #FDC800;
-  }
-  .beat small { display: block; margin-top: 12px; font-size: 22px; color: #6B7280; letter-spacing: 0.1em; }
-  .hud {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
     display: flex; align-items: center; gap: 12px; padding: 10px 14px;
     background: rgba(17,24,39,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
@@ -49,15 +33,8 @@
 <div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="9.2">
   <canvas id="stage" width="1920" height="1080"></canvas>
   <div class="frame">
-    <div class="top">
-      <span class="k">形状与运动</span>
-      <span class="s">圆 · 方 · 三角 · 重力 · 汇聚</span>
-    </div>
     <div class="bottom">
-      <div>
-        <h1 class="title">SHAPES IN MOTION</h1>
-        <div class="sub">CIRCLE → SQUARE → TRIANGLE → GRAVITY → FORM</div>
-      </div>
+      <h1 class="title">形状与运动</h1>
     </div>
   </div>
 </div>

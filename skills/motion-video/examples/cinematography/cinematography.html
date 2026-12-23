@@ -22,16 +22,11 @@
   .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
   .inner { position: absolute; left: 90px; right: 90px; top: 192px; bottom: 346px; }
   .main {
-    position: absolute; inset: 0 0 76px 0;
+    position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: center; gap: 26px;
   }
   .main.narrow { padding-right: 440px; }
   .main.narrow .desc { max-width: 450px; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
-    font: 700 28px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7DB4FF;
-  }
-  .kicker::before { content: ""; width: 40px; height: 4px; background: #7DB4FF; border-radius: 2px; }
   .title { margin: 0; font-size: 92px; font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
   .title em { font-style: normal; color: #7DB4FF; }
   .hero { display: flex; align-items: baseline; gap: 8px; line-height: 0.9; }
@@ -39,10 +34,6 @@
   .hero span { font-size: 110px; font-weight: 900; color: #7DB4FF; }
   .hero.small b { font-size: 210px; }
   .desc { margin: 0; font-size: 38px; line-height: 1.45; color: #CBD5E1; max-width: 760px; }
-  .foot {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    font: 600 28px/1.35 Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #94A3B8;
-  }
 
   /* beat 0 */
   .grid {
@@ -139,12 +130,10 @@
       <div class="ghost" id="b0ghost">42%</div>
       <div class="inner">
         <div class="main" id="b0copy">
-          <div class="kicker">Q2 增长复盘</div>
           <h1 class="title">自然搜索<br><em>贡献最大增量</em></h1>
           <div class="hero"><b>42</b><span>%</span></div>
           <p class="desc">新增用户 1,240 人，自然搜索占比 42%。</p>
         </div>
-        <div class="foot">数据周期 · 4 月 1 日 – 6 月 30 日</div>
       </div>
     </div>
   </section>
@@ -156,12 +145,10 @@
       </div>
       <div class="chart-label" id="b1chartlabel">获客成本 · 近 5 周</div>
       <div class="main narrow">
-        <div class="kicker">获客成本</div>
         <h1 class="title">获客成本<br><em>下降 18%</em></h1>
         <div class="hero" id="b1hero"><b>¥38</b></div>
         <p class="desc">较 Q1 下降 18%，自然搜索是主要来源。</p>
       </div>
-      <div class="foot">Q2 增长复盘 · 获客</div>
     </div>
   </section>
 
@@ -175,12 +162,10 @@
         </div>
       </div>
       <div class="main narrow">
-        <div class="kicker">老客复购</div>
         <h1 class="title">复购率<br><em>稳步提升</em></h1>
         <div class="hero"><b>31</b><span>%</span></div>
         <p class="desc">老客人均下单 4.2 次，复购贡献 38% 营收。</p>
       </div>
-      <div class="foot">Q2 增长复盘 · 复购</div>
     </div>
   </section>
 
@@ -188,7 +173,6 @@
     <div class="cam" id="b3cam">
       <div class="inner">
         <div class="main">
-          <div class="kicker">下一步</div>
           <h1 class="title">把预算<br><em>加在自然搜索</em></h1>
           <div class="panel">
             <div class="action"><i>1</i><span>加码自然搜索</span></div>
@@ -197,7 +181,6 @@
           </div>
           <p class="desc">先跑 2 周小流量测试，再按获客成本放量。</p>
         </div>
-        <div class="foot">Q2 增长复盘 · 下一步</div>
       </div>
     </div>
   </section>

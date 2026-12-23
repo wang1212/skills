@@ -444,6 +444,7 @@ async function main() {
             };
             const found = [];
             const textRects = [];
+            const texts = [];
             let minY = Infinity, maxY = -Infinity;
             for (const el of Array.from(root.querySelectorAll('*'))) {
               const text = (el.textContent || '').trim();
@@ -455,7 +456,21 @@ async function main() {
               const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '';
               const tag = el.tagName.toLowerCase() + cls;
               const snippet = text.replace(/\\s+/g, ' ').slice(0, 24);
+              const CHROME_CLASS = /(^|[-_])(top|topbar|header|foot|footer|footbar|kicker|eyebrow|meta|tip|rail|statusbar)([-_]|$)/i;
+              let chromeClass = false;
+              for (let n = el; n && n !== root; n = n.parentElement) {
+                if (typeof n.className === 'string' && CHROME_CLASS.test(n.className)) { chromeClass = true; break; }
+              }
               textRects.push({ el: el, r: r, snippet: snippet, tag: tag });
+              texts.push({
+                text: text.replace(/\\s+/g, ' '),
+                snippet: snippet,
+                tag: tag,
+                top: (r.top - rootRect.top) / rootRect.height,
+                bottom: (r.bottom - rootRect.top) / rootRect.height,
+                size: parseFloat(cs.fontSize) / rootRect.width,
+                chrome: chromeClass && !el.closest('[data-allow-chrome]')
+              });
               if (overlapOnly) continue;
               if (r.top < minY) minY = r.top;
               if (r.bottom > maxY) maxY = r.bottom;
@@ -498,26 +513,68 @@ async function main() {
                 found.push({ type: 'balance', detail: 'portrait composition sits high: bottom text gap ' + Math.round(bottomGap * 100) + '% (content center at ' + Math.round(center * 100) + '% height)' });
               }
             }
-            return found;
+            return { found: found, texts: texts };
           })(${Number(t)}, ${overlapOnly ? 'true' : 'false'})`,
           awaitPromise: true,
           returnByValue: true,
         });
         if (auditEx) throw new Error((auditEx.exception && auditEx.exception.description) || auditEx.text || 'layout audit failed');
-        return (auditRes && auditRes.value) || [];
+        return (auditRes && auditRes.value) || { found: [], texts: [] };
       };
 
       const audited = new Map();
+      const seenCopy = new Set();
+      const textFrames = new Map();
+      let textSampleCount = 0;
+      const META_COPY = /静音.{0,4}(可读|看懂)|渲染.{0,4}(可复现|一致)|时间表写死|直接烧录|确定性逐帧|时间的纯函数|画面是时间|不靠 WebGL|终端渲染|\bTEMPLATE\b|\bYOUR BRAND\b|\bLOREM IPSUM\b|^\s*\d{1,2}\s+\/\s+\d{1,2}\s*$/i;
+      const SOURCE_LINE = /来源|Source|数据来源|单位|©|Licensed|CC BY/i;
+      const trackTexts = (texts) => {
+        textSampleCount++;
+        const frameKeys = new Set();
+        for (const item of texts || []) {
+          if (META_COPY.test(item.text)) {
+            const detail = 'process/meta copy "' + item.snippet + '" (' + item.tag + ')';
+            if (!seenCopy.has(detail)) {
+              seenCopy.add(detail);
+              issues.push(detail);
+            }
+          }
+          const key = item.text;
+          if (frameKeys.has(key)) continue;
+          frameKeys.add(key);
+          let rec = textFrames.get(key);
+          if (!rec) {
+            rec = { count: 0, snippet: item.snippet, tag: item.tag, top: item.top, bottom: item.bottom, size: item.size, chrome: !!item.chrome };
+            textFrames.set(key, rec);
+          }
+          if (item.chrome) rec.chrome = true;
+          rec.count++;
+        }
+      };
       for (const t of [0, Math.max(0, duration - 1 / fps)]) {
-        for (const item of await auditAt(t, false)) {
+        const res = await auditAt(t, false);
+        trackTexts(res.texts);
+        for (const item of res.found) {
           if (!audited.has(item.detail)) audited.set(item.detail, item);
         }
       }
       for (let t = 0.5; t < duration; t += 0.5) {
         const tt = Math.min(t, duration - 1 / fps);
-        for (const item of await auditAt(tt, true)) {
+        const res = await auditAt(tt, true);
+        trackTexts(res.texts);
+        for (const item of res.found) {
           if (!audited.has(item.detail)) audited.set(item.detail, item);
         }
+      }
+      for (const rec of textFrames.values()) {
+        if (!rec.chrome) continue;
+        if (textSampleCount < 3 || rec.count < 3 || rec.count / textSampleCount < 0.5) continue;
+        const center = (rec.top + rec.bottom) / 2;
+        if (center >= 0.15 && center <= 0.85) continue;
+        if (rec.size > 0.05) continue;
+        if (SOURCE_LINE.test(rec.snippet)) continue;
+        const detail = 'persistent top/bottom chrome text "' + rec.snippet + '" (' + rec.tag + ') in ' + rec.count + '/' + textSampleCount + ' frames';
+        if (!audited.has(detail)) audited.set(detail, { type: 'chrome', detail });
       }
       for (const item of audited.values()) {
         if (item.type === 'contrast' || item.type === 'balance') warnings.push(item.detail);

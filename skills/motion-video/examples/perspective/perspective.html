@@ -27,11 +27,6 @@
     position: absolute; left: 120px; top: 250px; width: 660px;
     display: grid; gap: 30px;
   }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7DB4FF;
-  }
-  .kicker::before { content: ""; width: 42px; height: 4px; background: #7DB4FF; border-radius: 2px; }
   .title { margin: 0; font-size: 100px; font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
   .title em { font-style: normal; color: #7DB4FF; }
   .desc { margin: 0; font-size: 38px; line-height: 1.5; color: #CBD5E1; }
@@ -90,25 +85,24 @@
 <div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="8">
   <div class="bg"></div>
   <div class="copy">
-    <div class="kicker">CSS 3D 空间旋转</div>
-    <h1 class="title">空间感<br /><em>不靠 WebGL</em></h1>
-    <p class="desc">用 perspective 和 preserve-3d 做出空间旋转，不依赖 WebGL。</p>
+    <h1 class="title">六个面<br /><em>一个系统</em></h1>
+    <p class="desc">颜色、字体、网格、组件、动效和代码，放在同一套规范里。</p>
     <div class="chips">
-      <span class="chip">perspective</span>
-      <span class="chip">preserve-3d</span>
-      <span class="chip">CSS 3D</span>
+      <span class="chip">设计规范</span>
+      <span class="chip">组件库</span>
+      <span class="chip">动效语言</span>
     </div>
   </div>
   <div class="stage">
     <div class="floor"></div>
     <div class="shadow"></div>
     <div class="cube-wrap" id="cube">
-      <div class="face front">HTML</div>
-      <div class="face right">CSS</div>
-      <div class="face back">MP4</div>
-      <div class="face left">JS</div>
-      <div class="face top">MOTION</div>
-      <div class="face bottom">DESIGN</div>
+      <div class="face front">颜色</div>
+      <div class="face right">字体</div>
+      <div class="face back">网格</div>
+      <div class="face left">组件</div>
+      <div class="face top">动效</div>
+      <div class="face bottom">代码</div>
     </div>
   </div>
 </div>

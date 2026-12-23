@@ -22,12 +22,6 @@
     font-family: "Helvetica Neue", Arial, "PingFang SC", sans-serif;
   }
   canvas { position: absolute; inset: 0; display: block; width: 1920px; height: 1080px; }
-  .top {
-    position: absolute; left: 96px; right: 96px; top: 66px;
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 24px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #94A3B8;
-  }
-  .top b { color: #7DB4FF; }
   .copy { position: absolute; left: 120px; top: 170px; width: 680px; bottom: 150px; }
   .scene {
     position: absolute; inset: 0; display: flex; flex-direction: column;
@@ -59,10 +53,6 @@
 <body>
 <div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="12">
   <canvas id="stage" width="1920" height="1080"></canvas>
-  <div class="top">
-    <span><b>OPENROUTER</b> · STATE OF AI 2026</span>
-    <span>DEC 2026</span>
-  </div>
   <div class="copy">
     <section class="scene" data-start="0" data-end="4">
       <div class="kicker">THE MODEL RACE</div>

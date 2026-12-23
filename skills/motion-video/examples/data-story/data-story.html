@@ -24,21 +24,7 @@
   .b3 { background: #0B1020; color: #F8FAFC; }
   canvas { position: absolute; inset: 0; display: block; width: 1920px; height: 1080px; }
   .page-inner { position: absolute; inset: 0; padding: 56px 96px 52px; }
-  .top {
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #94A3B8;
-  }
-  .top b { color: #7DB4FF; }
-  .b1 .top { color: #475467; }
-  .b1 .top b { color: #1677FF; }
   .copy { position: absolute; left: 120px; top: 230px; width: 720px; display: grid; gap: 24px; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7DB4FF;
-  }
-  .kicker::before { content: ""; width: 40px; height: 4px; border-radius: 2px; background: currentColor; }
-  .b1 .kicker { color: #1677FF; }
-  .b3 .kicker { color: #FF8A3D; }
   .title { margin: 0; font-size: 96px; font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; }
   .title em { font-style: normal; color: #7DB4FF; }
   .b1 .title em { color: #1677FF; }
@@ -48,11 +34,6 @@
   .hero span { font-size: 64px; font-weight: 800; color: #CBD5E1; }
   .desc { margin: 0; font-size: 34px; line-height: 1.45; color: #CBD5E1; }
   .b1 .desc { color: #475467; }
-  .foot {
-    position: absolute; left: 96px; right: 96px; bottom: 48px;
-    font: 600 24px/1.35 Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #94A3B8;
-  }
-  .b1 .foot { color: #475467; }
 
   /* b1 bar race */
   .race-head { position: absolute; left: 120px; top: 190px; display: grid; gap: 18px; }
@@ -120,22 +101,17 @@
   <section class="beat b0" id="b0">
     <canvas id="isoCanvas" width="1920" height="1080"></canvas>
     <div class="page-inner">
-      <div class="top"><span><b>Q2 区域营收</b> · 4–6 月</span><span>6 月快照</span></div>
       <div class="copy">
-        <div class="kicker">Q2 区域营收</div>
         <h1 class="title">华东<br><em>继续领跑</em></h1>
         <div class="hero"><b>588</b><span>万元</span></div>
         <p class="desc">6 月 5 大区域合计营收，华东贡献最高。</p>
       </div>
-      <div class="foot">Q2 区域营收 · 单位：万元</div>
     </div>
   </section>
 
   <section class="beat b1" id="b1">
     <div class="page-inner">
-      <div class="top"><span><b>Q2 区域营收</b> · 4–6 月</span><span>月度排名</span></div>
       <div class="race-head">
-        <div class="kicker">4–6 月变化</div>
         <h1 class="title">区域营收排名</h1>
       </div>
       <div class="month-wrap">
@@ -146,28 +122,22 @@
       </div>
       <div class="race-rows" id="raceRows"></div>
       <div class="race-note">月度营收 · 单位：万元</div>
-      <div class="foot">Q2 区域营收 · 4–6 月</div>
     </div>
   </section>
 
   <section class="beat b2" id="b2">
     <canvas id="mapCanvas" width="1920" height="1080"></canvas>
     <div class="page-inner">
-      <div class="top"><span><b>Q2 区域营收</b> · 仓配网络</span><span>6 大枢纽</span></div>
       <div class="copy">
-        <div class="kicker">仓配网络</div>
         <h1 class="title">24 城<br><em>次日达</em></h1>
         <p class="desc">6 大枢纽连接 24 城，92% 订单次日送达。</p>
       </div>
-      <div class="foot">Q2 区域营收 · 仓配网络</div>
     </div>
   </section>
 
   <section class="beat b3" id="b3">
     <div class="page-inner">
-      <div class="top"><span><b>Q2 区域营收</b> · 4–6 月</span><span>结论</span></div>
       <div class="center">
-        <div class="kicker">Q2 区域营收</div>
         <div class="big"><b>24</b><span>城次日达</span></div>
         <div class="sub">华东领跑，仓配网络继续加密</div>
         <div class="stats">
@@ -177,7 +147,6 @@
         </div>
       </div>
       <div class="sweep" id="b3sweep"></div>
-      <div class="foot">Q2 区域营收 · 4–6 月</div>
     </div>
   </section>
 

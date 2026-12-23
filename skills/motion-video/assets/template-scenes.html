@@ -14,8 +14,8 @@
     frame 0 and the final frame are complete stills.
   - Loop particles settle before the final second; no Date.now(), Math.random(), timers or network.
   - fitPreview() scales the page only in a normal browser window, never during rendering.
-  - Replace the placeholder brand/topic and sample scene copy with real content; never ship
-    TEMPLATE labels, beat counters or format names in the frame.
+  - Replace the sample scene copy with real content; never ship TEMPLATE labels,
+    running headers/footers, beat counters, format names or process notes in the frame.
 -->
 <style>
   * { box-sizing: border-box; }
@@ -32,18 +32,9 @@
     display: flex; flex-direction: column; gap: 26px;
     pointer-events: none;
   }
-  .top {
-    font: 700 24px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #475467;
-  }
-  .top b { color: #1677FF; }
   .copy { position: relative; flex: 1; }
   .scene { position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; }
   .left { width: 640px; display: grid; gap: 22px; align-content: center; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
-    font: 700 24px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #1677FF;
-  }
-  .kicker::before { content: ""; width: 38px; height: 4px; background: #1677FF; border-radius: 2px; }
   .title { margin: 0; font-size: 84px; font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; }
   .title em { font-style: normal; color: #1677FF; }
   .desc { margin: 0; font-size: 32px; line-height: 1.48; color: #475467; }
@@ -61,30 +52,26 @@
 <div data-video data-width="1920" data-height="1080" data-fps="30" data-duration="12">
   <canvas id="stage" width="1920" height="1080"></canvas>
   <div class="frame">
-    <div class="top"><b>品牌名</b> · 内容主题</div>
     <div class="copy">
 
       <section class="scene" data-start="0" data-end="4">
         <div class="left">
-          <div class="kicker" data-delay="0">粒子汇聚</div>
-          <h2 class="title" data-delay="0">粒子收成<br /><em>一个主体</em></h2>
-          <p class="desc" data-delay="0">第一帧就有内容，图形从四周汇聚成主形状。</p>
+          <h2 class="title" data-delay="0">订单处理<br /><em>更快一步</em></h2>
+          <p class="desc" data-delay="0">新流程把平均处理时间缩短到 2 分钟。</p>
         </div>
       </section>
 
       <section class="scene" data-start="4" data-end="8">
         <div class="left">
-          <div class="kicker" data-delay="0">形状变形</div>
-          <h2 class="title" data-delay="0.05">形状之间<br /><em>平滑变形</em></h2>
-          <p class="desc" data-delay="0.25">极坐标半径函数插值，粒子跟着轮廓一起走。</p>
+          <h2 class="title" data-delay="0.05">三个环节<br /><em>一次完成</em></h2>
+          <p class="desc" data-delay="0.25">录入、校验、归档在同一页完成。</p>
         </div>
       </section>
 
       <section class="scene" data-start="8" data-end="12">
         <div class="left">
-          <div class="kicker" data-delay="0">节点连接</div>
-          <h2 class="title" data-delay="0.05">节点连线<br /><em>粒子流过</em></h2>
-          <p class="desc" data-delay="0.25">粒子在结尾前收束，最后一帧保持干净。</p>
+          <h2 class="title" data-delay="0.05">本周上线<br /><em>全量开放</em></h2>
+          <p class="desc" data-delay="0.25">已有 24 个团队接入，问题反馈实时同步。</p>
         </div>
       </section>
 

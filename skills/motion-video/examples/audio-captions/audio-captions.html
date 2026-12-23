@@ -24,18 +24,12 @@
     background: radial-gradient(circle, rgba(22,119,255,0.22), transparent 68%);
   }
   .head {
-    position: absolute; left: 90px; right: 90px; top: 200px;
+    position: absolute; left: 90px; right: 90px; top: 240px;
     display: grid; gap: 24px;
   }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #7DB4FF;
-  }
-  .kicker::before { content: ""; width: 38px; height: 4px; background: #7DB4FF; border-radius: 2px; }
   .title { margin: 0; font-size: 92px; font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
-  .sub { margin: 0; font-size: 38px; line-height: 1.4; color: #CBD5E1; }
   .wave {
-    position: absolute; left: 90px; right: 90px; top: 670px; height: 260px;
+    position: absolute; left: 90px; right: 90px; top: 760px; height: 260px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .wave i { display: block; width: 12px; height: 8px; border-radius: 6px; background: #7DB4FF; }
@@ -44,7 +38,7 @@
     background: #FF6A00;
   }
   .caption {
-    position: absolute; left: 120px; right: 120px; top: 1040px;
+    position: absolute; left: 120px; right: 120px; top: 1430px;
     display: grid; gap: 20px;
   }
   .cue {
@@ -54,10 +48,6 @@
   .segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
   .segs i { display: block; height: 10px; border-radius: 5px; background: #2B3A55; overflow: hidden; }
   .segs i b { display: block; height: 100%; width: 0; background: #7DB4FF; border-radius: 5px; }
-  .tip {
-    position: absolute; left: 90px; right: 90px; top: 1500px;
-    font: 700 28px/1.4 Menlo, Consolas, monospace; letter-spacing: 0.04em; color: #94A3B8;
-  }
   .hud {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
     display: flex; align-items: center; gap: 12px; padding: 10px 14px;
@@ -72,9 +62,7 @@
 <div data-video data-width="1080" data-height="1920" data-fps="30" data-duration="10">
   <div class="glow"></div>
   <div class="head">
-    <div class="kicker">口播字幕 · 静音可读</div>
-    <h1 class="title">字幕跟着<br />节拍走</h1>
-    <p class="sub">时间表写死在页面里，渲染完全可复现。</p>
+    <h1 class="title">静音也能<br />看懂重点</h1>
   </div>
   <div class="wave" id="wave"></div>
   <div class="beat-dot" id="dot"></div>
@@ -84,7 +72,6 @@
       <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
     </div>
   </div>
-  <div class="tip">关键信息直接烧录，静音也能看懂</div>
 </div>
 
 <div class="hud" data-render-hide>

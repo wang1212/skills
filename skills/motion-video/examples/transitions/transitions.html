@@ -20,17 +20,7 @@
   }
   .beat { position: absolute; inset: 0; visibility: hidden; background: #F5F3EC; }
   .page-inner { position: absolute; inset: 0; padding: 56px 96px 52px; display: flex; flex-direction: column; }
-  .top {
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #475467;
-  }
-  .top b { color: #1677FF; }
   .copy { position: absolute; left: 120px; top: 210px; width: 780px; display: grid; gap: 26px; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; justify-self: start;
-    font: 700 26px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #1677FF;
-  }
-  .kicker::before { content: ""; width: 40px; height: 4px; background: #1677FF; border-radius: 2px; }
   .title { margin: 0; font-size: 100px; font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; }
   .title em { font-style: normal; color: #1677FF; }
   .desc { margin: 0; font-size: 36px; line-height: 1.45; color: #475467; }
@@ -38,10 +28,6 @@
   .chip {
     padding: 12px 22px; border-radius: 999px; background: #E3E8EF;
     font-size: 28px; font-weight: 700; color: #101828;
-  }
-  .foot {
-    position: absolute; left: 96px; right: 96px; bottom: 48px;
-    font: 600 24px/1.35 Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #475467;
   }
 
   /* page turn */
@@ -155,10 +141,6 @@
 
   /* beat 4 final */
   .beat.final { background: #0B4FBF; color: #FFFFFF; }
-  .beat.final .top, .beat.final .foot { color: #DCE9FF; }
-  .beat.final .top b { color: #FFD166; }
-  .beat.final .kicker { color: #FFD166; }
-  .beat.final .kicker::before { background: #FFD166; }
   .beat.final .title { color: #FFFFFF; font-size: 108px; }
   .beat.final .title em { color: #FFD166; }
   .beat.final .desc { color: #DCE9FF; }
@@ -199,9 +181,7 @@
   <div class="flip-wrap" id="flipWrap">
     <section class="flip-under" id="beat1">
       <div class="page-inner">
-        <div class="top"><span><b>工作台 3.0</b> · 2026 春季更新</span><span>任务视图</span></div>
         <div class="copy">
-          <div class="kicker">任务视图</div>
           <h1 class="title">3 步变<br><em>1 步直达</em></h1>
           <p class="desc">旧版要筛选、排序、进详情；新版打开就能看到今天要做的事。</p>
         </div>
@@ -221,7 +201,6 @@
             </div>
           </div>
         </div>
-        <div class="foot">工作台 3.0 · 任务视图</div>
       </div>
       <div class="under-shade" id="underShade"></div>
     </section>
@@ -229,9 +208,7 @@
     <div class="flip-page" id="flipPage">
       <div class="face front">
         <div class="page-inner">
-          <div class="top"><span><b>工作台 3.0</b> · 2026 春季更新</span><span>3 个变化</span></div>
           <div class="copy">
-            <div class="kicker">新版工作台</div>
             <h1 class="title">3 个变化<br><em>今天生效</em></h1>
             <p class="desc">更快找到任务、实时协作、发布提速。</p>
             <div class="chips">
@@ -254,7 +231,6 @@
               <div class="task"><i></i><span>发布 3.0</span></div>
             </div>
           </div>
-          <div class="foot">工作台 3.0 · 2026 春季更新</div>
         </div>
         <div class="page-shade" id="pageShade"></div>
       </div>
@@ -264,9 +240,7 @@
 
   <section class="beat" id="beat2">
     <div class="page-inner">
-      <div class="top"><span><b>工作台 3.0</b> · 2026 春季更新</span><span>实时协作</span></div>
       <div class="split-head">
-        <div class="kicker">实时协作</div>
         <h1 class="title">改动即时同步</h1>
       </div>
       <div class="split">
@@ -283,15 +257,12 @@
           <div class="bar"><i></i></div>
         </div>
       </div>
-      <div class="foot">工作台 3.0 · 实时协作</div>
     </div>
   </section>
 
   <section class="beat" id="beat3">
     <div class="page-inner">
-      <div class="top"><span><b>工作台 3.0</b> · 2026 春季更新</span><span>发布提速</span></div>
       <div class="copy">
-        <div class="kicker">发布提速</div>
         <h1 class="title">发布周期<br><em>缩短 64%</em></h1>
         <p class="desc">从合并到上线，平均用时从 14 天降到 5 天。</p>
       </div>
@@ -306,15 +277,12 @@
         <div class="number-note">从 14 天缩短到 5 天</div>
         <div class="sweep" id="b3sweep"></div>
       </div>
-      <div class="foot">工作台 3.0 · 发布提速</div>
     </div>
   </section>
 
   <section class="beat final" id="beat4">
     <div class="page-inner">
-      <div class="top"><span><b>工作台 3.0</b> · 2026 春季更新</span><span>今天生效</span></div>
       <div class="copy">
-        <div class="kicker">新版工作台</div>
         <h1 class="title"><em id="big3">3</em> 个变化<br>今天生效</h1>
         <p class="desc">任务视图、实时协作、发布提速，全部已上线。</p>
         <div class="chips">
@@ -324,7 +292,6 @@
         </div>
       </div>
       <div class="final-mark"><span id="finalNum">3</span></div>
-      <div class="foot">工作台 3.0 · 2026 春季更新</div>
     </div>
   </section>
 

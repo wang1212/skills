@@ -34,11 +34,6 @@
     display: flex; flex-direction: column; justify-content: center; gap: 34px;
     opacity: 0;
   }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
-    font: 700 28px/1 Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7DB4FF;
-  }
-  .kicker::before { content: ""; width: 40px; height: 4px; background: #7DB4FF; border-radius: 2px; }
   .title { margin: 0; font-size: 148px; font-weight: 900; line-height: 1.04; letter-spacing: -0.04em; }
   .line { position: relative; display: inline-block; }
   .underline {
@@ -74,15 +69,15 @@
 
   <section class="scene" data-start="2" data-end="4">
     <div class="code" id="code">
-      <span class="blue">HTML</span><span class="arrow" id="arrow">→</span><span class="orange" id="mp4">MP4</span>
+      <span class="blue">重点</span><span class="arrow" id="arrow">→</span><span class="orange" id="mp4">画面</span>
     </div>
     <div class="rule"><i id="rule1"></i></div>
-    <p class="sub">确定性逐帧渲染，画面是时间的纯函数。</p>
+    <p class="sub">先定一句话，再决定怎么动。</p>
   </section>
 
   <section class="scene" data-start="4" data-end="6">
-    <h1 class="title">一帧一帧<br /><span class="line">确定可复现<i class="underline" id="u3"></i></span></h1>
-    <p class="sub">同一份 HTML，每次渲染结果一致。</p>
+    <h1 class="title">一屏一重点<br /><span class="line">看完就记住<i class="underline" id="u3"></i></span></h1>
+    <p class="sub">少说一句，观众反而记得更牢。</p>
   </section>
 </div>
 

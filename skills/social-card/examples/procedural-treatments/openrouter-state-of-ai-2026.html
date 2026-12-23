@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>social-card · examples · procedural treatments · openrouter</title>
+    <!-- Finished deliverable example (not a template): procedural texture treatments on the
+         OpenRouter State of AI 2026 material — halftone/grain, duotone art panel, generative SVG field. -->
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #E9EBEE; }
+
+      .topbar { position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50; display: flex; align-items: center; gap: 20px; padding: 0 20px; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(12, 12, 9, 0.1); }
+      .brand { display: flex; align-items: center; gap: 10px; font: 700 14px Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #0C0C09; }
+      .brand::before { content: ""; width: 10px; height: 10px; background: #C6FF4A; border: 2px solid #0C0C09; }
+      .zoomer { display: flex; align-items: center; gap: 8px; }
+      .zoomer button { font: 700 14px Menlo, Consolas, monospace; color: #57606A; background: transparent; border: 1px solid rgba(12, 12, 9, 0.18); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+      .zoomer button:hover { background: rgba(12, 12, 9, 0.06); }
+      .zoomer .zoomval { min-width: 46px; text-align: center; font: 400 12px Menlo, Consolas, monospace; color: #57606A; }
+      .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+      .howto { font: 400 13px Menlo, Consolas, monospace; letter-spacing: 0.06em; color: #57606A; }
+      .sig { font: 400 13px Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #8B949E; text-decoration: none; }
+      .sig:hover { color: #0C0C09; }
+
+      #surface { position: fixed; top: 56px; left: 0; right: 0; bottom: 0; overflow: hidden; cursor: grab; user-select: none; touch-action: none; }
+      #surface.dragging { cursor: grabbing; }
+      #world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .world-bg { position: absolute; left: -3000px; top: -3000px; width: 12000px; height: 12000px; background-image: radial-gradient(rgba(12, 12, 9, 0.16) 1px, transparent 1px); background-size: 24px 24px; }
+
+      .card-slot { position: absolute; }
+      .card-slot-label { display: flex; align-items: center; gap: 12px; padding: 0 0 10px 2px; font: 700 14px Menlo, Consolas, monospace; color: #0C0C09; letter-spacing: 0.08em; }
+      .chip-sh { font: 400 12px Menlo, Consolas, monospace; color: #0B4FBF; border: 1px solid rgba(11, 79, 191, 0.45); border-radius: 4px; padding: 2px 8px; }
+      .status { margin-left: auto; font: 400 11px Menlo, Consolas, monospace; color: #8B949E; }
+      .dl { font: 700 13px Menlo, Consolas, monospace; color: #F4F4F1; background: #0C0C09; border: 1px solid #0C0C09; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+      .dl:hover { background: #0B4FBF; border-color: #0B4FBF; }
+
+      .card { position: relative; overflow: hidden; background: #0B0E14; color: #F8FAFC; box-shadow: 0 12px 36px rgba(12, 12, 9, 0.18); font-family: "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; }
+      .card, .card * { margin: 0; }
+      #test-status { position: fixed; bottom: 12px; right: 16px; z-index: 60; font: 400 11px Menlo, Consolas, monospace; color: #0C0C09; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; }
+
+      .grain {
+        position: absolute; inset: 0; pointer-events: none; opacity: 0.32; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 160px 160px;
+      }
+      .halftone {
+        position: absolute; pointer-events: none; mix-blend-mode: screen;
+        background-image: radial-gradient(circle, rgba(198,255,74,0.85) 2px, transparent 2.6px);
+        background-size: 18px 18px;
+      }
+      .source { font: 700 44px/1.2 Menlo, Consolas, monospace; letter-spacing: 0.04em; color: #94A3B8; }
+      .caps { font-family: Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+      /* ============ 3:4 · proportion — halftone field ============ */
+      #card-34 { padding: 84px 92px 76px; background: #0B0E14; }
+      #card-34 .bg { position: absolute; inset: 0; background-color: #0B0E14; background-image: radial-gradient(760px 620px at 82% 22%, rgba(11,79,191,0.5), transparent 68%), radial-gradient(700px 640px at 10% 88%, rgba(255,107,74,0.24), transparent 66%); }
+      #card-34 .halftone { right: 0; top: 280px; width: 760px; height: 760px; border-radius: 50%; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 68%); mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 68%); }
+      #card-34 .content { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 34px; height: 100%; }
+      #card-34 .title { font-size: 136px; font-weight: 900; line-height: 1.02; letter-spacing: -0.045em; }
+      #card-34 .title em { font-style: normal; color: #C6FF4A; }
+      #card-34 .hero { align-self: center; display: grid; gap: 12px; }
+      #card-34 .num {
+        font: 900 520px/0.86 "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.075em;
+        background: linear-gradient(135deg, #C6FF4A 8%, #7DB4FF 54%, #FF6B4A 96%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      #card-34 .num span { font-size: 180px; letter-spacing: -0.04em; }
+      #card-34 .cap { font-size: 52px; color: #CBD5E1; }
+      #card-34 .bar { height: 108px; border: 3px solid rgba(255,255,255,0.22); border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 79fr 21fr; }
+      #card-34 .bar .fill { background: linear-gradient(90deg, #C6FF4A, #7DB4FF); }
+      #card-34 .bar .rest { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.18) 0 12px, rgba(255,255,255,0.05) 12px 24px); }
+      #card-34 .legend { display: flex; justify-content: space-between; font-size: 46px; font-weight: 800; }
+      #card-34 .legend .r { color: #94A3B8; }
+      #card-34 .foot { display: flex; justify-content: space-between; align-items: baseline; }
+
+      /* ============ 1:1 · comparison — duotone art panel ============ */
+      #card-11 { padding: 88px 96px 76px; background: #F1EBDD; color: #0C0C09; }
+      #card-11 .bg { position: absolute; inset: 0; background: #F1EBDD; }
+      #card-11 .grain { opacity: 0.26; mix-blend-mode: multiply; }
+      #card-11 .content { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 34px; height: 100%; }
+      #card-11 .title { font-size: 148px; font-weight: 900; line-height: 1.02; letter-spacing: -0.05em; }
+      #card-11 .title em { font-style: normal; color: #B23A1E; }
+      #card-11 .mid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+      #card-11 .hero { display: grid; gap: 14px; }
+      #card-11 .num { font: 900 360px/0.86 "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.07em; color: #0C0C09; }
+      #card-11 .hero .cap { font-size: 48px; color: #3F3D38; }
+      #card-11 .art { position: relative; height: 660px; border: 3px solid #0C0C09; overflow: hidden; background: #101828; }
+      #card-11 .art .scene {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(320px 260px at 74% 26%, #FFFFFF 0%, #B8C4D6 34%, transparent 58%),
+          radial-gradient(420px 300px at 28% 78%, #7DB4FF 0%, #234B8A 44%, transparent 70%),
+          linear-gradient(155deg, #E8EEF6 0%, #8FA6C4 42%, #1C2C46 100%);
+        filter: grayscale(1) contrast(1.55) brightness(0.92);
+      }
+      #card-11 .art .ridge {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 58%;
+        background: linear-gradient(135deg, #1A2433 0%, #0C0C09 62%);
+        clip-path: polygon(0 52%, 16% 24%, 30% 44%, 46% 12%, 62% 42%, 78% 22%, 100% 50%, 100% 100%, 0 100%);
+      }
+      #card-11 .art .tint { position: absolute; inset: 0; background: linear-gradient(135deg, #0B4FBF 0%, #7DB4FF 44%, #FF6B4A 100%); mix-blend-mode: color; }
+      #card-11 .art .dots { position: absolute; inset: 0; mix-blend-mode: overlay; opacity: 0.72; background-image: radial-gradient(circle, rgba(255,255,255,0.95) 2px, transparent 2.7px); background-size: 15px 15px; }
+      #card-11 .bars { display: grid; gap: 22px; }
+      #card-11 .brow { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; gap: 22px; font-size: 54px; font-weight: 800; }
+      #card-11 .brow .pct { text-align: right; font-family: Menlo, Consolas, monospace; font-size: 50px; color: #3F3D38; }
+      #card-11 .track { height: 86px; border: 3px solid #0C0C09; background: #E3DCCB; overflow: hidden; }
+      #card-11 .track .fill { height: 100%; }
+      #card-11 .brow.old .fill { width: 100%; background: #0C0C09; }
+      #card-11 .brow.new .fill { width: 16%; background: #B23A1E; }
+      #card-11 .foot { display: flex; justify-content: space-between; align-items: baseline; }
+      #card-11 .note { font-size: 48px; line-height: 1.3; color: #3F3D38; }
+      #card-11 .source { color: #5C5850; font-size: 50px; }
+
+      /* ============ 16:9 · sequence — generative field ============ */
+      #card-169 { padding: 72px 88px 64px; background: #0B0E14; }
+      #card-169 .bg { position: absolute; inset: 0; background: radial-gradient(900px 620px at 78% 18%, rgba(198,255,74,0.14), transparent 66%), radial-gradient(760px 520px at 8% 88%, rgba(11,79,191,0.4), transparent 68%), #0B0E14; }
+      #card-169 .field { position: absolute; right: 0; top: 0; width: 1080px; height: 1080px; opacity: 0.9; }
+      #card-169 .content { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 26px; height: 100%; }
+      #card-169 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+      #card-169 .title { font-size: 150px; font-weight: 900; line-height: 0.95; letter-spacing: -0.055em; }
+      #card-169 .title em { font-style: normal; color: #C6FF4A; }
+      #card-169 .lead { max-width: 760px; font-size: 50px; line-height: 1.35; color: #CBD5E1; text-align: right; }
+      #card-169 .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-self: center; }
+      #card-169 .row { position: relative; padding: 26px 28px 24px; border: 2px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); overflow: hidden; }
+      #card-169 .row .n { font: 900 76px/1 "Helvetica Neue", Arial, sans-serif; color: #C6FF4A; }
+      #card-169 .row .t { display: block; margin-top: 18px; font: 800 50px/1.15 Menlo, Consolas, monospace; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+      #card-169 .row .d { display: block; margin-top: 12px; font-size: 50px; line-height: 1.32; color: #CBD5E1; }
+      #card-169 .row .stripe { position: absolute; right: 10px; bottom: 10px; width: 110px; height: 110px; background: radial-gradient(circle, rgba(198,255,74,0.5) 2px, transparent 2.7px); background-size: 14px 14px; transform: rotate(12deg); opacity: 0.7; }
+      #card-169 .foot { display: flex; justify-content: space-between; align-items: baseline; }
+      #card-169 .source { color: #94A3B8; font-size: 50px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">SOCIAL-CARD</span>
+      <div class="zoomer">
+        <button id="zoomOut" title="Zoom out">−</button>
+        <span class="zoomval" id="zoomVal">100%</span>
+        <button id="zoomIn" title="Zoom in">＋</button>
+        <button id="zoom100" title="Actual size">1:1</button>
+        <button id="zoomFit" title="Fit all cards">Fit</button>
+      </div>
+      <div class="topbar-right">
+        <span class="howto">Drag to pan · Ctrl+wheel to zoom · review, then download</span>
+        <a class="sig" href="https://github.com/wang1212" target="_blank" rel="noopener">wang1212</a>
+      </div>
+    </header>
+
+    <div id="surface">
+      <div id="world">
+        <div class="world-bg"></div>
+
+        <!-- 3:4 · proportion — halftone field -->
+        <section class="card-slot" style="left: 0; top: 0;">
+          <div class="card-slot-label">
+            <span>social-card-3-4-openrouter-proportion</span>
+            <span class="chip-sh">3:4 · 1500×2000 · proportion</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-34" data-filename="social-card-3-4-openrouter-proportion">Download PNG (2x)</button>
+          </div>
+          <main id="card-34" class="card" style="width:1500px;height:2000px">
+            <div class="bg"></div>
+            <div class="halftone"></div>
+            <div class="content">
+              <h2 class="title">AI's main users<br />are now <em>agents</em></h2>
+              <div class="hero">
+                <div class="num">79<span>%</span></div>
+                <div class="cap caps">of traffic is agents</div>
+              </div>
+              <div>
+                <div class="bar"><div class="fill"></div><div class="rest"></div></div>
+                <div class="legend" style="margin-top:16px"><span>79% AGENTS</span><span class="r">21% HUMANS</span></div>
+              </div>
+              <div class="foot">
+                <span class="source">OPENROUTER · STATE OF AI 2026</span>
+                <span class="source">3.13Q tokens / year</span>
+              </div>
+            </div>
+            <div class="grain"></div>
+          </main>
+        </section>
+
+        <!-- 1:1 · comparison — duotone art panel -->
+        <section class="card-slot" style="left: 1620px; top: 0;">
+          <div class="card-slot-label">
+            <span>social-card-1-1-openrouter-comparison</span>
+            <span class="chip-sh">1:1 · 1800×1800 · comparison</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-11" data-filename="social-card-1-1-openrouter-comparison">Download PNG (2x)</button>
+          </div>
+          <main id="card-11" class="card" style="width:1800px;height:1800px">
+            <div class="bg"></div>
+            <div class="content">
+              <h2 class="title">Token price <em>collapsed</em></h2>
+              <div class="mid">
+                <div class="hero">
+                  <div class="num">-84%</div>
+                  <div class="cap">$0.88 → $0.14 per 1M tokens</div>
+                </div>
+                <div class="art">
+                  <div class="scene"></div>
+                  <div class="ridge"></div>
+                  <div class="tint"></div>
+                  <div class="dots"></div>
+                </div>
+              </div>
+              <div class="bars">
+                <div class="brow old"><span>$0.88</span><div class="track"><div class="fill"></div></div><span class="pct">2025</span></div>
+                <div class="brow new"><span>$0.14</span><div class="track"><div class="fill"></div></div><span class="pct">2026</span></div>
+              </div>
+              <div class="foot">
+                <span class="note">Avg price per million tokens — halved twice in a year.</span>
+                <span class="source">OPENROUTER · STATE OF AI 2026</span>
+              </div>
+            </div>
+            <div class="grain"></div>
+          </main>
+        </section>
+
+        <!-- 16:9 · sequence — generative field -->
+        <section class="card-slot" style="left: 0; top: 2160px;">
+          <div class="card-slot-label">
+            <span>social-card-16-9-openrouter-sequence</span>
+            <span class="chip-sh">16:9 · 1920×1080 · sequence</span>
+            <span class="status"></span>
+            <button class="dl" data-target="card-169" data-filename="social-card-16-9-openrouter-sequence">Download PNG (2x)</button>
+          </div>
+          <main id="card-169" class="card" style="width:1920px;height:1080px">
+            <div class="bg"></div>
+            <svg class="field" viewBox="0 0 1080 1080" aria-hidden="true">
+              <g fill="none" stroke="#7DB4FF" stroke-width="2" opacity="0.34">
+                <circle cx="700" cy="500" r="260" />
+                <circle cx="700" cy="500" r="315" />
+                <circle cx="700" cy="500" r="370" />
+                <path d="M 0 760 C 240 430, 480 920, 1080 430" />
+                <path d="M 0 840 C 260 500, 520 980, 1080 500" />
+                <path d="M 0 920 C 280 580, 560 1040, 1080 580" />
+              </g>
+              <g fill="#C6FF4A" opacity="0.75">
+                <circle cx="480" cy="250" r="5" /><circle cx="560" cy="210" r="3" />
+                <circle cx="650" cy="170" r="4" /><circle cx="760" cy="140" r="6" />
+                <circle cx="870" cy="190" r="3" /><circle cx="950" cy="290" r="4" />
+                <circle cx="990" cy="430" r="5" /><circle cx="930" cy="610" r="3" />
+              </g>
+            </svg>
+            <div class="content">
+              <div class="head">
+                <h2 class="title">Three<br /><em>moves</em></h2>
+                <p class="lead">In order. Each one cuts the bill further.</p>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="n">01</span><span class="t">CACHE-FIRST</span><span class="d">save 33 pts per call</span><span class="stripe"></span></div>
+                <div class="row"><span class="n">02</span><span class="t">INPUT-HEAVY</span><span class="d">spend on the input side</span><span class="stripe"></span></div>
+                <div class="row"><span class="n">03</span><span class="t">MULTI-MODEL ROUTING</span><span class="d">44 models tried per quarter</span><span class="stripe"></span></div>
+              </div>
+              <div class="foot">
+                <span class="source">22% ZDR share · routing is the moat</span>
+                <span class="source">OPENROUTER · STATE OF AI 2026</span>
+              </div>
+            </div>
+            <div class="grain"></div>
+          </main>
+        </section>
+      </div>
+    </div>
+
+    <span id="test-status"></span>
+
+    <script>
+      (function () {
+        var surface = document.getElementById('surface');
+        var world = document.getElementById('world');
+        var zoomVal = document.getElementById('zoomVal');
+        var tx = 0, ty = 0, z = 1;
+
+        var qaId = (location.hash.match(/^#qa=([A-Za-z0-9_-]+)$/) || [])[1];
+        if (qaId) {
+          document.querySelectorAll('.topbar, .card-slot-label').forEach(function (el) { el.style.display = 'none'; });
+          surface.style.top = '0';
+          var qaTarget = document.getElementById(qaId);
+          var qaSlot = qaTarget && qaTarget.closest('.card-slot');
+          if (qaSlot) {
+            document.querySelectorAll('.card-slot').forEach(function (s) { if (s !== qaSlot) s.style.display = 'none'; });
+            qaSlot.style.left = '0px';
+            qaSlot.style.top = '0px';
+          }
+          return;
+        }
+
+        function apply() {
+          world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+          zoomVal.textContent = Math.round(z * 100) + '%';
+        }
+        function clampZoom(v) { return Math.min(Math.max(v, 0.08), 2); }
+        function zoomAt(f, cx, cy) {
+          var nz = clampZoom(z * f);
+          if (nz === z) return;
+          tx = cx - (cx - tx) * (nz / z);
+          ty = cy - (cy - ty) * (nz / z);
+          z = nz; apply();
+        }
+        function fitAll() {
+          var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          document.querySelectorAll('.card-slot').forEach(function (b) {
+            minX = Math.min(minX, b.offsetLeft); minY = Math.min(minY, b.offsetTop);
+            maxX = Math.max(maxX, b.offsetLeft + b.offsetWidth);
+            maxY = Math.max(maxY, b.offsetTop + b.offsetHeight);
+          });
+          var pad = 80;
+          var vw = surface.clientWidth, vh = surface.clientHeight;
+          z = clampZoom(Math.min((vw - pad * 2) / (maxX - minX), (vh - pad * 2) / (maxY - minY), 1));
+          tx = (vw - (maxX - minX) * z) / 2 - minX * z;
+          ty = (vh - (maxY - minY) * z) / 2 - minY * z;
+          apply();
+        }
+
+        var drag = null;
+        surface.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.dl')) return;
+          drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+          surface.setPointerCapture(e.pointerId);
+          surface.classList.add('dragging');
+        });
+        surface.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          tx = drag.tx + (e.clientX - drag.x);
+          ty = drag.ty + (e.clientY - drag.y);
+          apply();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (t) {
+          surface.addEventListener(t, function () { drag = null; surface.classList.remove('dragging'); });
+        });
+        surface.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          if (e.ctrlKey || e.metaKey) {
+            zoomAt(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY);
+          } else {
+            tx -= e.deltaX; ty -= e.deltaY; apply();
+          }
+        }, { passive: false });
+
+        document.getElementById('zoomOut').addEventListener('click', function () { zoomAt(1 / 1.25, surface.clientWidth / 2, surface.clientHeight / 2); });
+        document.getElementById('zoomIn').addEventListener('click', function () { zoomAt(1.25, surface.clientWidth / 2, surface.clientHeight / 2); });
+        document.getElementById('zoom100').addEventListener('click', function () { zoomAt(1 / z, surface.clientWidth / 2, surface.clientHeight / 2); });
+        document.getElementById('zoomFit').addEventListener('click', fitAll);
+        window.addEventListener('resize', fitAll);
+        window.addEventListener('load', fitAll);
+        fitAll();
+      })();
+
+      document.querySelectorAll('.dl').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var status = btn.closest('.card-slot-label').querySelector('.status');
+          status.textContent = 'exporting...';
+          try {
+            var result = await snapdom(document.getElementById(btn.dataset.target), { scale: 2 });
+            await result.download({ format: 'png', filename: btn.dataset.filename });
+            status.textContent = 'done';
+          } catch (e) {
+            status.textContent = 'error: ' + e.message;
+          }
+        });
+      });
+    </script>
+    <script src="../../assets/vendor/snapdom.js"></script>
+    <script>
+      if (location.hash === '#selftest') {
+        window.addEventListener('load', async function () {
+          var status = document.getElementById('test-status');
+          try {
+            await new Promise(function (r) { setTimeout(r, 1800); });
+            var ids = ['card-34', 'card-11', 'card-169'];
+            var parts = ['SELFTEST_OK'];
+            for (var i = 0; i < ids.length; i++) {
+              var r = await snapdom(document.getElementById(ids[i]), { scale: 1, embedFonts: false });
+              var c = await r.toCanvas();
+              parts.push(ids[i] + '=' + c.width + 'x' + c.height);
+            }
+            status.textContent = parts.join(' ');
+          } catch (e) {
+            status.textContent = 'SELFTEST_FAIL ' + e.message;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

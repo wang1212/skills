@@ -1,4 +1,4 @@
-# skills
+# solo skills
 
 [![Skills.sh](https://img.shields.io/badge/skills.sh-compatible-blue)](https://www.skills.sh)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -37,6 +37,10 @@ npx skills add wang1212/skills --skill <skill-name> -g
 ```
 
 CLI 会自动识别你本机安装的 Agent（Claude Code、Codex、Cursor、OpenCode 等），并可选择将技能链接到对应工具。
+
+## 从这里开始
+
+大多数任务只需要一个技能。任务要跨多个技能时——策略、文案、图卡、视频、分发——用 **[using-solo-skills](skills/using-solo-skills/)** 作为入口。它把一句“做一套完整内容”变成可执行的路径：先跑什么、文案怎么交给下一步、在哪确认一次、交付前怎么验收。确认方案后，它会自动安装缺少的技能并进入流程；每个技能自己的确认点仍然保留。单件任务不用它，直接用对应技能。
 
 ## 技能列表
 

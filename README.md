@@ -1,4 +1,4 @@
-# skills
+# solo skills
 
 [![Skills.sh](https://img.shields.io/badge/skills.sh-compatible-blue)](https://www.skills.sh)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -37,6 +37,10 @@ npx skills add wang1212/skills --skill <skill-name> -g
 ```
 
 The CLI detects your installed agents (Claude Code, Codex, Cursor, OpenCode, etc.) and offers to link the skill into each one.
+
+## Start here
+
+Most tasks need one skill. When a task spans several — strategy, copy, cards, video, distribution — **[using-solo-skills](skills/using-solo-skills/)** is the entry point. It turns a vague "make a full content set" into a concrete path: what to run first, what copy is handed to the next step, where to confirm once, and how to verify the output before shipping. Once you approve the plan, it installs any missing skills and enters the workflow; each skill keeps its own confirmation point. Single-item jobs skip it and call the matching skill directly.
 
 ## Skills
 

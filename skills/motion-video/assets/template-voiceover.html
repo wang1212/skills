@@ -61,40 +61,54 @@
   .dot { width: 54px; height: 54px; border-radius: 50%; background: #1677FF; color: #FFFFFF; display: grid; place-items: center; font: 700 26px/1 Menlo, Consolas, monospace; flex: 0 0 auto; }
   .dot.green { background: #0B8A5F; }
   .dot.orange { background: #C2410C; }
+  /* Caption palette — override these variables on [data-video] to match the video palette.
+     --cap-bg: bar background; --cap-fg: bar text; --cap-past: read words;
+     --cap-hi / --cap-hi-fg: highlight chip; --cap-ink / --cap-ink-past / --cap-hi-ink / --cap-hi-soft: clean and big styles. */
+  [data-video] {
+    --cap-bg: rgba(16,24,40,0.92);
+    --cap-fg: #F8FAFC;
+    --cap-past: #94A3B8;
+    --cap-hi: #FFD166;
+    --cap-hi-fg: #0B1020;
+    --cap-ink: #101828;
+    --cap-ink-past: #475467;
+    --cap-hi-ink: #0B4FBF;
+    --cap-hi-soft: #DCE9FF;
+  }
   .caption-wrap {
     position: absolute; left: 120px; right: 120px; top: 1190px;
     display: flex; justify-content: center; pointer-events: none;
   }
   .cue {
     margin: 0; max-width: 840px; padding: 16px 28px; border-radius: 16px;
-    background: rgba(16,24,40,0.92); color: #F8FAFC;
+    background: var(--cap-bg); color: var(--cap-fg);
     font-size: 64px; font-weight: 800; line-height: 1.32; letter-spacing: -0.01em;
     text-align: center; text-wrap: balance; box-shadow: 0 10px 24px rgba(16,24,40,0.16);
   }
-  .cue .w { color: #F8FAFC; }
-  .cue .w.on { color: #0B1020; background: #FFD166; border-radius: 8px; padding: 0 4px; margin: 0 -4px; }
-  .cue .w.past { color: #94A3B8; }
-  .cue .w.p { color: #F8FAFC; }
+  .cue .w { color: var(--cap-fg); }
+  .cue .w.on { color: var(--cap-hi-fg); background: var(--cap-hi); border-radius: 8px; padding: 0 4px; margin: 0 -4px; }
+  .cue .w.past { color: var(--cap-past); }
+  .cue .w.p { color: var(--cap-fg); }
 
   /* caption style: clean (no bar, dark text for light backgrounds) */
   [data-video][data-caption-style="clean"] .cue {
-    background: transparent; color: #101828; padding: 0; border-radius: 0; box-shadow: none;
+    background: transparent; color: var(--cap-ink); padding: 0; border-radius: 0; box-shadow: none;
     font-size: 68px; text-shadow: 0 2px 0 rgba(245,243,236,0.92), 0 0 18px rgba(245,243,236,0.9);
   }
-  [data-video][data-caption-style="clean"] .cue .w { color: #101828; }
-  [data-video][data-caption-style="clean"] .cue .w.on { color: #0B4FBF; background: #DCE9FF; }
-  [data-video][data-caption-style="clean"] .cue .w.past { color: #475467; }
-  [data-video][data-caption-style="clean"] .cue .w.p { color: #101828; }
+  [data-video][data-caption-style="clean"] .cue .w { color: var(--cap-ink); }
+  [data-video][data-caption-style="clean"] .cue .w.on { color: var(--cap-hi-ink); background: var(--cap-hi-soft); }
+  [data-video][data-caption-style="clean"] .cue .w.past { color: var(--cap-ink-past); }
+  [data-video][data-caption-style="clean"] .cue .w.p { color: var(--cap-ink); }
 
   /* caption style: big (short hook/quote, no bar) */
   [data-video][data-caption-style="big"] .cue {
-    background: transparent; color: #101828; padding: 0; border-radius: 0; box-shadow: none;
+    background: transparent; color: var(--cap-ink); padding: 0; border-radius: 0; box-shadow: none;
     font-size: 78px; line-height: 1.28; text-shadow: 0 2px 0 rgba(245,243,236,0.92), 0 0 18px rgba(245,243,236,0.9);
   }
-  [data-video][data-caption-style="big"] .cue .w { color: #101828; }
-  [data-video][data-caption-style="big"] .cue .w.on { color: #0B4FBF; background: #DCE9FF; }
-  [data-video][data-caption-style="big"] .cue .w.past { color: #475467; }
-  [data-video][data-caption-style="big"] .cue .w.p { color: #101828; }
+  [data-video][data-caption-style="big"] .cue .w { color: var(--cap-ink); }
+  [data-video][data-caption-style="big"] .cue .w.on { color: var(--cap-hi-ink); background: var(--cap-hi-soft); }
+  [data-video][data-caption-style="big"] .cue .w.past { color: var(--cap-ink-past); }
+  [data-video][data-caption-style="big"] .cue .w.p { color: var(--cap-ink); }
 
   .hud {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
@@ -211,7 +225,9 @@
     renderCueWords(ci, s);
     var c = CUES[ci];
     var cueP = ci === 0 ? 1 : easeOutCubic(ramp(s, c.start, 0.16));
-    cueEl.parentElement.style.opacity = cueP.toFixed(3);
+    var last = CUES[CUES.length - 1];
+    var cueOut = last ? 1 - clamp01((s - (last.end + 0.35)) / 0.25) : 1;
+    cueEl.parentElement.style.opacity = (cueP * cueOut).toFixed(3);
     cueEl.parentElement.style.transform = 'translateY(' + ((1 - cueP) * 10).toFixed(1) + 'px)';
 
     for (var i = 0; i < scenes.length; i++) {

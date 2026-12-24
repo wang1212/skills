@@ -450,6 +450,12 @@ async function main() {
       const warnings = [];
       if (sizes.some((s) => s < 4000)) issues.push('some sampled frames look blank (tiny screenshot payload)');
       if (hashes.size === 1) issues.push('all sampled frames are identical (video is static)');
+      if (duration > 1) {
+        const tailStart = Math.max(0, duration - 1);
+        const a = await captureAt(tailStart, 'jpeg');
+        const b = await captureAt(Math.min(duration - 1 / fps, duration - 0.001), 'jpeg');
+        if (!a.equals(b)) warnings.push('last 1s is not static: frame at ' + tailStart.toFixed(2) + 's differs from the final frame — hold the closing frame for at least 1s');
+      }
 
       const auditAt = async (t, overlapOnly) => {
         const { result: auditRes, exceptionDetails: auditEx } = await cdp.send('Runtime.evaluate', {

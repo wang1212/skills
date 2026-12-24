@@ -139,8 +139,9 @@ function writeWav(path, pcm, rateHz = 48000) {
 function normalizeWav(input, output) {
   run(ffmpegBin, ['-y', '-hide_banner', '-loglevel', 'error', '-i', input, '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', output]);
 }
-function encodeVoice(wavPath, m4aPath) {
-  run(ffmpegBin, ['-y', '-hide_banner', '-loglevel', 'error', '-i', wavPath, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', m4aPath]);
+function encodeVoice(wavPath, m4aPath, padDur = 0) {
+  const pad = padDur > 0 ? ['-af', 'apad=pad_dur=' + padDur] : [];
+  run(ffmpegBin, ['-y', '-hide_banner', '-loglevel', 'error', '-i', wavPath, ...pad, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', m4aPath]);
 }
 function srtTime(sec) {
   const ms = Math.max(0, Math.round(sec * 1000));
@@ -219,10 +220,11 @@ function synthEdgeFull(lines, spokenText) {
   const rawMp3 = join(outDir, 'voice.mp3');
   const wordsJson = join(outDir, 'words.json');
   run(py, [helperPath, '--text', spokenText, '--voice', voiceId, '--rate', rate, '--pitch', pitch, '--volume', volume, '--out', rawMp3, '--json', wordsJson]);
-  const duration = Number(probeDuration(rawMp3).toFixed(3));
+  const speechDuration = Number(probeDuration(rawMp3).toFixed(3));
+  const duration = Number((speechDuration + tail).toFixed(3));
   const words = JSON.parse(readFileSync(wordsJson, 'utf8'));
   const cues = buildCuesFromWords(lines, spokenText, words, duration);
-  encodeVoice(rawMp3, join(outDir, 'voice.m4a'));
+  encodeVoice(rawMp3, join(outDir, 'voice.m4a'), tail);
   return { duration, cues };
 }
 
@@ -299,7 +301,7 @@ function main() {
     rate, pitch, volume,
     mode: ttsTemplate ? 'per-line' : 'auto',
   };
-  const cacheKey = createHash('sha1').update(JSON.stringify({ lines, voiceId, rate, pitch, volume, ttsTemplate, ttsExt, gap, tail })).digest('hex');
+  const cacheKey = createHash('sha1').update(JSON.stringify({ rev: 2, lines, voiceId, rate, pitch, volume, ttsTemplate, ttsExt, gap, tail })).digest('hex');
   const metaPath = join(outDir, 'voiceover.json');
   if (!force && existsSync(metaPath) && existsSync(join(outDir, 'voice.m4a')) && existsSync(join(outDir, 'cues.json'))) {
     try {

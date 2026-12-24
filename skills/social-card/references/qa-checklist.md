@@ -18,6 +18,8 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] **Remove-the-visual test**: removing the visual and keeping its number/title loses information; no unlabeled repeated block grid used as filler or total badge
 - [ ] **Count field discipline**: if a count field is used, count/proportion is the thesis and cells are labeled, grouped, or covered by a legend; the container declares `data-encoding`
 - [ ] **Designer test**: a designer would ship this visual, not call it a placeholder pattern; each element earns its area
+- [ ] **Texture layer**: the card carries at least one texture or processing layer (style pack signature material or `references/visual-treatments.md`: grain, halftone, duotone, gradient mesh, generative SVG); a flat-color card with stacked text fails; texture stays behind text and does not lower contrast
+- [ ] **Boring test**: with all decoration removed the card still has a designed composition (not stacked text or default cards); each card has one visual memory point (encoding, treatment, or composition move); consecutive workbenches differ in at least 2 of style pack / composition move / texture / primary encoding
 - [ ] No text is clipped (check every block's edges)
 - [ ] Foreground text has enough contrast against its background (light-on-dark / dark-on-light; never mid-gray on mid-gray)
 - [ ] **Readability floor**: body ≥ 3.2% of card width, note/label ≥ 2.6%, title 6–10%, hero number ≥ 12% (table in `references/composition-grammar.md` §2); at 375px wide the body text is still ≥ 11px; hierarchy ≤ 3 levels; body text is never light gray

@@ -66,6 +66,12 @@ node scripts/voiceover.mjs script.txt --out-dir output/<slug>/voice \
 - 云 TTS（火山/豆包、MiniMax、阿里云、Azure、ElevenLabs 等）都用这个模板接入；密钥只放在环境变量里，不进仓库。
 - `--rewrite "OpenRouter=Open Router"` 可做发音替换（会同时改变字幕显示，需自行取舍）。
 
+**降级：macOS `say`（无 edge-tts 时自动启用）**
+
+- 环境没有 `edge-tts` 且系统是 macOS 时，`voiceover.mjs` 自动用 `say -v Tingting`（缺失时依次尝试 Meijia、Sandy）逐句合成；显式 `--tts` 优先于自动降级。
+- 输出 `mode: say-per-line`，字幕为句级时间（无词级高亮）；音质一般，正式交付前试听，需要更好音质时用 `--tts` 接云 TTS。
+- 仍无可用 TTS 时，用 `scripts/sfx.mjs` 合成音乐床（pad/kick/hat 循环）+ 卡点音效，不能只交零散音效；静音成片只在用户明确要求时交付。
+
 ## 字幕与画面规则
 
 - 画面必须烧录字幕（静音自动播放也能看懂），同时保留 `cues.srt` 给平台上传。

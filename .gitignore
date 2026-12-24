@@ -1,5 +1,7 @@
 .tmp/
 output/
+.social-card/
+.motion-video/
 .agents/
 skills-lock.json
 .nfs*

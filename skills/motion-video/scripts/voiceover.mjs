@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Automated voiceover: script.txt -> TTS audio + word/sentence timing -> cues.json / cues.js / cues.srt
 // Default adapter: edge-tts (full-script synthesis with word boundaries).
+// Fallback adapter: macOS say (per-line synthesis) when edge-tts is unavailable.
 // Custom adapter: --tts "<command with {text} {out} {voice} {rate}>" (per-line synthesis, sentence timing).
 // Requires Node 22+ and ffmpeg/ffprobe. Optional: edge-tts (pip install edge-tts).
 
@@ -60,8 +61,8 @@ const pitch = opt('--pitch', '+0Hz');
 const volume = opt('--volume', '+0%');
 const gap = Number(opt('--gap', '0.2'));
 const tail = Number(opt('--tail', '1.0'));
-const ttsTemplate = opt('--tts');
-const ttsExt = opt('--tts-ext', 'mp3');
+let ttsTemplate = opt('--tts');
+let ttsExt = opt('--tts-ext', 'mp3');
 const ffmpegBin = opt('--ffmpeg', process.env.FFMPEG_PATH || 'ffmpeg');
 const ffprobeBin = opt('--ffprobe', process.env.FFPROBE_PATH || 'ffprobe');
 const force = flag('--force');
@@ -102,6 +103,15 @@ function findEdgePython() {
 function which(bin) {
   const r = spawnSync('which', [bin], { encoding: 'utf8' });
   return r.status === 0 && r.stdout.trim() ? r.stdout.trim() : null;
+}
+function findSayVoice() {
+  if (process.platform !== 'darwin' || !which('say')) return null;
+  const r = spawnSync('say', ['-v', '?'], { encoding: 'utf8' });
+  const lines = (r.stdout || '').split('\n');
+  for (const name of ['Tingting', 'Meijia', 'Sandy']) {
+    if (lines.some((l) => l.startsWith(name + ' '))) return name;
+  }
+  return null;
 }
 
 function readWavPcm(path) {
@@ -231,7 +241,7 @@ function synthEdgeFull(lines, spokenText) {
 function synthPerLine(lines) {
   const template = ttsTemplate || (which('edge-tts') ? 'edge-tts --voice {voice} --rate {rate} --text {text} --write-media {out}' : null);
   if (!template) {
-    throw new Error('no TTS adapter: install edge-tts (pip install edge-tts) or pass --tts "<command with {text} {out}>"');
+    throw new Error('no TTS adapter: install edge-tts (pip install edge-tts), use macOS say, or pass --tts "<command with {text} {out}>"');
   }
   const segDir = join(outDir, 'segments');
   mkdirSync(segDir, { recursive: true });
@@ -295,11 +305,20 @@ function main() {
     process.exit(2);
   }
   mkdirSync(outDir, { recursive: true });
+  let usedSay = false;
+  if (!ttsTemplate && !which('edge-tts') && !findEdgePython()) {
+    const sayVoice = findSayVoice();
+    if (sayVoice) {
+      ttsTemplate = `say -v ${sayVoice} -o {out} --data-format=LEI16@48000 {text}`;
+      ttsExt = 'wav';
+      usedSay = true;
+    }
+  }
   const meta = {
     voice: voiceId,
     preset: preset ? presetKey : 'custom',
     rate, pitch, volume,
-    mode: ttsTemplate ? 'per-line' : 'auto',
+    mode: ttsTemplate ? (usedSay ? 'say-per-line' : 'per-line') : 'auto',
   };
   const cacheKey = createHash('sha1').update(JSON.stringify({ rev: 2, lines, voiceId, rate, pitch, volume, ttsTemplate, ttsExt, gap, tail })).digest('hex');
   const metaPath = join(outDir, 'voiceover.json');

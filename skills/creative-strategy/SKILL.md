@@ -1,20 +1,20 @@
 ---
-name: creative-direction
+name: creative-strategy
 description: >-
   从原始素材产出传播方案与创意方案：核心信息、受众与场景、创意概念、叙事结构、
   传播形式建议、执行 brief。当用户要策划一条内容、判断素材怎么讲才出彩、写标题钩子、
   定叙事结构、选择传播形式或产出创意 brief 时使用。
-  触发词：内容策划、创意指导、怎么讲、做出彩、选题角度、钩子、叙事结构、传播形式、载体选择、brief、
-  creative direction、content ideation、story angle、carrier choice。
+  触发词：内容策划、创意策略、怎么讲、做出彩、选题角度、钩子、叙事结构、传播形式、载体选择、brief、
+  creative strategy、content ideation、story angle、carrier choice。
   EN: Turn raw material into a creative brief — core message, audience, concept, narrative
   structure and production direction.
-  Triggers: creative direction, content ideation, content brief, story angle, hook, narrative structure.
+  Triggers: creative strategy, content ideation, content brief, story angle, hook, narrative structure.
   不适用于：纯文字润色或改写。
 metadata:
   version: 0.1.0
 ---
 
-# creative-direction
+# creative-strategy
 
 把素材变成传播方案：**候选主线评分 → 一句核心信息 → 创意焦点与叙事 → 传播形式建议 → 可执行的 brief**。
 

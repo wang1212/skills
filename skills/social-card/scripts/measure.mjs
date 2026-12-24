@@ -115,6 +115,7 @@ const MEASURE_SRC = String.raw`(() => {
     const contentRects = [];
     let minLeft = Infinity, minTop = Infinity, minRight = Infinity, minBottom = Infinity;
     let minFont = Infinity, minFontText = '';
+    let heroSize = 0, heroText = '';
     let textCount = 0, belowBody = 0;
     const copyTexts = [];
     const copyRects = [];
@@ -154,6 +155,7 @@ const MEASURE_SRC = String.raw`(() => {
         }
         const fs = parseFloat(cs.fontSize);
         const ratio = fs / cw;
+        if (fs > heroSize) { heroSize = fs; heroText = text.replace(/\s+/g, ' '); }
         if (ratio < minFont) { minFont = ratio; minFontText = text.slice(0, 24); }
         if (ratio < 0.026 - 0.0005) {
           out.fails.push('font ' + fs + 'px = ' + pct(fs, cw) + '% of width (<2.6% note floor) on "' + text.slice(0, 24) + '"');
@@ -245,6 +247,7 @@ const MEASURE_SRC = String.raw`(() => {
     out.info.minFontPx = minFont === Infinity ? 0 : Math.round(minFont * cw);
     out.info.minFontPct = minFont === Infinity ? 0 : pct(minFont * cw, cw);
     out.info.minFontText = minFontText;
+    out.info.hero = heroText;
     out.info.belowBodyCount = belowBody;
     out.info.children = Array.from(card.children).map((el) => {
       const r = el.getBoundingClientRect();
@@ -408,6 +411,22 @@ async function main() {
     if (!Array.isArray(cards) || cards.length === 0) {
       console.error('measure: no .card elements found in ' + target);
       process.exit(2);
+    }
+
+    if (cards.length > 1) {
+      const heroMap = new Map();
+      for (const c of cards) {
+        const h = ((c.info && c.info.hero) || '').trim().toLowerCase();
+        if (!h) continue;
+        if (!heroMap.has(h)) heroMap.set(h, []);
+        heroMap.get(h).push(c.id);
+      }
+      for (const [h, ids] of heroMap) {
+        if (ids.length < 2) continue;
+        for (const c of cards) {
+          if (ids.includes(c.id)) c.warns.push('duplicate hero copy "' + h.slice(0, 32) + '" across cards: ' + ids.join(', '));
+        }
+      }
     }
 
     if (flags.has('--json')) {

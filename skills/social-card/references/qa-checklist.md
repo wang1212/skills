@@ -24,6 +24,7 @@ The Agent opens the workbench page (`<slug>.html`) in a browser and checks item 
 - [ ] **Fill**: outer margin ≤ 5% of card width; gaps between blocks ≤ 1.5 × body line-height; no single empty band > 8% of card area
 - [ ] **Not a landing page**: no pill button rows, rounded card grids, hero → features → CTA flow, gray captions, wide section padding
 - [ ] **Composition varies**: differs from the other cards in the workbench in at least one of focal position / primary encoding / block geometry
+- [ ] **Multi-card sequence**: first card carries the core claim or hook, last card carries the conclusion or action; the order reads as a sequence; no two cards repeat the same hero copy or composition operation
 - [ ] **Squint test**: at 25% scale the hero and the main number/title still read
 - [ ] Exactly one visual anchor: no two competing focal elements
 - [ ] Style signatures present: check against the chosen style pack's component language item by item; missing or watered-down signature elements (e.g. the clash palette of clash styles, the single accent of poster styles) fail the card

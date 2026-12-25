@@ -50,17 +50,20 @@ metadata:
 <p style="margin:0 0 20px;font-size:14px;color:#6B7280;">#AI #OpenRouter #超级个体</p>
 ```
 
-### 推荐模块（可选，当篇内容）
+### 推荐模块（可选，默认不加）
 
-仅在用户提供了推荐内容时才加；不提供就不加，不自行编造推荐。模块标签「Builder Radar · 资源雷达」用 16px 加粗深绿纯文字（高于推荐条目的 14px）；不用 mono、色条或章节标题样式。位置固定在底部发丝线之前。每条固定为三行：标题（14px 加粗近黑，与描述同字号，仅靠加粗与颜色区分）→ 一句话描述（14px 灰，不加粗）→ 明文 URL（12px mono 绿，微信会剥除 `<a>`）。多条推荐时重复三行结构，条间 12px。描述必须是用户提供的原文；用户没给描述就不写描述行。
+**默认不输出**：用户没有明确要求时不加本模块，不自行编造推荐。用户主动要求加「Builder Radar · 资源雷达」且未指定条目时，使用下面两条默认推荐（逐字保留，不改写描述与 URL）；用户提供了其他推荐内容时按用户原文替换或追加。模块标签「Builder Radar · 资源雷达」用 16px 加粗深绿纯文字（高于推荐条目的 14px）；不用 mono、色条或章节标题样式。位置固定在底部发丝线之前。每条固定为三行：标题（14px 加粗近黑，与描述同字号，仅靠加粗与颜色区分）→ 一句话描述（14px 灰，不加粗）→ 明文 URL（12px mono 绿，微信会剥除 `<a>`）。多条推荐时重复三行结构，条间 12px。描述必须是用户提供的原文；用户没给描述就不写描述行。
 
 ```html
-<!-- 推荐模块（可选：仅当用户提供了推荐时才加） -->
+<!-- 推荐模块（默认不加；仅用户主动要求时输出） -->
 <section style="margin:24px 0;">
   <p style="margin:0;font-size:16px;font-weight:bold;color:#047857;">Builder Radar · 资源雷达</p>
-  <p style="margin:10px 0 0;font-size:14px;font-weight:bold;color:#111827;">推荐标题</p>
-  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#6B7280;">一句话描述推荐理由。</p>
-  <p style="margin:6px 0 0;font-size:12px;font-family:Menlo,Consolas,monospace;color:#047857;">example.com/page</p>
+  <p style="margin:10px 0 0;font-size:14px;font-weight:bold;color:#111827;">WeaveFox</p>
+  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#6B7280;">蚂蚁推出的免费全栈应用创作平台，集成了支付宝 AI 付，可以快速把想法做成小工具应用并变现。</p>
+  <p style="margin:6px 0 0;font-size:12px;font-family:Menlo,Consolas,monospace;color:#047857;">https://www.weavefox.cn/</p>
+  <p style="margin:12px 0 0;font-size:14px;font-weight:bold;color:#111827;">OPC 创业小工具</p>
+  <p style="margin:4px 0 0;font-size:14px;line-height:1.75;color:#6B7280;">给独立创业者的工具箱，覆盖找方向、做出 MVP、上线准备、开始收费、首客验证、常态经营多个环节的小工具应用。</p>
+  <p style="margin:6px 0 0;font-size:12px;font-family:Menlo,Consolas,monospace;color:#047857;">https://aipay.alipay.com/tool/list?chinfo=weavefox</p>
 </section>
 ```
 
@@ -118,7 +121,7 @@ metadata:
 - [ ] 全文无 `<h1>`-`<h6>`、无 class、无 `<style>`、无 CSS 变量
 - [ ] 所有装饰性纯色 section 内部有 `<br>` 或 `&nbsp;`
 - [ ] 顶部品牌口号逐字固定、导语框为当篇摘要；底部互动引导、签名齐全且逐字固定，未按文章内容改动；签名不逐字复述账号简介、无新增事实断言；博客全文只在签名出现一次
-- [ ] 推荐模块仅在用户提供时出现（未提供则全文无此模块），描述为用户原文，链接为明文 URL
+- [ ] 推荐模块默认不出现；仅用户主动要求时出现（未指定条目时用默认两条 WeaveFox + OPC 创业小工具，或用户提供原文），描述与链接逐字保留
 - [ ] 话题标签 2-4 个位于正文末尾、Builder Radar 之前，未侵入发丝线之后的固定区
 - [ ] 无胶囊、无渐变、无大面积色块
 - [ ] 外部链接均为明文 URL，无依赖 `<a>` 的跳转
